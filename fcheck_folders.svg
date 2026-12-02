@@ -3786,7 +3786,7 @@
   <path d="M 975.0,6944.0 L 963.0,6937.0 Q 960.0,6937.0 960.0,6940.0 L 960.0,6948.0 Q 960.0,6951.0 963.0,6951.0 Z" fill="#10b981"/>
   <text x="964.68" y="6945.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. lib/src/models/ignore_config.dart</title></g><text x="701.0" y="6938.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">analysis_file_context.dart</text>
 <g class="folderTitleLayer">
-<text x="649.0" y="105.0" class="layerTitle">fcheck v1.6.5</text>
+<text x="649.0" y="105.0" class="layerTitle">fcheck v1.6.6</text>
 <text x="669.0" y="157.0" class="layerTitle">  bin</text>
 <text x="557.0" y="209.0" class="layerTitle">    ...</text>
 <text x="557.0" y="363.0" class="layerTitle">    console</text>
