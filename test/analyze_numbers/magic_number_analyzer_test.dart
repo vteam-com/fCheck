@@ -138,6 +138,34 @@ void main() {}
       expect(issues, isEmpty);
     });
 
+    test('skips sample numbers in @Preview declarations', () {
+      final file = File('${tempDir.path}/preview.dart')
+        ..writeAsStringSync('''
+class Swatch {
+  Swatch(this.color);
+
+  @Preview(name: 'Swatch')
+  Swatch.sample() : color = 0xFF2196F3;
+
+  final int color;
+
+  @Preview(name: 'Swatch')
+  static Swatch preview() => Swatch(0xFF4CAF50);
+
+  int shade() => color + 42;
+}
+
+@Preview(name: 'Swatch')
+Swatch swatchPreview() => Swatch(0xFFF44336);
+
+@ui.Preview(name: 'Prefixed')
+Swatch prefixedPreview() => Swatch(0xFF9C27B0);
+''');
+
+      final issues = _analyzeFile(delegate, file);
+      expect(issues.map((issue) => issue.value), equals(['42']));
+    });
+
     test('analyzes directory contents', () {
       File('${tempDir.path}/file1.dart')
           .writeAsStringSync('void main() => print(8);');

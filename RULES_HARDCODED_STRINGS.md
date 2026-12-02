@@ -78,6 +78,7 @@ In non-localized projects, it is common to centralize user-facing strings in ded
 - Strings that do not contain any meaningful alphanumeric characters (e.g., `"---"` or `"***"`).
 - Strings in import/export/part/library directives.
 - Strings in annotations.
+- Strings inside declarations annotated `@Preview` (Flutter widget previews, including prefixed forms such as `@ui.Preview`): their arguments are sample data only the IDE shows.
 - Map keys (but not map values).
 - Strings in const declarations or const fields.
 - Strings in explicit typed `String` declarations (for example reusable fields or top-level variables).

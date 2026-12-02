@@ -601,6 +601,41 @@ Widget buildLabel() {
       expect(issues.first.value, equals('Function label'));
     });
 
+    test('should skip sample strings in @Preview declarations', () {
+      final delegate = HardcodedStringDelegate(
+        focus: HardcodedStringFocus.flutterWidgets,
+      );
+      final file = File('${tempDir.path}/widget_preview.dart')
+        ..writeAsStringSync('''
+import 'package:flutter/widget_previews.dart' as ui;
+import 'package:flutter/widgets.dart';
+
+class Badge extends StatelessWidget {
+  const Badge({required this.label});
+
+  @Preview(name: 'Badge in a row')
+  const Badge.sample() : label = 'Constructor sample';
+
+  final String label;
+
+  @Preview(name: 'Badge')
+  static Widget preview() => Row(children: [Text("Method sample")]);
+
+  @override
+  Widget build(BuildContext context) => Text("Shipped label");
+}
+
+@Preview(name: 'Badge')
+Widget badgePreview() => const Badge(label: 'Function sample');
+
+@ui.Preview(name: 'Prefixed')
+Widget prefixedPreview() => Text("Prefixed sample");
+''');
+
+      final issues = _analyzeFile(delegate, file);
+      expect(issues.map((issue) => issue.value), equals(['Shipped label']));
+    });
+
     test('should ignore nested callback strings inside widget arguments', () {
       final delegate = HardcodedStringDelegate(
         focus: HardcodedStringFocus.flutterWidgets,

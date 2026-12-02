@@ -14,6 +14,7 @@ Shared analysis/exclusion conventions are defined in `RULES.md`.
 ## Skips
 
 - Literals inside annotations.
+- Literals inside declarations annotated `@Preview` (Flutter widget previews, including prefixed forms such as `@ui.Preview`): their arguments are sample data only the IDE shows.
 - Literals in const declarations or static const fields, regardless of name length.
 - Literals in final int/double/num declarations, regardless of name length.
 - Literals inside const collection literals (`const []`, `const {}`, `const {k: v}`).

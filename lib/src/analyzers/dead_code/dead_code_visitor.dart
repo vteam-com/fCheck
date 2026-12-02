@@ -4,6 +4,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:fcheck/src/analyzers/dead_code/dead_code_issue.dart';
 import 'package:fcheck/src/analyzers/dead_code/dead_code_symbol.dart';
+import 'package:fcheck/src/analyzers/shared/annotation_ast_utils.dart';
 import 'package:fcheck/src/analyzers/shared/dependency_uri_utils.dart';
 import 'package:fcheck/src/models/ignore_config.dart';
 
@@ -442,27 +443,12 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
 
   /// Internal helper used by fcheck analysis and reporting.
   bool _hasOverrideAnnotation(List<Annotation> metadata) {
-    return _hasAnnotationNamed(metadata, 'override');
+    return hasAnnotationNamed(metadata, 'override');
   }
 
   /// Internal helper used by fcheck analysis and reporting.
   bool _hasPreviewAnnotation(List<Annotation> metadata) {
-    return _hasAnnotationNamed(metadata, 'Preview');
-  }
-
-  /// Internal helper used by fcheck analysis and reporting.
-  bool _hasAnnotationNamed(List<Annotation> metadata, String annotationName) {
-    for (final annotation in metadata) {
-      final name = annotation.name;
-      if (name is SimpleIdentifier && name.name == annotationName) {
-        return true;
-      }
-      if (name is PrefixedIdentifier &&
-          name.identifier.name == annotationName) {
-        return true;
-      }
-    }
-    return false;
+    return hasAnnotationNamed(metadata, previewAnnotationName);
   }
 
   /// Internal helper used by fcheck analysis and reporting.

@@ -50,7 +50,7 @@ Detailed behavior and edge cases are documented in `RULES*.md`.
 - If project localization is `OFF`, hardcoded-string findings are also excluded from SVG warning tint/counters (`fcheck_files.svg`, `fcheck_folders.svg`, `fcheck_loc.svg`).
 - If localization is `ON`, hardcoded-strings is active and reports detailed issue entries.
 
-- Flutter projects: fcheck scans most string literals, then skips known non-user-facing categories such as imports, annotations, const declarations, explicit typed `String` declarations used as reusable identifiers/constants, localization calls, generated files, logger/debug output, `throw` diagnostics, `toString()` bodies, technical strings, paths, URLs, query strings, lookup keys, and similar infrastructure values.
+- Flutter projects: fcheck scans most string literals, then skips known non-user-facing categories such as imports, annotations, `@Preview` widget preview code, const declarations, explicit typed `String` declarations used as reusable identifiers/constants, localization calls, generated files, logger/debug output, `throw` diagnostics, `toString()` bodies, technical strings, paths, URLs, query strings, lookup keys, and similar infrastructure values.
 - Dart projects: fcheck keeps a narrower focus and primarily reports strings passed to `print()`.
 - Localization-aware behavior still applies:
   - localization `OFF`: summary count only, passive mode

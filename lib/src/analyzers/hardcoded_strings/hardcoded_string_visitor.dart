@@ -5,6 +5,7 @@ import 'package:fcheck/src/analyzers/hardcoded_strings/hardcoded_string_issue.da
 import 'package:fcheck/src/analyzers/hardcoded_strings/hardcoded_string_role_classifier.dart';
 import 'package:fcheck/src/analyzers/hardcoded_strings/hardcoded_string_site.dart';
 import 'package:fcheck/src/analyzers/hardcoded_strings/hardcoded_string_utils.dart';
+import 'package:fcheck/src/analyzers/shared/annotation_ast_utils.dart';
 import 'package:fcheck/src/analyzers/shared/directive_ast_utils.dart';
 import 'package:fcheck/src/models/ignore_config.dart';
 
@@ -138,6 +139,11 @@ class HardcodedStringVisitor extends GeneralizingAstVisitor<void> {
 
     // Skip strings in annotations
     if (_isInAnnotation(node)) {
+      return;
+    }
+
+    // Skip sample data in widget previews, which users never see
+    if (isInPreview(node)) {
       return;
     }
 

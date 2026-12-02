@@ -1,6 +1,7 @@
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:fcheck/src/analyzers/magic_numbers/magic_number_issue.dart';
+import 'package:fcheck/src/analyzers/shared/annotation_ast_utils.dart';
 import 'package:fcheck/src/models/ignore_config.dart';
 
 /// AST visitor that flags numeric literals that look like magic numbers.
@@ -53,6 +54,8 @@ class MagicNumberVisitor extends GeneralizingAstVisitor<void> {
     }
 
     if (_isInAnnotation(node) ||
+        // Widget previews pass sample data only the IDE shows
+        isInPreview(node) ||
         _isInConstDeclaration(node) ||
         _isInStaticConstDeclaration(node) ||
         _isInFinalIntDeclaration(node) ||

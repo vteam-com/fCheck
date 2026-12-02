@@ -7,6 +7,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Hardcoded strings and magic numbers analyzers skip literals inside declarations annotated `@Preview` (functions, methods and constructors, including prefixed forms such as `@ui.Preview`): Flutter widget previews pass sample data only the IDE shows, so it needs no localization or named constant.
+
 ## [1.6.5] – 2026-11-25
 
 ### Added
