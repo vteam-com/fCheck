@@ -226,16 +226,7 @@ Rect _computeFolderDimensions(
 
   final children = folderLevels == null
       ? node.children
-      : (List<FolderNode>.from(node.children)..sort((a, b) {
-          // Virtual folders ("...") are always positioned above regular subfolders
-          if (a.isVirtual && !b.isVirtual) return -1;
-          if (!a.isVirtual && b.isVirtual) return 1;
-
-          // Otherwise follow dependency levels
-          return (folderLevels[a.fullPath] ?? 0).compareTo(
-            folderLevels[b.fullPath] ?? 0,
-          );
-        }));
+      : _sortChildren(node.children, folderLevels);
 
   for (var i = 0; i < children.length; i++) {
     final childRect = _computeFolderDimensions(
@@ -344,17 +335,7 @@ void _positionFolders(
   var currentChildY = childStartY;
   final childX = startX + padding + childIndent;
 
-  final sortedChildren = List<FolderNode>.from(node.children)
-    ..sort((a, b) {
-      // Virtual folders ("...") are always positioned above regular subfolders
-      if (a.isVirtual && !b.isVirtual) return -1;
-      if (!a.isVirtual && b.isVirtual) return 1;
-
-      // Otherwise follow dependency levels
-      return (folderLevels[a.fullPath] ?? 0).compareTo(
-        folderLevels[b.fullPath] ?? 0,
-      );
-    });
+  final sortedChildren = _sortChildren(node.children, folderLevels);
 
   for (final child in sortedChildren) {
     _positionFolders(
@@ -378,6 +359,19 @@ void _positionFolders(
     currentChildY += childRect.height + childSpacing;
   }
 }
+
+/// [children] in drawing order: a virtual folder ("...") above the regular
+/// subfolders, then by ascending dependency level of [folderLevels].
+List<FolderNode> _sortChildren(
+  List<FolderNode> children,
+  Map<String, int> folderLevels,
+) => List<FolderNode>.from(children)
+  ..sort((a, b) {
+    if (a.isVirtual != b.isVirtual) return a.isVirtual ? -1 : 1;
+    return (folderLevels[a.fullPath] ?? 0).compareTo(
+      folderLevels[b.fullPath] ?? 0,
+    );
+  });
 
 /// Depth-first traversal so parents draw before their nested children.
 List<FolderNode> _collectDepthFirst(FolderNode root) {

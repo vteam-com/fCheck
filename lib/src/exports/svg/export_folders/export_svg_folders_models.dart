@@ -101,6 +101,18 @@ class _FolderEdge {
   final String sourceFolder;
   final String targetFolder;
   _FolderEdge(this.sourceFolder, this.targetFolder);
+
+  /// Identifies the edge, as `source->target`.
+  String get key => '$sourceFolder->$targetFolder';
+
+  /// Whether the analyzer reported a folder cycle for either folder.
+  bool isInCycle(Set<String> folderCycles) =>
+      folderCycles.contains(sourceFolder) ||
+      folderCycles.contains(targetFolder);
+
+  /// Whether the analyzer reported this edge depending on a folder above.
+  bool isUpward(Map<String, Set<String>> layerViolationEdges) =>
+      layerViolationEdges[sourceFolder]?.contains(targetFolder) ?? false;
 }
 
 /// Represents a file-to-file dependency edge.

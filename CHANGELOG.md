@@ -7,6 +7,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `folderLayersOf(dependencyGraph, issues: metrics.layersIssues)` returns the folder layers the folders diagram (`fcheck_folders.svg`) draws, for a tool to render the same view its own way: the folders nested as in the file tree (`FolderLayersFolder`, with its level, its files and sub folders in drawn order, a virtual `...` folder for the loose files of a folder with sub folders), and the dependencies between sibling folders (`FolderLayersDependency`, with the file imports making each, `FolderLayersImport`), marked upward (`wrongFolderLayer`) or in a folder cycle as the Layers issues report them. The diagram builds on the same code, so both always agree.
+
 ## [1.6.6] – 2026-12-02
 
 ### Changed

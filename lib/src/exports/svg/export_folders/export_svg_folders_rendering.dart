@@ -213,18 +213,8 @@ void _drawEdgeVerticalFolders(
   final Set<String> cycleEdges = <String>{};
   final Set<String> violationEdges = <String>{};
   for (final edge in edges) {
-    final edgeKey = '${edge.sourceFolder}->${edge.targetFolder}';
-    // Mark as cycle edge only if analyzer reported a folderCycle for this folder
-    if (folderCycles.contains(edge.sourceFolder) ||
-        folderCycles.contains(edge.targetFolder)) {
-      cycleEdges.add(edgeKey);
-    }
-    // Mark as violation edge ONLY if this specific edge is in the layerViolationEdges map
-    final violatingTargets = layerViolationEdges[edge.sourceFolder];
-    if (violatingTargets != null &&
-        violatingTargets.contains(edge.targetFolder)) {
-      violationEdges.add(edgeKey);
-    }
+    if (edge.isInCycle(folderCycles)) cycleEdges.add(edge.key);
+    if (edge.isUpward(layerViolationEdges)) violationEdges.add(edge.key);
   }
 
   // Group edges by their common parent path to create local gutters

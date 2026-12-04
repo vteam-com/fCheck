@@ -1,5 +1,9 @@
 import 'dart:math';
 
+import 'package:fcheck/src/analyzers/layers/folder_layers.dart';
+import 'package:fcheck/src/analyzers/layers/folder_layers_dependency.dart';
+import 'package:fcheck/src/analyzers/layers/folder_layers_folder.dart';
+import 'package:fcheck/src/analyzers/layers/folder_layers_import.dart';
 import 'package:fcheck/src/analyzers/layers/layers_issue.dart';
 import 'package:fcheck/src/analyzers/layers/layers_results.dart';
 import 'package:fcheck/src/analyzers/project_metrics.dart';
@@ -10,6 +14,7 @@ import 'package:fcheck/src/models/app_strings.dart';
 import 'package:fcheck/src/models/rect.dart';
 import 'package:path/path.dart' as p;
 
+part 'export_svg_folders_layers.dart';
 part 'export_svg_folders_models.dart';
 part 'export_svg_folders_paths.dart';
 part 'export_svg_folders_metrics_layout.dart';
