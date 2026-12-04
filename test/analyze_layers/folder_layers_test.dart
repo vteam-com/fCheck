@@ -79,6 +79,25 @@ void main() {
       );
     });
 
+    test('marks the upward dependencies the Layers issues report', () {
+      final graph = {
+        'lib/a/x.dart': ['lib/b/y.dart'],
+        'lib/a/z.dart': ['lib/c/w.dart'],
+        'lib/c/w.dart': ['lib/b/y.dart'],
+        'lib/b/y.dart': ['lib/c/v.dart'],
+        'lib/c/v.dart': <String>[],
+      };
+
+      final layers = folderLayersOf(graph, issues: validateLayers(graph));
+
+      final upward = layers.dependencies.where((edge) => edge.isUpward);
+      expect(upward.map((edge) => '${edge.source}->${edge.target}'), ['c->b']);
+      final import = upward.single.imports.single;
+      expect(import.sourceFile, 'lib/c/w.dart');
+      expect(import.targetFile, 'lib/b/y.dart');
+      expect(import.isUpward, isTrue);
+    });
+
     test('without issues, nothing is judged', () {
       final layers = folderLayersOf({
         'lib/widgets/card.dart': ['lib/panels/style.dart'],

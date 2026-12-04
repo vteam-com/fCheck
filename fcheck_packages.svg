@@ -347,7 +347,7 @@
     font-weight: 900;
   }
 </style>
-<text x="600.0" y="28.0" class="packageLabelTitle" text-anchor="middle">fcheck v1.6.6</text>
+<text x="600.0" y="28.0" class="packageLabelTitle" text-anchor="middle">fcheck v1.6.7</text>
 <g class="packageMetadataPill"><title>Dart &gt;=3.13.0 &lt;4.0.0</title><rect x="553.0" y="36.0" width="94.0" height="9.0" rx="4.5" ry="4.5" class="packageMetadataPillShape"/><text x="600.0" y="41" class="packageLabelMetadata" text-anchor="middle" dominant-baseline="middle">Dart &gt;=3.13.0 &lt;4.0.0</text></g>
 <text x="280.0" y="70.0" class="packageLabelSection">dependencies (6 items)</text>
 <line x1="280.0" y1="76.0" x2="480.0" y2="76.0" stroke="#1d4ed8" stroke-width="2.0" opacity="0.9"/>
@@ -469,11 +469,11 @@
 </g>
 <g>
   <path d="M 920.0 230.0 H 965.0 Q 971.0 230.0 971.0 236.0 V 1746.0 Q 971.0 1752.0 965.0 1752.0 H 740.0" class="edgeVertical"/>
-  <title>test -> shelf_packages_handler v3.0.2</title>
+  <title>test -> shelf_packages_handler v3.0.3</title>
 </g>
 <g>
   <path d="M 920.0 230.0 H 968.0 Q 974.0 230.0 974.0 236.0 V 1805.0 Q 974.0 1811.0 968.0 1811.0 H 740.0" class="edgeVertical"/>
-  <title>test -> shelf_static v1.2.0</title>
+  <title>test -> shelf_static v1.2.1</title>
 </g>
 <g>
   <path d="M 920.0 230.0 H 971.0 Q 977.0 230.0 977.0 236.0 V 1874.0 Q 977.0 1880.0 971.0 1880.0 H 740.0" class="edgeVertical"/>
@@ -851,10 +851,10 @@
   <path d="M 746.0,1694.0 L 734.0,1687.0 Q 731.0,1687.0 731.0,1690.0 L 731.0,1698.0 Q 731.0,1701.0 734.0,1701.0 Z" fill="#10b981"/>
   <text x="735.68" y="1695.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. http_parser</title></g><g class="packageNode">
 <rect x="460.0" y="1726.0" width="280.0" height="52.0" rx="8.0" ry="8.0" fill="#f8fafc" stroke="#64748b" stroke-width="1" stroke-dasharray="4,2"/>
-<g class="packageMetadataPill"><title>Dart &gt;=2.17.0 &lt;3.0.0</title><rect x="553.0" y="1765.0" width="94.0" height="9.0" rx="4.5" ry="4.5" class="packageMetadataPillShape"/><text x="600.0" y="1770" class="packageLabelMetadata" text-anchor="middle" dominant-baseline="middle">Dart &gt;=2.17.0 &lt;3.0.0</text></g>
-<g class="platformBadge platformBadge--dart"><title>Dart SDK &gt;=2.17.0 &lt;3.0.0</title><rect x="586.0" y="1749.0" width="28.0" height="13.0" rx="6.5" ry="6.5" fill="#0175c2" stroke="#0369a1" stroke-width="0.6"/><text x="600.0" y="1755.5" class="packageLabelPlatformBadge" text-anchor="middle" dominant-baseline="middle">Dart</text></g>
+<g class="packageMetadataPill"><title>Dart ^3.9.0</title><rect x="571.45" y="1765.0" width="57.099999999999994" height="9.0" rx="4.5" ry="4.5" class="packageMetadataPillShape"/><text x="600.0" y="1770" class="packageLabelMetadata" text-anchor="middle" dominant-baseline="middle">Dart ^3.9.0</text></g>
+<g class="platformBadge platformBadge--dart"><title>Dart SDK ^3.9.0</title><rect x="586.0" y="1749.0" width="28.0" height="13.0" rx="6.5" ry="6.5" fill="#0175c2" stroke="#0369a1" stroke-width="0.6"/><text x="600.0" y="1755.5" class="packageLabelPlatformBadge" text-anchor="middle" dominant-baseline="middle">Dart</text></g>
 <text x="468.0" y="1744.0" class="packageLabelDerivedName packageLabelCaption" text-anchor="start">shelf_packages_handler</text>
-<text x="732.0" y="1744.0" class="packageLabelDerivedVersion" text-anchor="end">^3.0.2</text>
+<text x="732.0" y="1744.0" class="packageLabelDerivedVersion" text-anchor="end">^3.0.3</text>
 </g>
 <g class="badge incomingBadge">
   <path d="M 734.0,1752.0 L 746.0,1745.0 Q 749.0,1745.0 749.0,1748.0 L 749.0,1756.0 Q 749.0,1759.0 746.0,1759.0 Z" fill="#3b82f6"/>
@@ -863,7 +863,7 @@
 <g class="packageMetadataPill"><title>Dart ^3.9.0</title><rect x="571.45" y="1829.0" width="57.099999999999994" height="9.0" rx="4.5" ry="4.5" class="packageMetadataPillShape"/><text x="600.0" y="1834" class="packageLabelMetadata" text-anchor="middle" dominant-baseline="middle">Dart ^3.9.0</text></g>
 <g class="platformBadge platformBadge--dart"><title>Dart SDK ^3.9.0</title><rect x="586.0" y="1813.0" width="28.0" height="13.0" rx="6.5" ry="6.5" fill="#0175c2" stroke="#0369a1" stroke-width="0.6"/><text x="600.0" y="1819.5" class="packageLabelPlatformBadge" text-anchor="middle" dominant-baseline="middle">Dart</text></g>
 <text x="468.0" y="1808.0" class="packageLabelDerivedName packageLabelCaption" text-anchor="start">shelf_static</text>
-<text x="732.0" y="1808.0" class="packageLabelDerivedVersion" text-anchor="end">^1.2.0</text>
+<text x="732.0" y="1808.0" class="packageLabelDerivedVersion" text-anchor="end">^1.2.1</text>
 </g>
 <g class="badge incomingBadge">
   <path d="M 734.0,1811.0 L 746.0,1804.0 Q 749.0,1804.0 749.0,1807.0 L 749.0,1815.0 Q 749.0,1818.0 746.0,1818.0 Z" fill="#3b82f6"/>

@@ -198,6 +198,8 @@ void main() {
 
 To check a planned change before making it, such as moving files between folders, give `validateLayers` the dependency graph it would make: it returns the Layers issues fCheck would then report, the same as `metrics.layersIssues` for the current graph (`metrics.dependencyGraph`).
 
+To draw the folders diagram your own way, `folderLayersOf(metrics.dependencyGraph, issues: metrics.layersIssues)` returns what `fcheck_folders.svg` shows: the folders nested as in the file tree with their levels and files, and the dependencies between sibling folders with the imports making them, flagged upward or in a cycle.
+
 #### Real-world example: FIDE
 
 [FIDE](https://github.com/vteam-com/FIDE) runs fCheck on a background isolate and loosens duplicate detection to catch code that was copied and has since drifted, before feeding the findings to its AI review:
@@ -270,7 +272,7 @@ fcheck --strict
 
 ```bash
 $ fcheck .
-↓------------------------------ fCheck 1.6.6 -------------------------------↓
+↓------------------------------ fCheck 1.6.7 -------------------------------↓
 Input              : /path/to/project
 Dart Project       : my-cool-app (version: 9.0.0)
 Platforms          : [✓Android] [✓iOS]  [✓MacOS] [✓Windows] [✓Linux]   [✓Web]
