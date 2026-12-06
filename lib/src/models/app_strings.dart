@@ -13,6 +13,8 @@ class AppStrings {
       'Error: Invalid arguments provided.';
   static const String strictHelp =
       'Exit with code (100 - score) if compliance score is below 100%.';
+  static const String fixHelp =
+      'Automatically fix sorting issues by writing sorted code (and pubspec.yaml dependencies, when linted) back to files';
   static const String svgShortcutHelp =
       'Shortcut to generate all SVG outputs (packages, files, folders, and LOC treemap)';
   static const String svgDependencyGraphHelp =

@@ -266,7 +266,7 @@ fcheck --strict
     - relative imports
   - Inserts one blank line between import groups.
   - Rewrites relative imports that resolve under `lib/` to `package:<this-package>/...`.
-  - Sorts the `dependencies`, `dev_dependencies` and `dependency_overrides` of `pubspec.yaml` by package name, only when the project's `analysis_options.yaml` (or a file it includes, such as `package:very_good_analysis/...`) turns on the Dart `sort_pub_dependencies` lint, which `dart fix` cannot fix; a project not linting it keeps its order. Each entry keeps the comments above it and its nested lines, and blank lines stay in place.
+  - Sorts the `dependencies`, `dev_dependencies` and `dependency_overrides` of `pubspec.yaml` by package name, only when the project's nearest `analysis_options.yaml` (in the project or a parent folder, as in a monorepo; or a file it includes, such as `package:very_good_analysis/...`) turns on the Dart `sort_pub_dependencies` lint, which `dart fix` cannot fix; a project not linting it keeps its order. Each entry keeps the comments above it and its nested lines, and blank lines stay in place.
 - Does not auto-fix other analyzers; it only reports their issues.
 
 ## Sample Bash Output

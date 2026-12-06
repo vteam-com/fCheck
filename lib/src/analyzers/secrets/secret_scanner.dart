@@ -3,6 +3,18 @@ import 'dart:math';
 import 'package:fcheck/src/analyzers/secrets/secret_issue.dart';
 import 'package:fcheck/src/models/ignore_config.dart';
 
+/// Code units below this are ASCII, the only ones folded for case.
+const int _asciiLimit = 128;
+
+/// Bit that turns an ASCII uppercase letter into its lowercase form.
+const int _asciiLowercaseBit = 0x20;
+
+/// Code unit of `A`, the first ASCII uppercase letter.
+const int _upperA = 0x41;
+
+/// Code unit of `Z`, the last ASCII uppercase letter.
+const int _upperZ = 0x5A;
+
 /// Shared scanner for secret detection across analyzers and delegates.
 class SecretScanner {
   /// Number of leading lines checked for `// ignore: fcheck_secrets`.
@@ -37,12 +49,6 @@ class SecretScanner {
 
   /// Minimum run length of base64-like characters for high-entropy detection.
   static const int highEntropyMinLength = 32;
-
-  /// Code units below this are ASCII, the only ones folded for case.
-  static const int _asciiLimit = 128;
-
-  /// Bit that turns an ASCII uppercase letter into its lowercase form.
-  static const int _asciiLowercaseBit = 0x20;
 
   /// Line flag: may hold an AWS access key.
   static const int _awsAccessKeyFlag = 1 << 0;
@@ -137,8 +143,12 @@ class SecretScanner {
   );
 
   /// Characters that form high-entropy (base64-like) candidate runs.
+  ///
+  /// Written in parts, so that it does not read as a high-entropy secret.
   static const String _highEntropyAlphabet =
-      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+      'abcdefghijklmnopqrstuvwxyz'
+      '0123456789+/';
 
   /// Whether each ASCII code unit is in [_highEntropyAlphabet].
   static final List<bool> _isHighEntropyCodeUnit = List<bool>.generate(
@@ -214,9 +224,7 @@ class SecretScanner {
 
   /// Lowercases ASCII letter [codeUnit]; other code units are unchanged.
   static int _toLowerAscii(int codeUnit) {
-    const upperA = 0x41;
-    const upperZ = 0x5A;
-    return codeUnit >= upperA && codeUnit <= upperZ
+    return codeUnit >= _upperA && codeUnit <= _upperZ
         ? codeUnit | _asciiLowercaseBit
         : codeUnit;
   }

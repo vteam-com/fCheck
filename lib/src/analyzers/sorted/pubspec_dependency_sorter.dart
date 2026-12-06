@@ -42,19 +42,22 @@ abstract final class PubspecDependencySorter {
   /// or not its project lints them.
   ///
   /// Returns true when the file was rewritten; false when it is missing,
-  /// already sorted, or could not be sorted without changing what it
-  /// declares.
+  /// can't be read or written, is already sorted, or could not be sorted
+  /// without changing what it declares.
   static bool sortFile(File pubspec) {
     if (!pubspec.existsSync()) {
       return false;
     }
-    final yaml = pubspec.readAsStringSync();
-    final sorted = sort(yaml);
-    if (sorted == null) {
+    try {
+      final sorted = sort(pubspec.readAsStringSync());
+      if (sorted == null) {
+        return false;
+      }
+      pubspec.writeAsStringSync(sorted);
+      return true;
+    } on FileSystemException {
       return false;
     }
-    pubspec.writeAsStringSync(sorted);
-    return true;
   }
 
   /// [yaml] with each dependency section in package name order; null when
@@ -177,10 +180,16 @@ abstract final class PubspecDependencySorter {
     _ => '$node',
   };
 
-  /// Whether [a] and [b] list the same entries in the same order.
-  static bool _sameOrder(List<Object> a, List<Object> b) {
+  /// Whether [a] and [b] list entries of the same names in the same order.
+  ///
+  /// Names are compared, not the entry records: records have no reliable
+  /// identity.
+  static bool _sameOrder(
+    List<({String name, List<String> lines})> a,
+    List<({String name, List<String> lines})> b,
+  ) {
     for (var i = 0; i < a.length; i++) {
-      if (!identical(a[i], b[i])) {
+      if (a[i].name != b[i].name) {
         return false;
       }
     }

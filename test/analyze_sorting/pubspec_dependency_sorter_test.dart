@@ -117,6 +117,29 @@ void main() {
       expect(pubspec.readAsStringSync(), _unsorted);
     });
 
+    test('sortFile leaves a sorted pubspec unwritten', () {
+      pubspec.writeAsStringSync(_sorted);
+
+      expect(PubspecDependencySorter.sortFile(pubspec), isFalse);
+      expect(pubspec.readAsStringSync(), _sorted);
+    });
+
+    test('fix analyzes a project whose pubspec is not UTF-8', () {
+      const latin1Byte = 0xE9;
+      lintPubspec();
+      pubspec.writeAsBytesSync([
+        ...'# caf'.codeUnits,
+        latin1Byte,
+        ...'\n$_unsorted'.codeUnits,
+      ]);
+
+      expect(PubspecDependencySorter.sortFile(pubspec), isFalse);
+      expect(
+        () => AnalyzeFolder(project, fix: true).analyze(),
+        returnsNormally,
+      );
+    });
+
     test('leaves the pubspec as it is without fix', () {
       lintPubspec();
 

@@ -32,10 +32,14 @@ Shared analysis/exclusion conventions are defined in `RULES.md`.
   `dependencies`, `dev_dependencies` and `dependency_overrides` sections of
   its `pubspec.yaml` are sorted by package name; a project not linting it
   keeps its order:
-  - the lint counts as on when `analysis_options.yaml` or a file it
-    `include`s lists it under `linter: rules:` or sets it to true, the
-    including file overriding its includes; `package:` includes resolve
-    through `.dart_tool/package_config.json` (`AnalysisOptionsLints`);
+  - the lint counts as on when the nearest `analysis_options.yaml` (in the
+    project folder or, as in a monorepo, the first parent folder holding
+    one) or a file it `include`s lists it under `linter: rules:` or sets it
+    to true, the including file overriding its includes and a file included
+    from two branches applying each time; `package:` includes resolve
+    through the nearest `.dart_tool/package_config.json`
+    (`AnalysisOptionsLints`); an options file that can't be read counts as
+    not linting it;
   - each entry moves with the comment lines right above it and the lines
     nested under it (`sdk: flutter`, `path: ...`);
   - blank lines between entries stay where they were;

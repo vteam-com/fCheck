@@ -10,37 +10,81 @@ const String _linterKey = 'linter';
 const String _rulesKey = 'rules';
 const String _packageScheme = 'package:';
 const String _packageLibFolder = 'lib';
+const String _dartToolFolder = '.dart_tool';
+const String _packageConfigFileName = 'package_config.json';
 
 /// The lint rules a project's `analysis_options.yaml` turns on, as the Dart
-/// analyzer reads them: the files it `include`s first, in order, then its
-/// own `linter: rules:`, each overriding what came before.
+/// analyzer reads them: the nearest such file, in the project folder or the
+/// first parent folder holding one (as in a monorepo), its `include`d files
+/// first, in order, then its own `linter: rules:`, each overriding what came
+/// before.
 ///
 /// Rules listed (`- rule_name`) or set to true are on; set to false, off.
-/// `package:` includes resolve through `.dart_tool/package_config.json`, so
-/// a lint set such as `very_good_analysis` counts only once resolved.
+/// `package:` includes resolve through the nearest
+/// `.dart_tool/package_config.json` (a pub workspace keeps it at its root),
+/// so a lint set such as `very_good_analysis` counts only once resolved.
 abstract final class AnalysisOptionsLints {
   /// Whether the analysis options of the project at [projectRoot] turn the
-  /// lint [rule] on; false when the project has no `analysis_options.yaml`.
+  /// lint [rule] on; false when neither the project nor a parent folder has
+  /// a readable `analysis_options.yaml`.
   static bool isEnabled(Directory projectRoot, String rule) {
-    final options = File(p.join(projectRoot.path, _analysisOptionsFileName));
+    final options = _nearest(
+      projectRoot,
+      (folder) => File(p.join(folder.path, _analysisOptionsFileName)),
+    );
+    if (options == null) {
+      return false;
+    }
     final rules = _rulesOf(
       options,
-      packageRoots: readPackageRoots(projectRoot),
-      visited: <String>{},
+      packageRoots: _packageRoots(projectRoot),
+      includePath: <String>{},
     );
     return rules[rule] ?? false;
   }
 
+  /// The file [fileIn] names in [start] or the nearest parent folder where
+  /// it exists; null when there is none.
+  static File? _nearest(Directory start, File Function(Directory) fileIn) {
+    var folder = start.absolute;
+    while (true) {
+      final file = fileIn(folder);
+      if (file.existsSync()) {
+        return file;
+      }
+      final parent = folder.parent;
+      if (parent.path == folder.path) {
+        return null;
+      }
+      folder = parent;
+    }
+  }
+
+  /// Package roots from the nearest resolved package config, from
+  /// [projectRoot] up.
+  static Map<String, Directory> _packageRoots(Directory projectRoot) {
+    final config = _nearest(
+      projectRoot,
+      (folder) =>
+          File(p.join(folder.path, _dartToolFolder, _packageConfigFileName)),
+    );
+    // The config sits in `.dart_tool`, inside the folder it resolves.
+    return config == null
+        ? const <String, Directory>{}
+        : readPackageRoots(config.parent.parent);
+  }
+
   /// The rules [options] turns on or off, its includes first; none when it
-  /// can't be read or was already read ([visited]), so an include cycle
-  /// ends.
+  /// can't be read or is already being read up the include chain
+  /// ([includePath]), so an include cycle ends while a file included twice
+  /// from separate branches applies each time, as in the analyzer.
   static Map<String, bool> _rulesOf(
     File options, {
     required Map<String, Directory> packageRoots,
-    required Set<String> visited,
+    required Set<String> includePath,
   }) {
     final path = p.normalize(options.absolute.path);
-    if (!visited.add(path) || !options.existsSync()) {
+    if (includePath.contains(path) || !options.existsSync()) {
       return const {};
     }
     final Object? yaml;
@@ -48,11 +92,14 @@ abstract final class AnalysisOptionsLints {
       yaml = loadYaml(options.readAsStringSync());
     } on YamlException {
       return const {};
+    } on FileSystemException {
+      return const {};
     }
     if (yaml is! YamlMap) {
       return const {};
     }
     final rules = <String, bool>{};
+    includePath.add(path);
     for (final include in _includes(yaml[_includeKey])) {
       final included = _resolve(
         include,
@@ -61,10 +108,15 @@ abstract final class AnalysisOptionsLints {
       );
       if (included != null) {
         rules.addAll(
-          _rulesOf(included, packageRoots: packageRoots, visited: visited),
+          _rulesOf(
+            included,
+            packageRoots: packageRoots,
+            includePath: includePath,
+          ),
         );
       }
     }
+    includePath.remove(path);
     final linter = yaml[_linterKey];
     if (linter is YamlMap) {
       rules.addAll(_ownRules(linter[_rulesKey]));

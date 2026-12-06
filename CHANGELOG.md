@@ -11,12 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `--fix` sorts the `dependencies`, `dev_dependencies` and `dependency_overrides` of the project's `pubspec.yaml` by package name when its analysis options turn on the Dart `sort_pub_dependencies` lint (directly or through an `include`, `package:` ones resolved through `.dart_tool/package_config.json`), which `dart fix` cannot fix; a project not linting it keeps its order. Each entry moves with the comments above it and its nested lines, blank lines stay in place, and the file is written only when it still parses to the same values.
+- `--fix` sorts the `dependencies`, `dev_dependencies` and `dependency_overrides` of the project's `pubspec.yaml` by package name when its analysis options turn on the Dart `sort_pub_dependencies` lint in its nearest `analysis_options.yaml` (in the project folder or, as in a monorepo, a parent folder; directly or through an `include`, `package:` ones resolved through the nearest `.dart_tool/package_config.json`), which `dart fix` cannot fix; a project not linting it keeps its order. Each entry moves with the comments above it and its nested lines, blank lines stay in place, and the file is written only when it still parses to the same values.
 - `PubspecDependencySorter` (`sortProject` for a project that lints it, `sort` for text, `sortFile` for a file) is exported, so tools embedding fCheck can apply the same sort.
 
 ### Changed
 
-- Faster analysis (about 30% on a large project such as the Flutter framework), with identical results: test files are parsed once instead of twice; duplicate-code matching compares only snippets of the same parameter signature and close token counts, as integers, and rules out most pairs with a cheap bag-distance bound before the edit distance; snippets too short in lines skip tokenizing; the secrets scan runs each costly regex only on lines holding its literal marker; and source sorting compares class bodies without regexes.
+- Faster analysis (about 30% on a large project such as the Flutter framework), with identical source-file results: test files are parsed once instead of twice, now with the same SDK language version as source files (a test file that only parsed under a newer analyzer language version may now count, or the reverse) and skipping unreadable test files; duplicate-code matching compares only snippets of the same parameter signature and close token counts, as integers, and rules out most pairs with a cheap bag-distance bound before the edit distance; snippets too short in lines skip tokenizing; the secrets scan runs each costly regex only on lines holding its literal marker; and source sorting compares class bodies without regexes.
 
 ## [1.6.7] – 2026-12-04
 
