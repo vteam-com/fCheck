@@ -2,7 +2,7 @@
 
 ## Overview
 
-This rule checks ordering of members inside Flutter widget classes and can optionally auto-fix the ordering. In fix mode, it also sorts import directives.
+This rule checks ordering of members inside Flutter widget classes and can optionally auto-fix the ordering. In fix mode, it also sorts import directives and the dependencies of `pubspec.yaml`.
 
 Shared analysis/exclusion conventions are defined in `RULES.md`.
 
@@ -27,6 +27,20 @@ Shared analysis/exclusion conventions are defined in `RULES.md`.
 - In `--fix` mode, relative imports that resolve under `lib/` are rewritten to
   `package:<this-package>/...` before sorting.
 - A single blank line is inserted between distinct import groups.
+- In `--fix` mode, when the project's analysis options turn on the Dart
+  `sort_pub_dependencies` lint (`dart fix` has no fix for it), the
+  `dependencies`, `dev_dependencies` and `dependency_overrides` sections of
+  its `pubspec.yaml` are sorted by package name; a project not linting it
+  keeps its order:
+  - the lint counts as on when `analysis_options.yaml` or a file it
+    `include`s lists it under `linter: rules:` or sets it to true, the
+    including file overriding its includes; `package:` includes resolve
+    through `.dart_tool/package_config.json` (`AnalysisOptionsLints`);
+  - each entry moves with the comment lines right above it and the lines
+    nested under it (`sdk: flutter`, `path: ...`);
+  - blank lines between entries stay where they were;
+  - sections in flow style (`dependencies: {}`) are left alone;
+  - the file is written only when it still parses to the same values.
 
 ## How It Works
 
@@ -34,6 +48,8 @@ Shared analysis/exclusion conventions are defined in `RULES.md`.
 - It compares the sorted body to the original body with whitespace normalization.
 - If different and `fix` is false, it emits `SourceSortIssue`.
 - If `fix` is true (CLI `--fix`), it rewrites unsorted class bodies and reorders import directives.
+- If `fix` is true, `AnalyzeFolder.analyze` also runs `PubspecDependencySorter.sortProject`, which sorts the project's `pubspec.yaml` only when its analysis options lint it. Tools can call `PubspecDependencySorter.sort` (text in, text out) or `sortFile` themselves; it is exported from `package:fcheck/fcheck.dart`.
+- Pubspec dependency order is fixed only, never reported: `dart analyze` reports it when the `sort_pub_dependencies` lint is enabled.
 
 ## Ignores and Exclusions
 
@@ -50,6 +66,8 @@ Shared analysis/exclusion conventions are defined in `RULES.md`.
 - `lib/src/analyzers/sorted/sort_members.dart`
 - `lib/src/models/class_visitor.dart`
 - `lib/src/analyzers/sorted/sort_issue.dart`
+- `lib/src/analyzers/sorted/pubspec_dependency_sorter.dart`
+- `lib/src/analyzers/shared/analysis_options_lints.dart`
 - `lib/src/analyzer_runner/analyzer_delegates.dart`
 
 ## Notes

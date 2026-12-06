@@ -143,8 +143,7 @@ ArgParser createConsoleArgParser() => ArgParser()
   ..addFlag(
     'fix',
     abbr: 'f',
-    help:
-        'Automatically fix sorting issues by writing sorted code back to files',
+    help: 'Automatically fix sorting issues by writing sorted code (and pubspec.yaml dependencies, when linted) back to files',
     negatable: false,
   )
   ..addFlag('svg', help: AppStrings.svgShortcutHelp, negatable: false)

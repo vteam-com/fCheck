@@ -57,6 +57,7 @@ import 'package:fcheck/src/analyzers/secrets/secret_delegate.dart';
 import 'package:fcheck/src/analyzers/secrets/secret_issue.dart';
 import 'package:fcheck/src/analyzers/shared/dependency_uri_utils.dart';
 import 'package:fcheck/src/analyzers/shared/generated_file_utils.dart';
+import 'package:fcheck/src/analyzers/sorted/pubspec_dependency_sorter.dart';
 import 'package:fcheck/src/analyzers/sorted/sort_issue.dart';
 import 'package:fcheck/src/analyzers/sorted/source_sort_delegate.dart';
 import 'package:fcheck/src/analyzers/widget_state/widget_state_analyzer.dart';
@@ -102,6 +103,7 @@ export 'package:fcheck/src/analyzers/localization/localization_sync.dart';
 export 'package:fcheck/src/analyzers/magic_numbers/magic_number_issue.dart';
 export 'package:fcheck/src/analyzers/project_metrics.dart';
 export 'package:fcheck/src/analyzers/secrets/secret_issue.dart';
+export 'package:fcheck/src/analyzers/sorted/pubspec_dependency_sorter.dart';
 export 'package:fcheck/src/analyzers/sorted/sort_issue.dart';
 export 'package:fcheck/src/analyzers/widget_state/widget_state_issue.dart';
 export 'package:fcheck/src/exports/svg/export_folders/export_svg_folders.dart'
@@ -318,6 +320,9 @@ class AnalyzeFolder {
     final sourceSortingEnabled = _isAnalyzerEnabled(
       AnalyzerDomain.sourceSorting,
     );
+    if (fix && sourceSortingEnabled) {
+      PubspecDependencySorter.sortProject(projectRoot);
+    }
     final layersEnabled = _isAnalyzerEnabled(AnalyzerDomain.layers);
     final secretsEnabled = _isAnalyzerEnabled(AnalyzerDomain.secrets);
     final deadCodeEnabled = _isAnalyzerEnabled(AnalyzerDomain.deadCode);

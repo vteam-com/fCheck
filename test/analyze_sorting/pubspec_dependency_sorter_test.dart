@@ -1,0 +1,128 @@
+import 'dart:io';
+
+import 'package:fcheck/fcheck.dart';
+import 'package:path/path.dart' as p;
+import 'package:test/test.dart';
+
+/// A pubspec whose dependencies and dev dependencies are out of order,
+/// with comments above entries, nested entries, blank lines and a comment
+/// closing a section.
+const String _unsorted = '''
+name: demo
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Pinned by the SDK
+  material_color_utilities: 0.13.0
+  yaml: 3.1.4
+  list_english_words: ^0.2.0
+
+dev_dependencies:
+
+  flutter_test:
+    sdk: flutter
+
+  coverage: 1.16.2
+  # Lints
+  flutter_lints: ^6.0.0 # recommended
+
+# The Flutter section
+flutter:
+  uses-material-design: true
+''';
+
+/// [_unsorted] sorted, its blank lines where they were.
+const String _sorted = '''
+name: demo
+
+dependencies:
+  flutter:
+    sdk: flutter
+  list_english_words: ^0.2.0
+  # Pinned by the SDK
+  material_color_utilities: 0.13.0
+  yaml: 3.1.4
+
+dev_dependencies:
+
+  coverage: 1.16.2
+
+  # Lints
+  flutter_lints: ^6.0.0 # recommended
+  flutter_test:
+    sdk: flutter
+
+# The Flutter section
+flutter:
+  uses-material-design: true
+''';
+
+void main() {
+  group('PubspecDependencySorter.sort', () {
+    test('orders each section by package name, comments kept', () {
+      expect(PubspecDependencySorter.sort(_unsorted), _sorted);
+    });
+
+    test('leaves a sorted pubspec alone', () {
+      expect(PubspecDependencySorter.sort(_sorted), isNull);
+      expect(PubspecDependencySorter.sort('name: demo\n'), isNull);
+      expect(
+        PubspecDependencySorter.sort('name: demo\ndependencies: {}\n'),
+        isNull,
+      );
+    });
+
+    test('sorts dependency overrides too', () {
+      expect(
+        PubspecDependencySorter.sort(
+          'dependency_overrides:\n  b:\n    path: ../b\n  a: 1.0.0\n',
+        ),
+        'dependency_overrides:\n  a: 1.0.0\n  b:\n    path: ../b\n',
+      );
+    });
+  });
+
+  group('AnalyzeFolder', () {
+    late Directory project;
+    late File pubspec;
+
+    setUp(() {
+      project = Directory.systemTemp.createTempSync('fcheck_pubspec_sort_');
+      pubspec = File(p.join(project.path, PubspecDependencySorter.fileName))
+        ..writeAsStringSync(_unsorted);
+      File(p.join(project.path, 'lib', 'main.dart'))
+        ..createSync(recursive: true)
+        ..writeAsStringSync('void main() {}\n');
+    });
+    tearDown(() => project.deleteSync(recursive: true));
+
+    /// Has the project's analysis options turn the sorting lint on.
+    void lintPubspec() => File(p.join(project.path, 'analysis_options.yaml'))
+        .writeAsStringSync(
+          'linter:\n  rules:\n    - ${PubspecDependencySorter.lintRule}\n',
+        );
+
+    test('sorts the pubspec dependencies with fix when linted', () {
+      lintPubspec();
+
+      AnalyzeFolder(project, fix: true).analyze();
+
+      expect(pubspec.readAsStringSync(), _sorted);
+    });
+
+    test('leaves a pubspec the project does not lint as it is', () {
+      AnalyzeFolder(project, fix: true).analyze();
+
+      expect(pubspec.readAsStringSync(), _unsorted);
+    });
+
+    test('leaves the pubspec as it is without fix', () {
+      lintPubspec();
+
+      AnalyzeFolder(project).analyze();
+
+      expect(pubspec.readAsStringSync(), _unsorted);
+    });
+  });
+}

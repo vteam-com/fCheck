@@ -7,6 +7,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `--fix` sorts the `dependencies`, `dev_dependencies` and `dependency_overrides` of the project's `pubspec.yaml` by package name when its analysis options turn on the Dart `sort_pub_dependencies` lint (directly or through an `include`, `package:` ones resolved through `.dart_tool/package_config.json`), which `dart fix` cannot fix; a project not linting it keeps its order. Each entry moves with the comments above it and its nested lines, blank lines stay in place, and the file is written only when it still parses to the same values.
+- `PubspecDependencySorter` (`sortProject` for a project that lints it, `sort` for text, `sortFile` for a file) is exported, so tools embedding fCheck can apply the same sort.
+
 ## [1.6.7] – 2026-12-04
 
 ### Added

@@ -206,7 +206,7 @@ These `RULES_*.md` files are the source of truth for rule behavior. Keep
 
 - `fcheck` analyze current directory
 - `fcheck /path/to/project` analyze specific project
-- `fcheck --fix` auto-fix sorting issues (Flutter class members + import directive order)
+- `fcheck --fix` auto-fix sorting issues (Flutter class members, import directive order, `pubspec.yaml` dependency order when linted)
 - `fcheck --exclude "**/generated/**"` exclude glob patterns
 - `fcheck --excluded` list excluded files and directories
 - `fcheck --ignores` list project ignore/suppression entries (`.fcheck` + Dart directives)

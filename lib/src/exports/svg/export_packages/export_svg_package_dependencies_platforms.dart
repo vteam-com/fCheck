@@ -1,10 +1,6 @@
 part of 'export_svg_package_dependencies.dart';
 
-const String _dartToolDirectoryName = '.dart_tool';
-const String _packageConfigFileName = 'package_config.json';
-const String _packageConfigPackagesKey = 'packages';
 const String _packageConfigNameKey = 'name';
-const String _packageConfigRootUriKey = 'rootUri';
 const String _environmentKey = 'environment';
 const String _sdkKey = 'sdk';
 const String _platformsKey = 'platforms';
@@ -185,7 +181,7 @@ Map<String, PackagePlatformSupport> readPackagePlatformSupportByPackage(
     return const <String, PackagePlatformSupport>{};
   }
 
-  final packageRootsByName = _readPackageRootsFromPackageConfig(directory);
+  final packageRootsByName = readPackageRoots(directory);
   if (packageRootsByName.isEmpty) {
     return const <String, PackagePlatformSupport>{};
   }
@@ -209,62 +205,6 @@ Map<String, PackagePlatformSupport> readPackagePlatformSupportByPackage(
     }
   }
   return supportByPackage;
-}
-
-/// Resolves package root directories from `.dart_tool/package_config.json`.
-///
-/// The package config can contain both file URIs and relative root URIs, so
-/// roots are resolved against the config file location before checking for a
-/// readable package directory.
-Map<String, Directory> _readPackageRootsFromPackageConfig(Directory directory) {
-  final packageConfigFile = File(
-    p.join(directory.path, _dartToolDirectoryName, _packageConfigFileName),
-  );
-  if (!packageConfigFile.existsSync()) {
-    return const <String, Directory>{};
-  }
-
-  try {
-    final parsed = jsonDecode(packageConfigFile.readAsStringSync());
-    if (parsed is! Map<String, dynamic>) {
-      return const <String, Directory>{};
-    }
-
-    final packages = parsed[_packageConfigPackagesKey];
-    if (packages is! List<dynamic>) {
-      return const <String, Directory>{};
-    }
-
-    final packageConfigDirectoryUri = packageConfigFile.parent.uri;
-    final packageRootsByName = <String, Directory>{};
-    for (final packageEntry in packages) {
-      if (packageEntry is! Map<String, dynamic>) {
-        continue;
-      }
-      final packageName = packageEntry[_packageConfigNameKey];
-      final rootUri = packageEntry[_packageConfigRootUriKey];
-      if (packageName is! String || packageName.trim().isEmpty) {
-        continue;
-      }
-      if (rootUri is! String || rootUri.trim().isEmpty) {
-        continue;
-      }
-
-      final resolvedRootUri = packageConfigDirectoryUri.resolve(rootUri);
-      if (resolvedRootUri.scheme != 'file') {
-        continue;
-      }
-
-      final packageRoot = Directory.fromUri(resolvedRootUri);
-      if (!packageRoot.existsSync()) {
-        continue;
-      }
-      packageRootsByName[packageName] = packageRoot;
-    }
-    return packageRootsByName;
-  } catch (_) {
-    return const <String, Directory>{};
-  }
 }
 
 /// Reads supported-platform declarations from a package `pubspec.yaml`.
