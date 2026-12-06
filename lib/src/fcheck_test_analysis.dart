@@ -14,7 +14,8 @@ import 'package:path/path.dart' as p;
 ///
 /// [testContexts] are the test files already parsed for the analysis, so
 /// no file is read or parsed a second time. Files with parse errors are
-/// skipped. Only imports found in [analyzedPaths] are kept.
+/// skipped, as are files whose syntax tree can't be walked. Only imports
+/// found in [analyzedPaths] are kept.
 ({int testCaseCount, Set<String> importedPaths}) analyzeTestFiles({
   required Iterable<AnalysisFileContext> testContexts,
   required String rootPath,
@@ -29,16 +30,19 @@ import 'package:path/path.dart' as p;
     if (context.hasParseErrors || unit == null) {
       continue;
     }
-    final counter = TestCaseVisitor();
-    unit.accept(counter);
-    totalTestCases += counter.testCaseCount;
-    importedPaths.addAll(
-      collectProjectDependencies(
+    try {
+      final counter = TestCaseVisitor();
+      unit.accept(counter);
+      final imports = collectProjectDependencies(
         context,
         rootPath: rootPath,
         packageName: packageName,
-      ).where(analyzedPaths.contains),
-    );
+      ).where(analyzedPaths.contains);
+      totalTestCases += counter.testCaseCount;
+      importedPaths.addAll(imports);
+    } catch (_) {
+      // A test file whose AST can't be walked is skipped, not fatal.
+    }
   }
 
   return (testCaseCount: totalTestCases, importedPaths: importedPaths);

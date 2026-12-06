@@ -140,12 +140,7 @@ ArgParser createConsoleArgParser() => ArgParser()
     help: 'Path to the Flutter/Dart project',
     defaultsTo: '.',
   )
-  ..addFlag(
-    'fix',
-    abbr: 'f',
-    help: AppStrings.fixHelp,
-    negatable: false,
-  )
+  ..addFlag('fix', abbr: 'f', help: AppStrings.fixHelp, negatable: false)
   ..addFlag('svg', help: AppStrings.svgShortcutHelp, negatable: false)
   ..addFlag(
     'svg-dependency',

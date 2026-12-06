@@ -32,7 +32,8 @@ flutter:
   uses-material-design: true
 ''';
 
-/// [_unsorted] sorted, its blank lines where they were.
+/// [_unsorted] sorted: the blank line under `dev_dependencies:` stays, the
+/// one between its entries is dropped.
 const String _sorted = '''
 name: demo
 
@@ -47,7 +48,6 @@ dependencies:
 dev_dependencies:
 
   coverage: 1.16.2
-
   # Lints
   flutter_lints: ^6.0.0 # recommended
   flutter_test:
@@ -81,6 +81,87 @@ void main() {
         'dependency_overrides:\n  a: 1.0.0\n  b:\n    path: ../b\n',
       );
     });
+
+    test('moves a blank line closing a section back to its end', () {
+      expect(
+        PubspecDependencySorter.sort(
+          'dependencies:\n'
+          '  a: 1\n'
+          '  c: 1\n'
+          '\n'
+          '  b: 1\n'
+          'dev_dependencies:\n'
+          '  d: 1\n',
+        ),
+        'dependencies:\n'
+        '  a: 1\n'
+        '  b: 1\n'
+        '  c: 1\n'
+        '\n'
+        'dev_dependencies:\n'
+        '  d: 1\n',
+      );
+    });
+
+    test('drops blank lines between reordered entries', () {
+      expect(
+        PubspecDependencySorter.sort(
+          'dependencies:\n'
+          '  b: 1\n'
+          '\n'
+          '  a: 1\n'
+          '  c: 1\n',
+        ),
+        'dependencies:\n  a: 1\n  b: 1\n  c: 1\n',
+      );
+    });
+
+    test('keeps CRLF line breaks when the last line has none', () {
+      expect(
+        PubspecDependencySorter.sort(
+          'name: x\r\ndependencies:\r\n  b: ^1.0.0\r\n  a: ^1.0.0',
+        ),
+        'name: x\r\ndependencies:\r\n  a: ^1.0.0\r\n  b: ^1.0.0',
+      );
+      expect(
+        PubspecDependencySorter.sort(
+          'dependencies:\r\n  b: ^1.0.0\r\n  a: ^1.0.0\r\n',
+        ),
+        'dependencies:\r\n  a: ^1.0.0\r\n  b: ^1.0.0\r\n',
+      );
+    });
+
+    test('keeps a comment indented under an entry with that entry', () {
+      expect(
+        PubspecDependencySorter.sort(
+          'dependencies:\n'
+          '  flutter:\n'
+          '    sdk: flutter\n'
+          '    # note on flutter\n'
+          '  b: 1\n'
+          '  # note on a\n'
+          '  a: 1\n',
+        ),
+        'dependencies:\n'
+        '  # note on a\n'
+        '  a: 1\n'
+        '  b: 1\n'
+        '  flutter:\n'
+        '    sdk: flutter\n'
+        '    # note on flutter\n',
+      );
+    });
+
+    test('sorts quoted package names without their quotes', () {
+      expect(
+        PubspecDependencySorter.sort('dependencies:\n  "b": 1\n  a: 1\n'),
+        'dependencies:\n  a: 1\n  "b": 1\n',
+      );
+      expect(
+        PubspecDependencySorter.sort("dependencies:\n  a: 1\n  'b': 1\n"),
+        isNull,
+      );
+    });
   });
 
   group('AnalyzeFolder', () {
@@ -106,15 +187,17 @@ void main() {
     test('sorts the pubspec dependencies with fix when linted', () {
       lintPubspec();
 
-      AnalyzeFolder(project, fix: true).analyze();
+      final metrics = AnalyzeFolder(project, fix: true).analyze();
 
       expect(pubspec.readAsStringSync(), _sorted);
+      expect(metrics.pubspecDependenciesSorted, isTrue);
     });
 
     test('leaves a pubspec the project does not lint as it is', () {
-      AnalyzeFolder(project, fix: true).analyze();
+      final metrics = AnalyzeFolder(project, fix: true).analyze();
 
       expect(pubspec.readAsStringSync(), _unsorted);
+      expect(metrics.pubspecDependenciesSorted, isFalse);
     });
 
     test('sortFile leaves a sorted pubspec unwritten', () {

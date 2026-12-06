@@ -253,6 +253,10 @@ class ProjectMetrics {
   /// Whether the source-sorting analyzer was enabled for this run.
   final bool sourceSortingAnalyzerEnabled;
 
+  /// Whether this run (with `fix`) rewrote `pubspec.yaml` to sort its
+  /// dependencies.
+  final bool pubspecDependenciesSorted;
+
   /// Whether the layers analyzer was enabled for this run.
   final bool layersAnalyzerEnabled;
 
@@ -395,6 +399,7 @@ class ProjectMetrics {
     this.hardcodedStringsAnalyzerEnabled = true,
     this.magicNumbersAnalyzerEnabled = true,
     this.sourceSortingAnalyzerEnabled = true,
+    this.pubspecDependenciesSorted = false,
     this.layersAnalyzerEnabled = true,
     this.secretsAnalyzerEnabled = true,
     this.deadCodeAnalyzerEnabled = true,

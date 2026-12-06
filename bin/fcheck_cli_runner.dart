@@ -142,6 +142,9 @@ void _executeCliRun(ConsoleInput input, _CliContext context) {
     metrics: metrics,
     shouldWriteArtifacts: shouldWriteArtifacts,
   );
+  if (!input.outputJson && metrics.pubspecDependenciesSorted) {
+    print(AppStrings.pubspecDependenciesSorted);
+  }
 
   if (shouldWriteArtifacts) {
     _writeOutputArtifacts(

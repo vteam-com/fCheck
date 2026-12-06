@@ -320,9 +320,10 @@ class AnalyzeFolder {
     final sourceSortingEnabled = _isAnalyzerEnabled(
       AnalyzerDomain.sourceSorting,
     );
-    if (fix && sourceSortingEnabled) {
-      PubspecDependencySorter.sortProject(projectRoot);
-    }
+    final pubspecDependenciesSorted =
+        fix &&
+        sourceSortingEnabled &&
+        PubspecDependencySorter.sortProject(projectRoot);
     final layersEnabled = _isAnalyzerEnabled(AnalyzerDomain.layers);
     final secretsEnabled = _isAnalyzerEnabled(AnalyzerDomain.secrets);
     final deadCodeEnabled = _isAnalyzerEnabled(AnalyzerDomain.deadCode);
@@ -578,6 +579,7 @@ class AnalyzeFolder {
       hardcodedStringsAnalyzerEnabled: hardcodedStringsEnabled,
       magicNumbersAnalyzerEnabled: magicNumbersEnabled,
       sourceSortingAnalyzerEnabled: sourceSortingEnabled,
+      pubspecDependenciesSorted: pubspecDependenciesSorted,
       layersAnalyzerEnabled: layersEnabled,
       secretsAnalyzerEnabled: secretsEnabled,
       deadCodeAnalyzerEnabled: deadCodeEnabled,

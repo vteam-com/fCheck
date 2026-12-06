@@ -41,10 +41,18 @@ Shared analysis/exclusion conventions are defined in `RULES.md`.
     (`AnalysisOptionsLints`); an options file that can't be read counts as
     not linting it;
   - each entry moves with the comment lines right above it and the lines
-    nested under it (`sdk: flutter`, `path: ...`);
-  - blank lines between entries stay where they were;
+    nested under it (`sdk: flutter`, `path: ...`), comments indented under
+    it included;
+  - quoted names (`"name":`) sort without their quotes;
+  - CRLF line breaks are kept, even when the file's last line, which has
+    none, moves;
+  - in a reordered section, blank lines right under the section key stay,
+    blank lines before the last entry (which close the section, as after
+    moving an entry below them) move to the end of the section, and blank
+    lines between other entries are dropped;
   - sections in flow style (`dependencies: {}`) are left alone;
-  - the file is written only when it still parses to the same values.
+  - the file is written only when it still parses to the same values;
+  - the CLI reports the rewrite (`ProjectMetrics.pubspecDependenciesSorted`).
 
 ## How It Works
 

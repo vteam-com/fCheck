@@ -9,8 +9,11 @@ import 'package:yaml/yaml.dart';
 /// fix.
 ///
 /// Each entry moves with the comments right above it and the lines nested
-/// under it (`sdk: flutter`, `path: ...`); blank lines between entries stay
-/// where they were, so a section keeps its spacing. Sections written in
+/// under it (`sdk: flutter`, `path: ...`). In a section it reorders, blank
+/// lines right under the section key stay there, blank lines before its
+/// last entry (which close the section, as after moving an entry below
+/// them) move to the end, and blank lines between other entries are dropped:
+/// once entries move, they no longer separate anything. Sections written in
 /// flow style (`dependencies: {}`) are left alone.
 ///
 /// [sortProject] sorts only a project that asks for it, through [lintRule]
@@ -65,6 +68,16 @@ abstract final class PubspecDependencySorter {
   /// declares (an unusual layout the sorter does not understand).
   static String? sort(String yaml) {
     final lines = yaml.split('\n');
+    // In a CRLF file each line keeps its '\r'; a last line without a line
+    // break gets one while lines move, and whichever line ends up last
+    // loses it again, so no line is left with a bare '\n'.
+    final lastLineNeedsBreak =
+        yaml.contains(_crlf) &&
+        lines.last.isNotEmpty &&
+        !lines.last.endsWith(_carriageReturn);
+    if (lastLineNeedsBreak) {
+      lines.last += _carriageReturn;
+    }
     var changed = false;
     for (final section in sections) {
       final body = _body(lines, section);
@@ -80,6 +93,12 @@ abstract final class PubspecDependencySorter {
     }
     if (!changed) {
       return null;
+    }
+    if (lastLineNeedsBreak) {
+      lines.last = lines.last.substring(
+        0,
+        lines.last.length - _carriageReturn.length,
+      );
     }
     final result = lines.join('\n');
     return _declaresTheSame(yaml, result) ? result : null;
@@ -132,13 +151,16 @@ abstract final class PubspecDependencySorter {
         final gap = pending.takeWhile((line) => line.trim().isEmpty).toList();
         gaps.add(gap);
         entries.add((
-          name: line.trim().split(':').first.trim(),
+          name: _unquoted(line.trim().split(':').first.trim()),
           lines: [...pending.skip(gap.length), line],
         ));
         pending = [];
-      } else if (_isEntryContent(line) && entries.isNotEmpty) {
+      } else if (entries.isNotEmpty &&
+          (_isEntryContent(line) ||
+              (_isComment(line) && _indentOf(line) > indent))) {
         // Nested under the entry above, with the blank lines and comments
-        // between them.
+        // between them; so is a comment indented under it. A comment at the
+        // entry margin goes with the entry below it.
         entries.last.lines
           ..addAll(pending)
           ..add(line);
@@ -152,10 +174,9 @@ abstract final class PubspecDependencySorter {
       return null;
     }
     return [
-      for (var i = 0; i < sorted.length; i++) ...[
-        ...gaps[i],
-        ...sorted[i].lines,
-      ],
+      ...gaps.first,
+      for (final entry in sorted) ...entry.lines,
+      if (gaps.length > 1) ...gaps.last,
       // Comments after the last entry stay last.
       ...pending,
     ];
@@ -196,6 +217,22 @@ abstract final class PubspecDependencySorter {
     return true;
   }
 
+  /// [name] without the single or double quotes around it, so a quoted
+  /// package name sorts as the lint sorts it.
+  static String _unquoted(String name) {
+    for (final quote in _quotes) {
+      if (name.length >= _minQuotedLength &&
+          name.startsWith(quote) &&
+          name.endsWith(quote)) {
+        return name.substring(1, name.length - 1);
+      }
+    }
+    return name;
+  }
+
+  /// Whether [line] is only a comment.
+  static bool _isComment(String line) => line.trim().startsWith('#');
+
   /// Whether [line] holds YAML content, not only blanks or a comment.
   static bool _isEntryContent(String line) {
     final trimmed = line.trim();
@@ -204,6 +241,18 @@ abstract final class PubspecDependencySorter {
 
   /// Number of whitespace characters [line] starts with.
   static int _indentOf(String line) => line.length - line.trimLeft().length;
+
+  /// Windows line break.
+  static const String _crlf = '\r\n';
+
+  /// Carriage return ending each line of a CRLF file once split on '\n'.
+  static const String _carriageReturn = '\r';
+
+  /// Length of the shortest quoted name: its two quotes.
+  static const int _minQuotedLength = 2;
+
+  /// Quotes a YAML key may be written in.
+  static const List<String> _quotes = ['"', "'"];
 
   /// Space or tab at the start of a line.
   static final RegExp _whitespace = RegExp(r'\s');

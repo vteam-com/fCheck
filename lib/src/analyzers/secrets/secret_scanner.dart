@@ -71,6 +71,10 @@ class SecretScanner {
   /// Line flag: may hold a GitHub personal access token.
   static const int _gitHubPatFlag = 1 << 6;
 
+  /// Line flag: holds a high-entropy string (found by a scan, not a
+  /// literal).
+  static const int _highEntropyFlag = 1 << 7;
+
   /// Literals that every match of a detector's pattern contains, as
   /// `(text, ignoreCase, flag)`: a line holding none of a detector's
   /// literals is never run through that detector's regexes.
@@ -170,8 +174,10 @@ class SecretScanner {
     final issues = <SecretIssue>[];
     for (int i = 0; i < lines.length; i++) {
       final line = lines[i];
-      final flags = _lineFlags(line);
-      if (flags == 0 && !_detectHighEntropyString(line)) {
+      final flags =
+          _lineFlags(line) |
+          (_detectHighEntropyString(line) ? _highEntropyFlag : 0);
+      if (flags == 0) {
         continue;
       }
       issues.addAll(_scanLine(line, filePath, i + 1, flags));
@@ -333,7 +339,7 @@ class SecretScanner {
     }
 
     // High Entropy Strings
-    if (_detectHighEntropyString(line)) {
+    if (flags & _highEntropyFlag != 0) {
       findings.add(
         SecretIssue(
           filePath: filePath,
