@@ -38,14 +38,63 @@ class SecretScanner {
   /// Minimum run length of base64-like characters for high-entropy detection.
   static const int highEntropyMinLength = 32;
 
-  /// Literal prefix shared by all AWS access key candidates.
-  static const String _awsAccessKeyPrefix = 'AKIA';
+  /// Code units below this are ASCII, the only ones folded for case.
+  static const int _asciiLimit = 128;
 
-  /// Literal marker that starts every PEM private key header.
-  static const String _privateKeyMarker = '-----';
+  /// Bit that turns an ASCII uppercase letter into its lowercase form.
+  static const int _asciiLowercaseBit = 0x20;
 
-  /// Literal marker shared by Stripe live keys.
-  static const String _stripeLiveMarker = '_live_';
+  /// Line flag: may hold an AWS access key.
+  static const int _awsAccessKeyFlag = 1 << 0;
+
+  /// Line flag: may hold a generic secret keyword.
+  static const int _genericSecretFlag = 1 << 1;
+
+  /// Line flag: may hold a bearer token.
+  static const int _bearerTokenFlag = 1 << 2;
+
+  /// Line flag: may hold a PEM private key header.
+  static const int _privateKeyFlag = 1 << 3;
+
+  /// Line flag: may hold an email address.
+  static const int _emailFlag = 1 << 4;
+
+  /// Line flag: may hold a Stripe live key.
+  static const int _stripeKeyFlag = 1 << 5;
+
+  /// Line flag: may hold a GitHub personal access token.
+  static const int _gitHubPatFlag = 1 << 6;
+
+  /// Literals that every match of a detector's pattern contains, as
+  /// `(text, ignoreCase, flag)`: a line holding none of a detector's
+  /// literals is never run through that detector's regexes.
+  ///
+  /// Keep in step with the patterns below.
+  static const List<(String, bool, int)> _lineNeedles = [
+    ('AKIA', false, _awsAccessKeyFlag),
+    ('apikey', true, _genericSecretFlag),
+    ('api_key', true, _genericSecretFlag),
+    ('api-key', true, _genericSecretFlag),
+    ('token', true, _genericSecretFlag),
+    ('secret', true, _genericSecretFlag),
+    ('password', true, _genericSecretFlag),
+    ('private_key', true, _genericSecretFlag),
+    ('bearer', true, _bearerTokenFlag),
+    ('-----', false, _privateKeyFlag),
+    ('@', false, _emailFlag),
+    ('_live_', false, _stripeKeyFlag),
+    ('ghp_', false, _gitHubPatFlag),
+    ('ghs_', false, _gitHubPatFlag),
+    ('gho_', false, _gitHubPatFlag),
+    ('ghu_', false, _gitHubPatFlag),
+    ('ghl_', false, _gitHubPatFlag),
+    ('gh|_', false, _gitHubPatFlag),
+    ('ithub_pat_', false, _gitHubPatFlag),
+  ];
+
+  /// [_lineNeedles] by the lowercase form of their first code unit.
+  static final List<List<(String, bool, int)>?> _needlesByFirstCodeUnit =
+      _indexNeedles();
 
   static final RegExp _awsAccessKeyRegex = RegExp(r'AKIA[0-9A-Z]{16}');
 
@@ -91,8 +140,11 @@ class SecretScanner {
   static const String _highEntropyAlphabet =
       'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 
-  static final Set<int> _highEntropyCodeUnits = _highEntropyAlphabet.codeUnits
-      .toSet();
+  /// Whether each ASCII code unit is in [_highEntropyAlphabet].
+  static final List<bool> _isHighEntropyCodeUnit = List<bool>.generate(
+    _asciiLimit,
+    (codeUnit) => _highEntropyAlphabet.codeUnits.contains(codeUnit),
+  );
 
   /// Scans a list of lines for secrets and returns detected issues.
   List<SecretIssue> analyzeLines({
@@ -107,17 +159,89 @@ class SecretScanner {
 
     final issues = <SecretIssue>[];
     for (int i = 0; i < lines.length; i++) {
-      issues.addAll(_scanLine(lines[i], filePath, i + 1));
+      final line = lines[i];
+      final flags = _lineFlags(line);
+      if (flags == 0 && !_detectHighEntropyString(line)) {
+        continue;
+      }
+      issues.addAll(_scanLine(line, filePath, i + 1, flags));
     }
     return issues;
   }
 
+  /// The detector flags whose literals [line] holds, found in one pass.
+  static int _lineFlags(String line) {
+    var flags = 0;
+    for (var index = 0; index < line.length; index++) {
+      final codeUnit = line.codeUnitAt(index);
+      if (codeUnit >= _asciiLimit) {
+        continue;
+      }
+      final needles = _needlesByFirstCodeUnit[_toLowerAscii(codeUnit)];
+      if (needles == null) {
+        continue;
+      }
+      for (final (text, ignoreCase, flag) in needles) {
+        if (flags & flag == 0 && _startsWithAt(line, index, text, ignoreCase)) {
+          flags |= flag;
+        }
+      }
+    }
+    return flags;
+  }
+
+  /// Whether [line] holds [text] at [index], ASCII letters folded when
+  /// [ignoreCase] (as the case-insensitive patterns fold them).
+  static bool _startsWithAt(
+    String line,
+    int index,
+    String text,
+    bool ignoreCase,
+  ) {
+    if (index + text.length > line.length) {
+      return false;
+    }
+    for (var offset = 0; offset < text.length; offset++) {
+      final expected = text.codeUnitAt(offset);
+      final actual = line.codeUnitAt(index + offset);
+      if (actual != expected &&
+          !(ignoreCase && _toLowerAscii(actual) == expected)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /// Lowercases ASCII letter [codeUnit]; other code units are unchanged.
+  static int _toLowerAscii(int codeUnit) {
+    const upperA = 0x41;
+    const upperZ = 0x5A;
+    return codeUnit >= upperA && codeUnit <= upperZ
+        ? codeUnit | _asciiLowercaseBit
+        : codeUnit;
+  }
+
+  /// Builds [_needlesByFirstCodeUnit].
+  static List<List<(String, bool, int)>?> _indexNeedles() {
+    final index = List<List<(String, bool, int)>?>.filled(_asciiLimit, null);
+    for (final needle in _lineNeedles) {
+      final firstCodeUnit = _toLowerAscii(needle.$1.codeUnitAt(0));
+      (index[firstCodeUnit] ??= <(String, bool, int)>[]).add(needle);
+    }
+    return index;
+  }
+
   /// Internal helper used by fcheck analysis and reporting.
-  List<SecretIssue> _scanLine(String line, String filePath, int lineNumber) {
+  List<SecretIssue> _scanLine(
+    String line,
+    String filePath,
+    int lineNumber,
+    int flags,
+  ) {
     final findings = <SecretIssue>[];
 
     // AWS Access Key
-    if (_detectAwsAccessKey(line)) {
+    if (flags & _awsAccessKeyFlag != 0 && _detectAwsAccessKey(line)) {
       findings.add(
         SecretIssue(
           filePath: filePath,
@@ -129,7 +253,7 @@ class SecretScanner {
     }
 
     // Generic Secret
-    if (_detectGenericSecret(line)) {
+    if (flags & _genericSecretFlag != 0 && _detectGenericSecret(line)) {
       findings.add(
         SecretIssue(
           filePath: filePath,
@@ -141,7 +265,7 @@ class SecretScanner {
     }
 
     // Bearer Token
-    if (_detectBearerToken(line)) {
+    if (flags & _bearerTokenFlag != 0 && _detectBearerToken(line)) {
       findings.add(
         SecretIssue(
           filePath: filePath,
@@ -153,7 +277,7 @@ class SecretScanner {
     }
 
     // Private Key
-    if (_detectPrivateKey(line)) {
+    if (flags & _privateKeyFlag != 0 && _privateKeyRegex.hasMatch(line)) {
       findings.add(
         SecretIssue(
           filePath: filePath,
@@ -165,7 +289,7 @@ class SecretScanner {
     }
 
     // Email PII
-    if (_detectEmail(line)) {
+    if (flags & _emailFlag != 0 && _emailRegex.hasMatch(line)) {
       findings.add(
         SecretIssue(
           filePath: filePath,
@@ -177,7 +301,7 @@ class SecretScanner {
     }
 
     // Stripe Keys
-    if (_detectStripeKey(line)) {
+    if (flags & _stripeKeyFlag != 0 && _stripeKeyRegex.hasMatch(line)) {
       findings.add(
         SecretIssue(
           filePath: filePath,
@@ -189,7 +313,7 @@ class SecretScanner {
     }
 
     // GitHub PAT
-    if (_detectGitHubPAT(line)) {
+    if (flags & _gitHubPatFlag != 0 && _detectGitHubPAT(line)) {
       findings.add(
         SecretIssue(
           filePath: filePath,
@@ -217,9 +341,6 @@ class SecretScanner {
 
   /// Internal helper used by fcheck analysis and reporting.
   bool _detectAwsAccessKey(String line) {
-    if (!line.contains(_awsAccessKeyPrefix)) {
-      return false;
-    }
     return _hasMatchingCandidate(
       line,
       _awsAccessKeyRegex,
@@ -231,12 +352,6 @@ class SecretScanner {
 
   /// Internal helper used by fcheck analysis and reporting.
   bool _detectGenericSecret(String line) {
-    // Every candidate's left-hand side is a substring of [line], so a line
-    // without any keyword can never yield a candidate.
-    if (!_genericSecretKeywordRegex.hasMatch(line)) {
-      return false;
-    }
-
     final candidates = <String>[];
     for (final match in _genericSecretAssignmentRegex.allMatches(line)) {
       final lhs = match.group(1) ?? '';
@@ -279,21 +394,6 @@ class SecretScanner {
   }
 
   /// Internal helper used by fcheck analysis and reporting.
-  bool _detectPrivateKey(String line) {
-    return line.contains(_privateKeyMarker) && _privateKeyRegex.hasMatch(line);
-  }
-
-  /// Internal helper used by fcheck analysis and reporting.
-  bool _detectEmail(String line) {
-    return line.contains('@') && _emailRegex.hasMatch(line);
-  }
-
-  /// Internal helper used by fcheck analysis and reporting.
-  bool _detectStripeKey(String line) {
-    return line.contains(_stripeLiveMarker) && _stripeKeyRegex.hasMatch(line);
-  }
-
-  /// Internal helper used by fcheck analysis and reporting.
   bool _detectGitHubPAT(String line) {
     return _hasMatchingCandidate(
       line,
@@ -310,9 +410,11 @@ class SecretScanner {
   bool _detectHighEntropyString(String line) {
     var runStart = 0;
     for (var index = 0; index <= line.length; index++) {
-      if (index < line.length &&
-          _highEntropyCodeUnits.contains(line.codeUnitAt(index))) {
-        continue;
+      if (index < line.length) {
+        final codeUnit = line.codeUnitAt(index);
+        if (codeUnit < _asciiLimit && _isHighEntropyCodeUnit[codeUnit]) {
+          continue;
+        }
       }
       if (index - runStart >= highEntropyMinLength &&
           _calculateEntropy(line.substring(runStart, index)) >

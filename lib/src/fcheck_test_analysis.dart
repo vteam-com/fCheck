@@ -1,8 +1,6 @@
 import 'dart:collection';
 import 'dart:io';
 
-import 'package:analyzer/dart/analysis/features.dart';
-import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:fcheck/src/analyzer_runner/analysis_file_context.dart';
 import 'package:fcheck/src/analyzers/shared/dependency_uri_utils.dart';
 import 'package:fcheck/src/fcheck_test_summary.dart';
@@ -11,13 +9,14 @@ import 'package:fcheck/src/input_output/path_style_utils.dart';
 import 'package:fcheck/src/models/file_metrics.dart';
 import 'package:path/path.dart' as p;
 
-/// Counts test cases and collects project imports from [testDartFiles] in
+/// Counts test cases and collects project imports from [testContexts] in
 /// one pass.
 ///
-/// [testDartFiles] comes from the project directory scan, so the tree is not
-/// walked a second time. Only imports found in [analyzedPaths] are kept.
+/// [testContexts] are the test files already parsed for the analysis, so
+/// no file is read or parsed a second time. Files with parse errors are
+/// skipped. Only imports found in [analyzedPaths] are kept.
 ({int testCaseCount, Set<String> importedPaths}) analyzeTestFiles({
-  required List<File> testDartFiles,
+  required Iterable<AnalysisFileContext> testContexts,
   required String rootPath,
   required String packageName,
   required Set<String> analyzedPaths,
@@ -25,34 +24,21 @@ import 'package:path/path.dart' as p;
   var totalTestCases = 0;
   final importedPaths = <String>{};
 
-  for (final file in testDartFiles) {
-    try {
-      final content = file.readAsStringSync();
-      final parseResult = parseString(
-        content: content,
-        featureSet: FeatureSet.latestLanguageVersion(),
-      );
-      final context = AnalysisFileContext(
-        file: file,
-        content: content,
-        parseResult: parseResult,
-        lines: content.split('\n'),
-        compilationUnit: parseResult.unit,
-        hasParseErrors: parseResult.errors.isNotEmpty,
-      );
-      final counter = TestCaseVisitor();
-      parseResult.unit.accept(counter);
-      totalTestCases += counter.testCaseCount;
-      importedPaths.addAll(
-        collectProjectDependencies(
-          context,
-          rootPath: rootPath,
-          packageName: packageName,
-        ).where(analyzedPaths.contains),
-      );
-    } catch (_) {
-      // Ignore unreadable/un-parseable test files and continue.
+  for (final context in testContexts) {
+    final unit = context.compilationUnit;
+    if (context.hasParseErrors || unit == null) {
+      continue;
     }
+    final counter = TestCaseVisitor();
+    unit.accept(counter);
+    totalTestCases += counter.testCaseCount;
+    importedPaths.addAll(
+      collectProjectDependencies(
+        context,
+        rootPath: rootPath,
+        packageName: packageName,
+      ).where(analyzedPaths.contains),
+    );
   }
 
   return (testCaseCount: totalTestCases, importedPaths: importedPaths);

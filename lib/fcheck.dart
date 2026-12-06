@@ -433,8 +433,15 @@ class AnalyzeFolder {
           )
         : <DocumentationIssue>[];
 
+    // Test files are parsed once, for test counts and widget state reaches.
+    final testResult = AnalyzerRunner(
+      projectDir: projectDir,
+      delegates: [if (widgetStateEnabled) WidgetStateDelegate()],
+      dartFiles: testDartFiles,
+      skipUnreadableFiles: true,
+    ).analyzeAll();
     final widgetStateResult = widgetStateEnabled
-        ? _analyzeWidgetStates(unifiedResult, testDartFiles)
+        ? _analyzeWidgetStates(unifiedResult, testResult)
         : (issues: <WidgetStateIssue>[], stateCount: 0);
 
     final layersResult = layersEnabled
@@ -464,7 +471,7 @@ class AnalyzeFolder {
       packageName: pubspecInfo.packageName,
     );
     final testAnalysisSummary = analyzeTestFiles(
-      testDartFiles: testDartFiles,
+      testContexts: testResult.contextsByPath.values,
       rootPath: projectRoot.path,
       packageName: pubspecInfo.packageName,
       analyzedPaths: projectDependencyGraph.keys.toSet(),
@@ -582,25 +589,20 @@ class AnalyzeFolder {
   }
 
   /// Judges the widget `State`s of the files [unifiedResult] analyzed and
-  /// the reaches of [testDartFiles] into them, with paths relative to the
-  /// analyzed folder.
+  /// the reaches of the tests [testResult] analyzed into them, with paths
+  /// relative to the analyzed folder.
   ({List<WidgetStateIssue> issues, int stateCount}) _analyzeWidgetStates(
     AnalysisRunnerResult unifiedResult,
-    List<File> testDartFiles,
+    AnalysisRunnerResult testResult,
   ) {
     List<WidgetStateFileData> dataOf(AnalysisRunnerResult result) =>
         (result.resultsByType[WidgetStateFileData] ?? const <dynamic>[])
             .whereType<WidgetStateFileData>()
             .toList();
     // Tests are no analyzed code, but name the States they reach into
-    final tests = AnalyzerRunner(
-      projectDir: projectDir,
-      delegates: [WidgetStateDelegate()],
-      dartFiles: testDartFiles,
-    ).analyzeAll();
     final result = const WidgetStateAnalyzer().analyze(
       files: dataOf(unifiedResult),
-      tests: dataOf(tests),
+      tests: dataOf(testResult),
     );
     final normalizedRoot = p.normalize(projectDir.absolute.path);
     return (

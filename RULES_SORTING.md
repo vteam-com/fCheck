@@ -44,7 +44,7 @@ Shared analysis/exclusion conventions are defined in `RULES.md`.
 
 ## How It Works
 
-- `SourceSortDelegate` runs inside `AnalyzerRunner`, uses `ClassVisitor` to find target classes, then `MemberSorter` builds a sorted class body.
+- `SourceSortDelegate` runs inside `AnalyzerRunner`, picks the target classes from the unit's top-level class declarations, then `MemberSorter` builds a sorted class body.
 - It compares the sorted body to the original body with whitespace normalization.
 - If different and `fix` is false, it emits `SourceSortIssue`.
 - If `fix` is true (CLI `--fix`), it rewrites unsorted class bodies and reorders import directives.
@@ -64,7 +64,6 @@ Shared analysis/exclusion conventions are defined in `RULES.md`.
 ## Related Files
 
 - `lib/src/analyzers/sorted/sort_members.dart`
-- `lib/src/models/class_visitor.dart`
 - `lib/src/analyzers/sorted/sort_issue.dart`
 - `lib/src/analyzers/sorted/pubspec_dependency_sorter.dart`
 - `lib/src/analyzers/shared/analysis_options_lints.dart`

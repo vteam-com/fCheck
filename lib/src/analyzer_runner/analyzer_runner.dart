@@ -25,6 +25,13 @@ class AnalyzerRunner {
   /// Whether to enable file context caching.
   final bool enableCaching;
 
+  /// Whether files that cannot be read (or decoded) are left out instead of
+  /// failing the analysis.
+  final bool skipUnreadableFiles;
+
+  /// Language features of the running SDK, built once for every parse.
+  static final FeatureSet _sdkFeatureSet = _buildSdkFeatureSet();
+
   /// Cache for file contexts to avoid re-parsing in same analysis session.
   final Map<String, AnalysisFileContext> _contextCache = {};
 
@@ -35,6 +42,7 @@ class AnalyzerRunner {
     this.delegates = const [],
     this.dartFiles,
     this.enableCaching = true,
+    this.skipUnreadableFiles = false,
   });
 
   /// Performs unified analysis of all files with single traversal.
@@ -49,7 +57,15 @@ class AnalyzerRunner {
 
     // Process each file once, delegating to all analyzers
     for (final file in filesToAnalyze) {
-      final context = _getOrCreateContext(file);
+      final AnalysisFileContext context;
+      try {
+        context = _getOrCreateContext(file);
+      } on FileSystemException {
+        if (!skipUnreadableFiles) {
+          rethrow;
+        }
+        continue;
+      }
       contextsByPath[file.path] = context;
 
       // Run all delegates on this file
@@ -99,7 +115,7 @@ class AnalyzerRunner {
 
     final parseResult = parseString(
       content: content,
-      featureSet: _buildSdkFeatureSet(),
+      featureSet: _sdkFeatureSet,
       throwIfDiagnostics: false,
     );
 

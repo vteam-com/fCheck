@@ -9,7 +9,6 @@ import 'package:fcheck/src/analyzers/shared/generated_file_utils.dart';
 import 'package:fcheck/src/analyzers/sorted/sort_issue.dart';
 import 'package:fcheck/src/analyzers/sorted/sort_members.dart';
 import 'package:fcheck/src/analyzers/sorted/sort_utils.dart';
-import 'package:fcheck/src/models/class_visitor.dart';
 import 'package:path/path.dart' as p;
 
 const int _minimumImportsToSort = 2;
@@ -65,10 +64,13 @@ class SourceSortDelegate implements AnalyzerDelegate {
     }
 
     try {
-      final classVisitor = ClassVisitor();
-      context.compilationUnit!.accept(classVisitor);
+      // Classes are only ever top-level declarations, so no tree walk is
+      // needed to find them.
+      final targetClasses = context.compilationUnit!.declarations
+          .whereType<ClassDeclaration>()
+          .where(_isWidgetOrStateClass);
 
-      for (final ClassDeclaration classNode in classVisitor.targetClasses) {
+      for (final ClassDeclaration classNode in targetClasses) {
         final classBody = classNode.body;
         if (classBody is! BlockClassBody) {
           continue;
@@ -120,6 +122,20 @@ class SourceSortDelegate implements AnalyzerDelegate {
     }
 
     return issues;
+  }
+
+  /// Whether [node] extends `StatelessWidget`, `StatefulWidget` or a
+  /// `State` (generic or not): the Flutter classes whose members are sorted.
+  static bool _isWidgetOrStateClass(ClassDeclaration node) {
+    final extendsClause = node.extendsClause;
+    if (extendsClause == null) {
+      return false;
+    }
+    final superName = extendsClause.superclass.toString();
+    return superName == 'StatelessWidget' ||
+        superName == 'StatefulWidget' ||
+        superName == 'State' ||
+        superName.startsWith('State<');
   }
 
   /// Reorders file import directives to match analyzer directive ordering.

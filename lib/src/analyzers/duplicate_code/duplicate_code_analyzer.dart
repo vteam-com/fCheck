@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:fcheck/src/analyzers/duplicate_code/duplicate_code_file_data.dart';
 import 'package:fcheck/src/analyzers/duplicate_code/duplicate_code_file_snippet.dart';
@@ -51,106 +52,148 @@ class DuplicateCodeAnalyzer {
 
     final issues = <DuplicateCodeIssue>[];
 
-    for (var i = 0; i < snippets.length; i++) {
-      final first = snippets[i];
-      for (var j = i + 1; j < snippets.length; j++) {
-        final second = snippets[j];
-        if (first.parameterSignature != second.parameterSignature) {
-          continue;
-        }
+    // Tokens become small integers once, so the many pair comparisons below
+    // compare integers instead of strings.
+    final vocabulary = <String, int>{};
+    final encodedTokens = <Int32List>[
+      for (final snippet in snippets)
+        Int32List.fromList([
+          for (final token in snippet.normalizedTokens)
+            vocabulary.putIfAbsent(token, () => vocabulary.length),
+        ]),
+    ];
+    final tokenCounts = Int32List(vocabulary.length);
 
-        final minTokenCount = math.min(first.tokenCount, second.tokenCount);
-        final maxTokenCount = math.max(first.tokenCount, second.tokenCount);
+    // Only snippets with the same parameter signature are compared, so each
+    // signature bucket is matched on its own instead of every pair overall.
+    final buckets = <String, List<int>>{};
+    for (var index = 0; index < snippets.length; index++) {
+      buckets
+          .putIfAbsent(snippets[index].parameterSignature, () => <int>[])
+          .add(index);
+    }
 
-        if (maxTokenCount == 0) {
-          continue;
-        }
-
-        if (minTokenCount / maxTokenCount < similarityThreshold) {
-          continue;
-        }
-
-        final similarity = _calculateSimilarity(
-          first.normalizedTokens,
-          second.normalizedTokens,
+    for (final bucket in buckets.values) {
+      if (bucket.length < _minimumSnippetsToCompare) {
+        continue;
+      }
+      // Ordered by token count, the min/max ratio only shrinks as the window
+      // grows, so the first ratio miss ends the scan for that snippet.
+      bucket.sort((left, right) {
+        final countCompare = snippets[left].tokenCount.compareTo(
+          snippets[right].tokenCount,
         );
-
-        if (similarity < similarityThreshold) {
-          continue;
-        }
-
-        issues.add(
-          DuplicateCodeIssue(
-            firstFilePath: first.filePath,
-            firstLineNumber: first.lineNumber,
-            firstSymbol: first.symbol,
-            secondFilePath: second.filePath,
-            secondLineNumber: second.lineNumber,
-            secondSymbol: second.symbol,
-            similarity: similarity,
-            lineCount: math.min(
-              first.nonEmptyLineCount,
-              second.nonEmptyLineCount,
+        return countCompare != 0 ? countCompare : left.compareTo(right);
+      });
+      for (var i = 0; i < bucket.length; i++) {
+        final smaller = snippets[bucket[i]];
+        for (var j = i + 1; j < bucket.length; j++) {
+          final larger = snippets[bucket[j]];
+          if (larger.tokenCount == 0) {
+            continue;
+          }
+          if (smaller.tokenCount / larger.tokenCount < similarityThreshold) {
+            break;
+          }
+          final similarity = _calculateSimilarity(
+            encodedTokens[bucket[i]],
+            encodedTokens[bucket[j]],
+            tokenCounts,
+          );
+          if (similarity < similarityThreshold) {
+            continue;
+          }
+          // Report each pair in the global snippet order.
+          final inOrder = bucket[i] < bucket[j];
+          issues.add(
+            _issueFor(
+              inOrder ? smaller : larger,
+              inOrder ? larger : smaller,
+              similarity,
             ),
-          ),
-        );
+          );
+        }
       }
     }
 
-    issues.sort((left, right) {
-      final similarityCompare = right.similarity.compareTo(left.similarity);
-      if (similarityCompare != 0) {
-        return similarityCompare;
-      }
-
-      final lineCountCompare = right.lineCount.compareTo(left.lineCount);
-      if (lineCountCompare != 0) {
-        return lineCountCompare;
-      }
-
-      final firstPathCompare = left.firstFilePath.compareTo(
-        right.firstFilePath,
-      );
-      if (firstPathCompare != 0) {
-        return firstPathCompare;
-      }
-
-      final secondPathCompare = left.secondFilePath.compareTo(
-        right.secondFilePath,
-      );
-      if (secondPathCompare != 0) {
-        return secondPathCompare;
-      }
-
-      final firstLineCompare = left.firstLineNumber.compareTo(
-        right.firstLineNumber,
-      );
-      if (firstLineCompare != 0) {
-        return firstLineCompare;
-      }
-
-      final secondLineCompare = left.secondLineNumber.compareTo(
-        right.secondLineNumber,
-      );
-      if (secondLineCompare != 0) {
-        return secondLineCompare;
-      }
-
-      final firstSymbolCompare = left.firstSymbol.compareTo(right.firstSymbol);
-      if (firstSymbolCompare != 0) {
-        return firstSymbolCompare;
-      }
-
-      return left.secondSymbol.compareTo(right.secondSymbol);
-    });
+    issues.sort(_compareIssues);
 
     return issues;
   }
 
+  /// The issue reporting [first] and [second] as [similarity] alike.
+  DuplicateCodeIssue _issueFor(
+    DuplicateCodeSnippet first,
+    DuplicateCodeSnippet second,
+    double similarity,
+  ) {
+    return DuplicateCodeIssue(
+      firstFilePath: first.filePath,
+      firstLineNumber: first.lineNumber,
+      firstSymbol: first.symbol,
+      secondFilePath: second.filePath,
+      secondLineNumber: second.lineNumber,
+      secondSymbol: second.symbol,
+      similarity: similarity,
+      lineCount: math.min(first.nonEmptyLineCount, second.nonEmptyLineCount),
+    );
+  }
+
+  /// Orders issues by descending similarity and line count, then by paths,
+  /// lines and symbols.
+  static int _compareIssues(DuplicateCodeIssue left, DuplicateCodeIssue right) {
+    final similarityCompare = right.similarity.compareTo(left.similarity);
+    if (similarityCompare != 0) {
+      return similarityCompare;
+    }
+
+    final lineCountCompare = right.lineCount.compareTo(left.lineCount);
+    if (lineCountCompare != 0) {
+      return lineCountCompare;
+    }
+
+    final firstPathCompare = left.firstFilePath.compareTo(right.firstFilePath);
+    if (firstPathCompare != 0) {
+      return firstPathCompare;
+    }
+
+    final secondPathCompare = left.secondFilePath.compareTo(
+      right.secondFilePath,
+    );
+    if (secondPathCompare != 0) {
+      return secondPathCompare;
+    }
+
+    final firstLineCompare = left.firstLineNumber.compareTo(
+      right.firstLineNumber,
+    );
+    if (firstLineCompare != 0) {
+      return firstLineCompare;
+    }
+
+    final secondLineCompare = left.secondLineNumber.compareTo(
+      right.secondLineNumber,
+    );
+    if (secondLineCompare != 0) {
+      return secondLineCompare;
+    }
+
+    final firstSymbolCompare = left.firstSymbol.compareTo(right.firstSymbol);
+    if (firstSymbolCompare != 0) {
+      return firstSymbolCompare;
+    }
+
+    return left.secondSymbol.compareTo(right.secondSymbol);
+  }
+
   /// Computes normalized similarity for two token streams.
+  ///
+  /// [tokenCounts] is all-zero scratch space with a slot per token id; it is
+  /// left all-zero.
   double _calculateSimilarity(
-    List<String> leftTokens,
-    List<String> rightTokens,
+    Int32List leftTokens,
+    Int32List rightTokens,
+    Int32List tokenCounts,
   ) {
     final maxLength = math.max(leftTokens.length, rightTokens.length);
     if (maxLength == 0) {
@@ -162,6 +205,12 @@ class DuplicateCodeAnalyzer {
       maxLength,
     );
 
+    // The cheap bag distance never exceeds the edit distance, so it rules
+    // out most pairs before the costly edit distance is computed.
+    if (_bagDistance(leftTokens, rightTokens, tokenCounts) > maxDistance) {
+      return 0;
+    }
+
     final distance = _boundedLevenshtein(leftTokens, rightTokens, maxDistance);
 
     if (distance > maxDistance) {
@@ -171,12 +220,42 @@ class DuplicateCodeAnalyzer {
     return 1 - (distance / maxLength);
   }
 
-  /// Computes Levenshtein distance with an early-exit max-distance bound.
-  int _boundedLevenshtein(
-    List<String> left,
-    List<String> right,
-    int maxDistance,
+  /// The bag distance of [left] and [right]: the larger count of tokens
+  /// either has beyond the other's, a lower bound of their edit distance.
+  ///
+  /// [tokenCounts] is all-zero scratch space and is left all-zero.
+  static int _bagDistance(
+    Int32List left,
+    Int32List right,
+    Int32List tokenCounts,
   ) {
+    for (final token in left) {
+      tokenCounts[token]++;
+    }
+    for (final token in right) {
+      tokenCounts[token]--;
+    }
+    var leftOnly = 0;
+    var rightOnly = 0;
+    for (final token in left) {
+      final count = tokenCounts[token];
+      if (count > 0) {
+        leftOnly += count;
+      }
+      tokenCounts[token] = 0;
+    }
+    for (final token in right) {
+      final count = tokenCounts[token];
+      if (count < 0) {
+        rightOnly -= count;
+      }
+      tokenCounts[token] = 0;
+    }
+    return math.max(leftOnly, rightOnly);
+  }
+
+  /// Computes Levenshtein distance with an early-exit max-distance bound.
+  int _boundedLevenshtein(Int32List left, Int32List right, int maxDistance) {
     if ((left.length - right.length).abs() > maxDistance) {
       return maxDistance + 1;
     }
@@ -198,14 +277,26 @@ class DuplicateCodeAnalyzer {
 
     final sourceLength = source.length;
     final targetLength = target.length;
-    var previous = List<int>.generate(targetLength + 1, (index) => index);
+    final outOfBand = maxDistance + 1;
+    // Two rows are reused; cells beside each row's band are reset to
+    // [outOfBand], the value the next row reads there.
+    var previous = Int32List(targetLength + 1);
+    var current = Int32List(targetLength + 1);
+    for (var j = 0; j <= targetLength; j++) {
+      previous[j] = j;
+    }
 
     for (var i = 1; i <= sourceLength; i++) {
-      final current = List<int>.filled(targetLength + 1, maxDistance + 1);
       current[0] = i;
 
       final start = math.max(1, i - maxDistance);
       final end = math.min(targetLength, i + maxDistance);
+      if (start > 1) {
+        current[start - 1] = outOfBand;
+      }
+      if (end < targetLength) {
+        current[end + 1] = outOfBand;
+      }
 
       var rowMin = current[0];
       for (var j = start; j <= end; j++) {
@@ -223,10 +314,12 @@ class DuplicateCodeAnalyzer {
       }
 
       if (rowMin > maxDistance) {
-        return maxDistance + 1;
+        return outOfBand;
       }
 
+      final swap = previous;
       previous = current;
+      current = swap;
     }
 
     return previous[targetLength];

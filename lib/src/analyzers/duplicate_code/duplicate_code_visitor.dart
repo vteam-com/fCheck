@@ -181,12 +181,14 @@ class DuplicateCodeVisitor extends RecursiveAstVisitor<void> {
       return;
     }
 
-    final normalizedTokens = _normalizeTokens(body.toSource());
-    if (normalizedTokens.length < minTokenCount) {
-      return;
-    }
+    // The line gate is cheap and rejects most bodies, so it runs before the
+    // costly print-and-tokenize step.
     final nonEmptyLineCount = _countNonEmptyBodyLines(body);
     if (nonEmptyLineCount < minNonEmptyLineCount) {
+      return;
+    }
+    final normalizedTokens = _normalizeTokens(body.toSource());
+    if (normalizedTokens.length < minTokenCount) {
       return;
     }
     final parameterSignature = _buildParameterSignature(parameters);

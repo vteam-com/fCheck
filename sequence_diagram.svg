@@ -266,9 +266,9 @@
 
   <rect x="590" y="1305" width="20" height="40" class="activation" />
   <line x1="290" y1="1315" x2="590" y2="1315" class="message-arrow" />
-  <text x="440" y="1309" text-anchor="middle" class="message-text">analyzeAll([WidgetStateDelegate]) on tests</text>
+  <text x="440" y="1309" text-anchor="middle" class="message-text">analyzeAll(tests) once (+WidgetStateDelegate)</text>
   <line x1="590" y1="1345" x2="290" y2="1345" class="return-arrow" />
-  <text x="440" y="1360" text-anchor="middle" class="message-text">tests' WidgetStateFileData</text>
+  <text x="440" y="1360" text-anchor="middle" class="message-text">test contexts + WidgetStateFileData</text>
   <rect x="640" y="1300" width="560" height="50" rx="4" class="note-box" />
   <text x="652" y="1320" class="note-text">widget_state: WidgetStateAnalyzer.analyze(code, tests) judges each State</text>
   <text x="652" y="1338" class="note-text">across files (apart, public) and test lines reaching into one (reachedByTest).</text>
@@ -283,8 +283,8 @@
   <text x="1962" y="1414" class="note-text">Dead-code delegate caches ignore-line sets per file and uses analyzer
     lineInfo for fast node-to-line resolution during visitor checks.</text>
   <rect x="1950" y="1426" width="900" height="35" rx="4" class="note-box" />
-  <text x="1962" y="1449" class="note-text">AnalyzeFolder still scans test/integration_test Dart files for test
-    counts/import reachability, but now combines those reads into one pass.</text>
+  <text x="1962" y="1449" class="note-text">Test/integration_test Dart files are parsed once: the same contexts give
+    widget-state reaches, test counts and import reachability.</text>
   <rect x="1950" y="1461" width="700" height="20" rx="4" class="note-box" />
   <text x="1962" y="1475" class="note-text">CLI includes fast-path inventory modes: --excluded, --literals, and
     --ignores.</text>

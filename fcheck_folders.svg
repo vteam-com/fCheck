@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="2414.0" height="8316.0" viewBox="0 0 2414.0 8316.0" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+<svg width="2411.0" height="8284.0" viewBox="0 0 2411.0 8284.0" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
 <defs>
   <filter id="whiteShadow" x="-20%" y="-20%" width="140%" height="140%">
     <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
@@ -234,7 +234,7 @@
   <title>. ▶ bin</title>
 </g>
 <g>
-  <path d="M 289.0 4540.0 C 309.0 4540.0, 281.0 4540.0, 301.0 4540.0" class="edgeVertical"/>
+  <path d="M 289.0 4524.0 C 309.0 4524.0, 281.0 4524.0, 301.0 4524.0" class="edgeVertical"/>
   <title>. ▶ lib</title>
 </g>
 <g>
@@ -250,7 +250,7 @@
   <title>lib ▶ ...</title>
 </g>
 <g>
-  <path d="M 353.0 4603.0 C 373.0 4603.0, 345.0 4603.0, 365.0 4603.0" class="edgeVertical"/>
+  <path d="M 353.0 4587.0 C 373.0 4587.0, 345.0 4587.0, 365.0 4587.0" class="edgeVertical"/>
   <title>lib ▶ src</title>
 </g>
 <g>
@@ -266,11 +266,11 @@
   <title>src ▶ exports</title>
 </g>
 <g>
-  <path d="M 417.0 7979.0 C 437.0 7979.0, 409.0 7979.0, 429.0 7979.0" class="edgeVertical"/>
+  <path d="M 417.0 7947.0 C 437.0 7947.0, 409.0 7947.0, 429.0 7947.0" class="edgeVertical"/>
   <title>src ▶ input_output</title>
 </g>
 <g>
-  <path d="M 417.0 7553.0 C 437.0 7553.0, 409.0 7553.0, 429.0 7553.0" class="edgeVertical"/>
+  <path d="M 417.0 7537.0 C 437.0 7537.0, 409.0 7537.0, 429.0 7537.0" class="edgeVertical"/>
   <title>src ▶ models</title>
 </g>
 <g>
@@ -366,7 +366,7 @@
   <title>svg ▶ shared</title>
 </g>
 <g class="folderLayer">
-<rect x="245.0" y="80.0" width="808.0" height="8156.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: .</title></rect>
+<rect x="245.0" y="80.0" width="808.0" height="8124.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: .</title></rect>
 </g>
 <g class="folderLayer">
 <rect x="309.0" y="132.0" width="720.0" height="736.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: bin</title></rect>
@@ -378,13 +378,13 @@
 <rect x="373.0" y="338.0" width="368.0" height="482.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: bin/console</title></rect>
 </g>
 <g class="folderLayer">
-<rect x="309.0" y="892.0" width="720.0" height="7296.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: lib</title></rect>
+<rect x="309.0" y="892.0" width="720.0" height="7264.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: lib</title></rect>
 </g>
 <g class="folderLayer">
 <rect x="373.0" y="944.0" width="632.0" height="98.0" rx="12.0" ry="12.0" class="layerBackgroundVirtualFolder" stroke-dasharray="4 2"><title>Folder: lib/...</title></rect>
 </g>
 <g class="folderLayer">
-<rect x="373.0" y="1066.0" width="632.0" height="7074.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: lib/src</title></rect>
+<rect x="373.0" y="1066.0" width="632.0" height="7042.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: lib/src</title></rect>
 </g>
 <g class="folderLayer">
 <rect x="437.0" y="1118.0" width="544.0" height="194.0" rx="12.0" ry="12.0" class="layerBackgroundVirtualFolder" stroke-dasharray="4 2"><title>Folder: lib/src/...</title></rect>
@@ -462,10 +462,10 @@
 <rect x="565.0" y="2690.0" width="368.0" height="162.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: lib/src/exports/svg/shared</title></rect>
 </g>
 <g class="folderLayer">
-<rect x="437.0" y="7866.0" width="544.0" height="226.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: lib/src/input_output</title></rect>
+<rect x="437.0" y="7834.0" width="544.0" height="226.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: lib/src/input_output</title></rect>
 </g>
 <g class="folderLayer">
-<rect x="437.0" y="7264.0" width="544.0" height="578.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: lib/src/models</title></rect>
+<rect x="437.0" y="7264.0" width="544.0" height="546.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: lib/src/models</title></rect>
 </g>
 <g class="folderLayer">
 <rect x="437.0" y="7046.0" width="544.0" height="194.0" rx="12.0" ry="12.0" class="layerBackground"><title>Folder: lib/src/analyzer_runner</title></rect>
@@ -631,11 +631,11 @@
   <title>lib/src/analyzer_runner ▶ lib/src/models</title>
 </g>
 <g>
-  <path d="M 443.0 7288.0 H 422.0 Q 416.0 7288.0 416.0 7294.0 V 7873.0 Q 416.0 7879.0 422.0 7879.0 H 447.0" class="edgeVertical"/>
+  <path d="M 443.0 7288.0 H 422.0 Q 416.0 7288.0 416.0 7294.0 V 7841.0 Q 416.0 7847.0 422.0 7847.0 H 447.0" class="edgeVertical"/>
   <title>lib/src/models ▶ lib/src/input_output</title>
 </g>
 <g>
-  <path d="M 443.0 7070.0 H 419.0 Q 413.0 7070.0 413.0 7076.0 V 7873.0 Q 413.0 7879.0 419.0 7879.0 H 447.0" class="edgeVertical"/>
+  <path d="M 443.0 7070.0 H 419.0 Q 413.0 7070.0 413.0 7076.0 V 7841.0 Q 413.0 7847.0 419.0 7847.0 H 447.0" class="edgeVertical"/>
   <title>lib/src/analyzer_runner ▶ lib/src/input_output</title>
 </g>
 <g>
@@ -651,7 +651,7 @@
   <title>lib/src/analyzers ▶ lib/src/models</title>
 </g>
 <g>
-  <path d="M 443.0 2996.0 H 404.0 Q 398.0 2996.0 398.0 3002.0 V 7873.0 Q 398.0 7879.0 404.0 7879.0 H 447.0" class="edgeVertical"/>
+  <path d="M 443.0 2996.0 H 404.0 Q 398.0 2996.0 398.0 3002.0 V 7841.0 Q 398.0 7847.0 404.0 7847.0 H 447.0" class="edgeVertical"/>
   <title>lib/src/analyzers ▶ lib/src/input_output</title>
 </g>
 <g>
@@ -659,7 +659,7 @@
   <title>lib/src/exports ▶ lib/src/models</title>
 </g>
 <g>
-  <path d="M 443.0 1360.0 H 392.0 Q 386.0 1360.0 386.0 1366.0 V 7873.0 Q 386.0 7879.0 392.0 7879.0 H 447.0" class="edgeVertical"/>
+  <path d="M 443.0 1360.0 H 392.0 Q 386.0 1360.0 386.0 1366.0 V 7841.0 Q 386.0 7847.0 392.0 7847.0 H 447.0" class="edgeVertical"/>
   <title>lib/src/exports ▶ lib/src/input_output</title>
 </g>
 <g>
@@ -675,7 +675,7 @@
   <title>lib/src/... ▶ lib/src/models</title>
 </g>
 <g>
-  <path d="M 443.0 1142.0 H 389.0 Q 383.0 1142.0 383.0 1148.0 V 7873.0 Q 383.0 7879.0 389.0 7879.0 H 447.0" class="edgeVertical"/>
+  <path d="M 443.0 1142.0 H 389.0 Q 383.0 1142.0 383.0 1148.0 V 7841.0 Q 383.0 7847.0 389.0 7847.0 H 447.0" class="edgeVertical"/>
   <title>lib/src/... ▶ lib/src/input_output</title>
 </g>
 <g>
@@ -828,8 +828,8 @@
 2. lib/src/exports/svg/export_folders
 3. lib/src/exports/svg/export_loc
 4. lib/src/exports/svg/export_packages</title></g><g class="badge incomingBadge">
-  <path d="M 453.0,7879.0 L 441.0,7872.0 Q 438.0,7872.0 438.0,7875.0 L 438.0,7883.0 Q 438.0,7886.0 441.0,7886.0 Z" fill="#3b82f6"/>
-  <text x="442.68" y="7880.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">5</text><title>1. lib/src/...
+  <path d="M 453.0,7847.0 L 441.0,7840.0 Q 438.0,7840.0 438.0,7843.0 L 438.0,7851.0 Q 438.0,7854.0 441.0,7854.0 Z" fill="#3b82f6"/>
+  <text x="442.68" y="7848.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">5</text><title>1. lib/src/...
 2. lib/src/analyzer_runner
 3. lib/src/analyzers
 4. lib/src/exports
@@ -976,33 +976,32 @@
 <rect x="573.0" y="2728.0" width="352.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/exports/svg/shared/svg_common.dart</title></rect>
 <rect x="573.0" y="2760.0" width="352.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/exports/svg/shared/svg_styles.dart</title></rect>
 <rect x="573.0" y="2792.0" width="352.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/exports/svg/shared/badge_model.dart</title></rect>
-<rect x="445.0" y="7904.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/input_output/issue_location_utils.dart</title></rect>
-<rect x="445.0" y="7936.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/input_output/number_lexeme_utils.dart</title></rect>
-<rect x="445.0" y="7968.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/input_output/number_format_utils.dart</title></rect>
-<rect x="445.0" y="8000.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/input_output/file_utils.dart</title></rect>
-<rect x="445.0" y="8032.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/input_output/path_style_utils.dart</title></rect>
+<rect x="445.0" y="7872.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/input_output/issue_location_utils.dart</title></rect>
+<rect x="445.0" y="7904.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/input_output/number_lexeme_utils.dart</title></rect>
+<rect x="445.0" y="7936.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/input_output/number_format_utils.dart</title></rect>
+<rect x="445.0" y="7968.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/input_output/file_utils.dart</title></rect>
+<rect x="445.0" y="8000.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/input_output/path_style_utils.dart</title></rect>
 <rect x="445.0" y="7302.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/ignore_inventory.dart</title></rect>
 <rect x="445.0" y="7334.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/ignore_inventory_model.dart</title></rect>
 <rect x="445.0" y="7366.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/project_results.dart</title></rect>
 <rect x="445.0" y="7398.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/fcheck_config.dart</title></rect>
-<rect x="445.0" y="7430.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/class_visitor.dart</title></rect>
-<rect x="445.0" y="7462.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/rect.dart</title></rect>
-<rect x="445.0" y="7494.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/version.dart</title></rect>
-<rect x="445.0" y="7526.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/constants.dart</title></rect>
-<rect x="445.0" y="7558.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/ignore_directive_location.dart</title></rect>
-<rect x="445.0" y="7590.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/package_platform_warning.dart</title></rect>
-<rect x="445.0" y="7622.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/project_results_breakdown.dart</title></rect>
-<rect x="445.0" y="7654.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/code_size_thresholds.dart</title></rect>
-<rect x="445.0" y="7686.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/project_type.dart</title></rect>
-<rect x="445.0" y="7718.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/app_strings.dart</title></rect>
-<rect x="445.0" y="7750.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/file_metrics.dart</title></rect>
-<rect x="445.0" y="7782.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/ignore_config.dart</title></rect>
+<rect x="445.0" y="7430.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/rect.dart</title></rect>
+<rect x="445.0" y="7462.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/version.dart</title></rect>
+<rect x="445.0" y="7494.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/constants.dart</title></rect>
+<rect x="445.0" y="7526.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/ignore_directive_location.dart</title></rect>
+<rect x="445.0" y="7558.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/package_platform_warning.dart</title></rect>
+<rect x="445.0" y="7590.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/project_results_breakdown.dart</title></rect>
+<rect x="445.0" y="7622.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/code_size_thresholds.dart</title></rect>
+<rect x="445.0" y="7654.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/project_type.dart</title></rect>
+<rect x="445.0" y="7686.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/app_strings.dart</title></rect>
+<rect x="445.0" y="7718.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/file_metrics.dart</title></rect>
+<rect x="445.0" y="7750.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/models/ignore_config.dart</title></rect>
 <rect x="445.0" y="7084.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/analyzer_runner/analyzer_runner.dart</title></rect>
 <rect x="445.0" y="7116.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/analyzer_runner/analyzer_runner_result.dart</title></rect>
 <rect x="445.0" y="7148.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/analyzer_runner/analyzer_delegate_abstract.dart</title></rect>
 <rect x="445.0" y="7180.0" width="528.0" height="28.0" rx="5.0" ry="5.0" class="fileNode"><title>File: lib/src/analyzer_runner/analysis_file_context.dart</title></rect>
 <g>
-  <path d="M 969.0 7354.0 H 1033.0 Q 1039.0 7354.0 1039.0 7360.0 V 7561.0 Q 1039.0 7567.0 1033.0 7567.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 7354.0 H 1033.0 Q 1039.0 7354.0 1039.0 7360.0 V 7529.0 Q 1039.0 7535.0 1033.0 7535.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/models/ignore_inventory_model.dart ▶ lib/src/models/ignore_directive_location.dart</title>
 </g>
 <g>
@@ -1014,7 +1013,7 @@
   <title>lib/src/analyzers/localization/localization_issue_detail.dart ▶ lib/src/analyzers/localization/localization_utils.dart</title>
 </g>
 <g>
-  <path d="M 969.0 7924.0 H 1033.0 Q 1039.0 7924.0 1039.0 7930.0 V 8035.0 Q 1039.0 8041.0 1033.0 8041.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 7892.0 H 1033.0 Q 1039.0 7892.0 1039.0 7898.0 V 8003.0 Q 1039.0 8009.0 1033.0 8009.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/input_output/issue_location_utils.dart ▶ lib/src/input_output/path_style_utils.dart</title>
 </g>
 <g>
@@ -1190,7 +1189,7 @@
   <title>lib/src/exports/svg/shared/svg_common.dart ▶ lib/src/exports/svg/shared/svg_styles.dart</title>
 </g>
 <g>
-  <path d="M 969.0 7418.0 H 1036.0 Q 1042.0 7418.0 1042.0 7424.0 V 7657.0 Q 1042.0 7663.0 1036.0 7663.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 7418.0 H 1036.0 Q 1042.0 7418.0 1042.0 7424.0 V 7625.0 Q 1042.0 7631.0 1036.0 7631.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/models/fcheck_config.dart ▶ lib/src/models/code_size_thresholds.dart</title>
 </g>
 <g>
@@ -1446,11 +1445,11 @@
   <title>lib/src/analyzers/widget_state/widget_state_delegate.dart ▶ lib/src/analyzers/shared/generated_file_utils.dart</title>
 </g>
 <g>
-  <path d="M 969.0 7322.0 H 1045.0 Q 1051.0 7322.0 1051.0 7328.0 V 7561.0 Q 1051.0 7567.0 1045.0 7567.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 7322.0 H 1045.0 Q 1051.0 7322.0 1051.0 7328.0 V 7529.0 Q 1051.0 7535.0 1045.0 7535.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/models/ignore_inventory.dart ▶ lib/src/models/ignore_directive_location.dart</title>
 </g>
 <g>
-  <path d="M 969.0 7322.0 H 1045.0 Q 1051.0 7322.0 1051.0 7328.0 V 7561.0 Q 1051.0 7567.0 1045.0 7567.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 7322.0 H 1045.0 Q 1051.0 7322.0 1051.0 7328.0 V 7529.0 Q 1051.0 7535.0 1045.0 7535.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/models/ignore_inventory.dart ▶ lib/src/models/ignore_directive_location.dart</title>
 </g>
 <g>
@@ -1510,7 +1509,7 @@
   <title>lib/src/analyzers/shared/dependency_uri_utils.dart ▶ lib/src/analyzer_runner/analysis_file_context.dart</title>
 </g>
 <g>
-  <path d="M 969.0 7386.0 H 1048.0 Q 1054.0 7386.0 1054.0 7392.0 V 7625.0 Q 1054.0 7631.0 1048.0 7631.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 7386.0 H 1048.0 Q 1054.0 7386.0 1054.0 7392.0 V 7593.0 Q 1054.0 7599.0 1048.0 7599.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/models/project_results.dart ▶ lib/src/models/project_results_breakdown.dart</title>
 </g>
 <g>
@@ -1538,7 +1537,7 @@
   <title>lib/src/analyzers/metrics/metrics_input.dart ▶ lib/src/analyzers/code_size/code_size_artifact.dart</title>
 </g>
 <g>
-  <path d="M 969.0 7200.0 H 1051.0 Q 1057.0 7200.0 1057.0 7206.0 V 7785.0 Q 1057.0 7791.0 1051.0 7791.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 7200.0 H 1051.0 Q 1057.0 7200.0 1057.0 7206.0 V 7753.0 Q 1057.0 7759.0 1051.0 7759.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzer_runner/analysis_file_context.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
@@ -1566,7 +1565,7 @@
   <title>lib/src/analyzers/metrics/metrics_analyzer.dart ▶ lib/src/analyzers/code_size/code_size_artifact.dart</title>
 </g>
 <g>
-  <path d="M 969.0 7322.0 H 1054.0 Q 1060.0 7322.0 1060.0 7328.0 V 8003.0 Q 1060.0 8009.0 1054.0 8009.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 7322.0 H 1054.0 Q 1060.0 7322.0 1060.0 7328.0 V 7971.0 Q 1060.0 7977.0 1054.0 7977.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/models/ignore_inventory.dart ▶ lib/src/input_output/file_utils.dart</title>
 </g>
 <g>
@@ -1590,7 +1589,7 @@
   <title>lib/src/analyzers/app_icons/app_icon_checker.dart ▶ lib/src/analyzers/app_icons/app_icon_issue_type.dart</title>
 </g>
 <g>
-  <path d="M 969.0 7104.0 H 1057.0 Q 1063.0 7104.0 1063.0 7110.0 V 8003.0 Q 1063.0 8009.0 1057.0 8009.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 7104.0 H 1057.0 Q 1063.0 7104.0 1063.0 7110.0 V 7971.0 Q 1063.0 7977.0 1057.0 7977.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzer_runner/analyzer_runner.dart ▶ lib/src/input_output/file_utils.dart</title>
 </g>
 <g>
@@ -1750,12 +1749,12 @@
   <title>lib/src/exports/svg/shared/svg_common.dart ▶ lib/src/analyzers/layers/layers_issue.dart</title>
 </g>
 <g>
-  <path d="M 729.0 274.0 H 1081.0 Q 1087.0 274.0 1087.0 280.0 V 1461.0 Q 1087.0 1467.0 1081.0 1467.0 H 941.0" class="edgeVertical"/>
-  <title>bin/fcheck_cli_runner.dart ▶ lib/src/exports/externals/export_plantuml.dart</title>
+  <path d="M 857.0 5620.0 H 1081.0 Q 1087.0 5620.0 1087.0 5626.0 V 6821.0 Q 1087.0 6827.0 1081.0 6827.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/hardcoded_strings/hardcoded_string_visitor.dart ▶ lib/src/analyzers/shared/directive_ast_utils.dart</title>
 </g>
 <g>
-  <path d="M 857.0 6274.0 H 1081.0 Q 1087.0 6274.0 1087.0 6280.0 V 7433.0 Q 1087.0 7439.0 1081.0 7439.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/sorted/source_sort_delegate.dart ▶ lib/src/models/class_visitor.dart</title>
+  <path d="M 729.0 274.0 H 1081.0 Q 1087.0 274.0 1087.0 280.0 V 1461.0 Q 1087.0 1467.0 1081.0 1467.0 H 941.0" class="edgeVertical"/>
+  <title>bin/fcheck_cli_runner.dart ▶ lib/src/exports/externals/export_plantuml.dart</title>
 </g>
 <g>
   <path d="M 857.0 3082.0 H 1084.0 Q 1090.0 3082.0 1090.0 3088.0 V 4507.0 Q 1090.0 4513.0 1084.0 4513.0 H 853.0" class="edgeVertical"/>
@@ -1770,8 +1769,8 @@
   <title>lib/src/exports/svg/export_files/export_svg_files.dart ▶ lib/src/analyzers/project_metrics.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5620.0 H 1084.0 Q 1090.0 5620.0 1090.0 5626.0 V 6821.0 Q 1090.0 6827.0 1084.0 6827.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/hardcoded_strings/hardcoded_string_visitor.dart ▶ lib/src/analyzers/shared/directive_ast_utils.dart</title>
+  <path d="M 857.0 6774.0 H 1084.0 Q 1090.0 6774.0 1090.0 6780.0 V 8003.0 Q 1090.0 8009.0 1084.0 8009.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/shared/dependency_uri_utils.dart ▶ lib/src/input_output/path_style_utils.dart</title>
 </g>
 <g>
   <path d="M 857.0 3082.0 H 1087.0 Q 1093.0 3082.0 1093.0 3088.0 V 4635.0 Q 1093.0 4641.0 1087.0 4641.0 H 853.0" class="edgeVertical"/>
@@ -1782,8 +1781,8 @@
   <title>bin/fcheck_cli_runner.dart ▶ lib/src/exports/svg/export_folders/export_svg_folders.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5902.0 H 1087.0 Q 1093.0 5902.0 1093.0 5908.0 V 7151.0 Q 1093.0 7157.0 1087.0 7157.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/magic_numbers/magic_number_delegate.dart ▶ lib/src/analyzer_runner/analyzer_delegate_abstract.dart</title>
+  <path d="M 857.0 6524.0 H 1087.0 Q 1093.0 6524.0 1093.0 6530.0 V 7753.0 Q 1093.0 7759.0 1087.0 7759.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/widget_state/widget_state_delegate.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
   <path d="M 857.0 3082.0 H 1090.0 Q 1096.0 3082.0 1096.0 3088.0 V 4917.0 Q 1096.0 4923.0 1090.0 4923.0 H 853.0" class="edgeVertical"/>
@@ -1794,16 +1793,16 @@
   <title>bin/fcheck_cli_runner.dart ▶ lib/src/exports/svg/export_loc/export_svg_code_size.dart</title>
 </g>
 <g>
-  <path d="M 857.0 6774.0 H 1090.0 Q 1096.0 6774.0 1096.0 6780.0 V 8035.0 Q 1096.0 8041.0 1090.0 8041.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/shared/dependency_uri_utils.dart ▶ lib/src/input_output/path_style_utils.dart</title>
+  <path d="M 857.0 5902.0 H 1090.0 Q 1096.0 5902.0 1096.0 5908.0 V 7151.0 Q 1096.0 7157.0 1090.0 7157.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/magic_numbers/magic_number_delegate.dart ▶ lib/src/analyzer_runner/analyzer_delegate_abstract.dart</title>
 </g>
 <g>
   <path d="M 857.0 3082.0 H 1093.0 Q 1099.0 3082.0 1099.0 3088.0 V 5167.0 Q 1099.0 5173.0 1093.0 5173.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/analyzers/documentation/documentation_issue.dart</title>
 </g>
 <g>
-  <path d="M 857.0 6524.0 H 1093.0 Q 1099.0 6524.0 1099.0 6530.0 V 7785.0 Q 1099.0 7791.0 1093.0 7791.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/widget_state/widget_state_delegate.dart ▶ lib/src/models/ignore_config.dart</title>
+  <path d="M 857.0 6620.0 H 1093.0 Q 1099.0 6620.0 1099.0 6626.0 V 7875.0 Q 1099.0 7881.0 1093.0 7881.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/widget_state/widget_state_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
 </g>
 <g>
   <path d="M 857.0 3082.0 H 1096.0 Q 1102.0 3082.0 1102.0 3088.0 V 5353.0 Q 1102.0 5359.0 1096.0 5359.0 H 853.0" class="edgeVertical"/>
@@ -1834,16 +1833,20 @@
   <title>lib/src/exports/svg/export_folders/export_svg_folders.dart ▶ lib/src/analyzers/layers/folder_layers_dependency.dart</title>
 </g>
 <g>
-  <path d="M 857.0 6620.0 H 1102.0 Q 1108.0 6620.0 1108.0 6626.0 V 7907.0 Q 1108.0 7913.0 1102.0 7913.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/widget_state/widget_state_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
+  <path d="M 857.0 5588.0 H 1102.0 Q 1108.0 5588.0 1108.0 5594.0 V 6917.0 Q 1108.0 6923.0 1102.0 6923.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/hardcoded_strings/hardcoded_string_delegate.dart ▶ lib/src/analyzers/shared/generated_file_utils.dart</title>
+</g>
+<g>
+  <path d="M 857.0 3614.0 H 1105.0 Q 1111.0 3614.0 1111.0 3620.0 V 5949.0 Q 1111.0 5955.0 1105.0 5955.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/metrics/metrics_input.dart ▶ lib/src/analyzers/magic_numbers/magic_number_issue.dart</title>
 </g>
 <g>
   <path d="M 729.0 274.0 H 1105.0 Q 1111.0 274.0 1111.0 280.0 V 2417.0 Q 1111.0 2423.0 1105.0 2423.0 H 917.0" class="edgeVertical"/>
   <title>bin/fcheck_cli_runner.dart ▶ lib/src/exports/svg/export_packages/export_svg_package_dependencies.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5588.0 H 1105.0 Q 1111.0 5588.0 1111.0 5594.0 V 6917.0 Q 1111.0 6923.0 1105.0 6923.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/hardcoded_strings/hardcoded_string_delegate.dart ▶ lib/src/analyzers/shared/generated_file_utils.dart</title>
+  <path d="M 857.0 6338.0 H 1105.0 Q 1111.0 6338.0 1111.0 6344.0 V 7875.0 Q 1111.0 7881.0 1105.0 7881.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/sorted/sort_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
 </g>
 <g>
   <path d="M 921.0 1838.0 H 1108.0 Q 1114.0 1838.0 1114.0 1844.0 V 4007.0 Q 1114.0 4013.0 1108.0 4013.0 H 853.0" class="edgeVertical"/>
@@ -1858,44 +1861,40 @@
   <title>lib/src/exports/svg/export_loc/export_svg_code_size.dart ▶ lib/src/analyzers/code_size/code_size_artifact.dart</title>
 </g>
 <g>
-  <path d="M 857.0 6338.0 H 1111.0 Q 1117.0 6338.0 1117.0 6344.0 V 7907.0 Q 1117.0 7913.0 1111.0 7913.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/sorted/sort_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
-</g>
-<g>
-  <path d="M 857.0 5588.0 H 1114.0 Q 1120.0 5588.0 1120.0 5594.0 V 7183.0 Q 1120.0 7189.0 1114.0 7189.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 5588.0 H 1111.0 Q 1117.0 5588.0 1117.0 5594.0 V 7183.0 Q 1117.0 7189.0 1111.0 7189.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/hardcoded_strings/hardcoded_string_delegate.dart ▶ lib/src/analyzer_runner/analysis_file_context.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1117.0 Q 1123.0 1002.0 1123.0 1008.0 V 3187.0 Q 1123.0 3193.0 1117.0 3193.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/app_icons/app_icon_checker.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1117.0 Q 1123.0 1002.0 1123.0 1008.0 V 3187.0 Q 1123.0 3193.0 1117.0 3193.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/app_icons/app_icon_checker.dart</title>
-</g>
-<g>
-  <path d="M 857.0 5306.0 H 1117.0 Q 1123.0 5306.0 1123.0 5312.0 V 6917.0 Q 1123.0 6923.0 1117.0 6923.0 H 853.0" class="edgeVertical"/>
+  <path d="M 857.0 5306.0 H 1114.0 Q 1120.0 5306.0 1120.0 5312.0 V 6917.0 Q 1120.0 6923.0 1114.0 6923.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/analyzers/duplicate_code/duplicate_code_delegate.dart ▶ lib/src/analyzers/shared/generated_file_utils.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1117.0 Q 1123.0 1002.0 1123.0 1008.0 V 3187.0 Q 1123.0 3193.0 1117.0 3193.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/app_icons/app_icon_checker.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1117.0 Q 1123.0 1002.0 1123.0 1008.0 V 3187.0 Q 1123.0 3193.0 1117.0 3193.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/app_icons/app_icon_checker.dart</title>
+</g>
+<g>
+  <path d="M 857.0 6120.0 H 1117.0 Q 1123.0 6120.0 1123.0 6126.0 V 7753.0 Q 1123.0 7759.0 1117.0 7759.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/secrets/secret_scanner.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
   <path d="M 921.0 1838.0 H 1120.0 Q 1126.0 1838.0 1126.0 1844.0 V 4039.0 Q 1126.0 4045.0 1120.0 4045.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/export_folders/export_svg_folders.dart ▶ lib/src/analyzers/layers/layers_issue.dart</title>
 </g>
 <g>
-  <path d="M 857.0 6120.0 H 1120.0 Q 1126.0 6120.0 1126.0 6126.0 V 7785.0 Q 1126.0 7791.0 1120.0 7791.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/secrets/secret_scanner.dart ▶ lib/src/models/ignore_config.dart</title>
-</g>
-<g>
-  <path d="M 857.0 3614.0 H 1123.0 Q 1129.0 3614.0 1129.0 3620.0 V 5949.0 Q 1129.0 5955.0 1123.0 5955.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/metrics/metrics_input.dart ▶ lib/src/analyzers/magic_numbers/magic_number_issue.dart</title>
+  <path d="M 857.0 6152.0 H 1120.0 Q 1126.0 6152.0 1126.0 6158.0 V 7875.0 Q 1126.0 7881.0 1120.0 7881.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/secrets/secret_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
 </g>
 <g>
   <path d="M 993.0 1002.0 H 1123.0 Q 1129.0 1002.0 1129.0 1008.0 V 3219.0 Q 1129.0 3225.0 1123.0 3225.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/app_icons/app_icon_report.dart</title>
 </g>
 <g>
-  <path d="M 857.0 6152.0 H 1123.0 Q 1129.0 6152.0 1129.0 6158.0 V 7907.0 Q 1129.0 7913.0 1123.0 7913.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/secrets/secret_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
+  <path d="M 857.0 5934.0 H 1123.0 Q 1129.0 5934.0 1129.0 5940.0 V 7753.0 Q 1129.0 7759.0 1123.0 7759.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/magic_numbers/magic_number_visitor.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
   <path d="M 921.0 1838.0 H 1126.0 Q 1132.0 1838.0 1132.0 1844.0 V 4071.0 Q 1132.0 4077.0 1126.0 4077.0 H 853.0" class="edgeVertical"/>
@@ -1918,8 +1917,8 @@
   <title>lib/src/exports/svg/export_folders/export_svg_folders.dart ▶ lib/src/analyzers/layers/folder_layers_import.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5934.0 H 1132.0 Q 1138.0 5934.0 1138.0 5940.0 V 7785.0 Q 1138.0 7791.0 1132.0 7791.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/magic_numbers/magic_number_visitor.dart ▶ lib/src/models/ignore_config.dart</title>
+  <path d="M 857.0 5902.0 H 1132.0 Q 1138.0 5902.0 1138.0 5908.0 V 7753.0 Q 1138.0 7759.0 1132.0 7759.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/magic_numbers/magic_number_delegate.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
   <path d="M 993.0 1002.0 H 1135.0 Q 1141.0 1002.0 1141.0 1008.0 V 3283.0 Q 1141.0 3289.0 1135.0 3289.0 H 853.0" class="edgeVertical"/>
@@ -1934,235 +1933,223 @@
   <title>lib/src/exports/svg/export_files/export_svg_files.dart ▶ lib/src/analyzers/layers/layers_results.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5902.0 H 1138.0 Q 1144.0 5902.0 1144.0 5908.0 V 7785.0 Q 1144.0 7791.0 1138.0 7791.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/magic_numbers/magic_number_delegate.dart ▶ lib/src/models/ignore_config.dart</title>
+  <path d="M 857.0 5966.0 H 1138.0 Q 1144.0 5966.0 1144.0 5972.0 V 7875.0 Q 1144.0 7881.0 1138.0 7881.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/magic_numbers/magic_number_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
 </g>
 <g>
   <path d="M 993.0 1002.0 H 1141.0 Q 1147.0 1002.0 1147.0 1008.0 V 3347.0 Q 1147.0 3353.0 1141.0 3353.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/app_icons/app_icon_file_info.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5966.0 H 1141.0 Q 1147.0 5966.0 1147.0 5972.0 V 7907.0 Q 1147.0 7913.0 1141.0 7913.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/magic_numbers/magic_number_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
+  <path d="M 857.0 4838.0 H 1141.0 Q 1147.0 4838.0 1147.0 4844.0 V 6885.0 Q 1147.0 6891.0 1141.0 6891.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/dead_code/dead_code_visitor.dart ▶ lib/src/analyzers/shared/annotation_ast_utils.dart</title>
 </g>
 <g>
   <path d="M 921.0 1684.0 H 1144.0 Q 1150.0 1684.0 1150.0 1690.0 V 4039.0 Q 1150.0 4045.0 1144.0 4045.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/export_files/export_svg_files.dart ▶ lib/src/analyzers/layers/layers_issue.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4838.0 H 1144.0 Q 1150.0 4838.0 1150.0 4844.0 V 6885.0 Q 1150.0 6891.0 1144.0 6891.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/dead_code/dead_code_visitor.dart ▶ lib/src/analyzers/shared/annotation_ast_utils.dart</title>
+  <path d="M 857.0 5088.0 H 1144.0 Q 1150.0 5088.0 1150.0 5094.0 V 7151.0 Q 1150.0 7157.0 1144.0 7157.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/documentation/documentation_delegate.dart ▶ lib/src/analyzer_runner/analyzer_delegate_abstract.dart</title>
 </g>
 <g>
   <path d="M 993.0 1002.0 H 1147.0 Q 1153.0 1002.0 1153.0 1008.0 V 3379.0 Q 1153.0 3385.0 1147.0 3385.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/app_icons/app_icon_issue_type.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5088.0 H 1147.0 Q 1153.0 5088.0 1153.0 5094.0 V 7151.0 Q 1153.0 7157.0 1147.0 7157.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/documentation/documentation_delegate.dart ▶ lib/src/analyzer_runner/analyzer_delegate_abstract.dart</title>
+  <path d="M 857.0 5088.0 H 1147.0 Q 1153.0 5088.0 1153.0 5094.0 V 7183.0 Q 1153.0 7189.0 1147.0 7189.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/documentation/documentation_delegate.dart ▶ lib/src/analyzer_runner/analysis_file_context.dart</title>
 </g>
 <g>
   <path d="M 993.0 1002.0 H 1150.0 Q 1156.0 1002.0 1156.0 1008.0 V 3411.0 Q 1156.0 3417.0 1150.0 3417.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/app_icons/app_icon_thumbnail.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5088.0 H 1150.0 Q 1156.0 5088.0 1156.0 5094.0 V 7183.0 Q 1156.0 7189.0 1150.0 7189.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/documentation/documentation_delegate.dart ▶ lib/src/analyzer_runner/analysis_file_context.dart</title>
+  <path d="M 857.0 4806.0 H 1150.0 Q 1156.0 4806.0 1156.0 4812.0 V 6917.0 Q 1156.0 6923.0 1150.0 6923.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/dead_code/dead_code_delegate.dart ▶ lib/src/analyzers/shared/generated_file_utils.dart</title>
 </g>
 <g>
   <path d="M 993.0 1002.0 H 1153.0 Q 1159.0 1002.0 1159.0 1008.0 V 3443.0 Q 1159.0 3449.0 1153.0 3449.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/app_icons/app_icon_platform.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4806.0 H 1153.0 Q 1159.0 4806.0 1159.0 4812.0 V 6917.0 Q 1159.0 6923.0 1153.0 6923.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/dead_code/dead_code_delegate.dart ▶ lib/src/analyzers/shared/generated_file_utils.dart</title>
+  <path d="M 857.0 5620.0 H 1153.0 Q 1159.0 5620.0 1159.0 5626.0 V 7753.0 Q 1159.0 7759.0 1153.0 7759.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/hardcoded_strings/hardcoded_string_visitor.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
   <path d="M 945.0 1510.0 H 1156.0 Q 1162.0 1510.0 1162.0 1516.0 V 4007.0 Q 1162.0 4013.0 1156.0 4013.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/exports/externals/graph_format_utils.dart ▶ lib/src/analyzers/layers/layers_results.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5620.0 H 1156.0 Q 1162.0 5620.0 1162.0 5626.0 V 7785.0 Q 1162.0 7791.0 1156.0 7791.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/hardcoded_strings/hardcoded_string_visitor.dart ▶ lib/src/models/ignore_config.dart</title>
+  <path d="M 857.0 5588.0 H 1156.0 Q 1162.0 5588.0 1162.0 5594.0 V 7753.0 Q 1162.0 7759.0 1156.0 7759.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/hardcoded_strings/hardcoded_string_delegate.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
   <path d="M 945.0 1478.0 H 1159.0 Q 1165.0 1478.0 1165.0 1484.0 V 4007.0 Q 1165.0 4013.0 1159.0 4013.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/exports/externals/export_plantuml.dart ▶ lib/src/analyzers/layers/layers_results.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5588.0 H 1159.0 Q 1165.0 5588.0 1165.0 5594.0 V 7785.0 Q 1165.0 7791.0 1159.0 7791.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/hardcoded_strings/hardcoded_string_delegate.dart ▶ lib/src/models/ignore_config.dart</title>
-</g>
-<g>
-  <path d="M 729.0 396.0 H 1162.0 Q 1168.0 396.0 1168.0 402.0 V 3065.0 Q 1168.0 3071.0 1162.0 3071.0 H 853.0" class="edgeVertical"/>
-  <title>bin/console/console_output.dart ▶ lib/src/analyzers/project_metrics.dart</title>
-</g>
-<g>
-  <path d="M 857.0 3082.0 H 1162.0 Q 1168.0 3082.0 1168.0 3088.0 V 5635.0 Q 1168.0 5641.0 1162.0 5641.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/analyzers/hardcoded_strings/hardcoded_string_issue.dart</title>
-</g>
-<g>
-  <path d="M 857.0 5652.0 H 1162.0 Q 1168.0 5652.0 1168.0 5658.0 V 7907.0 Q 1168.0 7913.0 1162.0 7913.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 5652.0 H 1159.0 Q 1165.0 5652.0 1165.0 5658.0 V 7875.0 Q 1165.0 7881.0 1159.0 7881.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/hardcoded_strings/hardcoded_string_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
 </g>
 <g>
-  <path d="M 945.0 1446.0 H 1165.0 Q 1171.0 1446.0 1171.0 1452.0 V 4007.0 Q 1171.0 4013.0 1165.0 4013.0 H 853.0" class="edgeVertical"/>
+  <path d="M 945.0 1446.0 H 1162.0 Q 1168.0 1446.0 1168.0 1452.0 V 4007.0 Q 1168.0 4013.0 1162.0 4013.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/exports/externals/export_mermaid.dart ▶ lib/src/analyzers/layers/layers_results.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4806.0 H 1165.0 Q 1171.0 4806.0 1171.0 4812.0 V 7151.0 Q 1171.0 7157.0 1165.0 7157.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 4806.0 H 1162.0 Q 1168.0 4806.0 1168.0 4812.0 V 7151.0 Q 1168.0 7157.0 1162.0 7157.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/dead_code/dead_code_delegate.dart ▶ lib/src/analyzer_runner/analyzer_delegate_abstract.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1168.0 Q 1174.0 1002.0 1174.0 1008.0 V 3565.0 Q 1174.0 3571.0 1168.0 3571.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1165.0 Q 1171.0 1002.0 1171.0 1008.0 V 3565.0 Q 1171.0 3571.0 1165.0 3571.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/metrics/metrics_analyzer.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4806.0 H 1168.0 Q 1174.0 4806.0 1174.0 4812.0 V 7183.0 Q 1174.0 7189.0 1168.0 7189.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 4806.0 H 1165.0 Q 1171.0 4806.0 1171.0 4812.0 V 7183.0 Q 1171.0 7189.0 1165.0 7189.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/dead_code/dead_code_delegate.dart ▶ lib/src/analyzer_runner/analysis_file_context.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1171.0 Q 1177.0 1002.0 1177.0 1008.0 V 3629.0 Q 1177.0 3635.0 1171.0 3635.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1168.0 Q 1174.0 1002.0 1174.0 1008.0 V 3629.0 Q 1174.0 3635.0 1168.0 3635.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/metrics/metrics_delegate.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5306.0 H 1171.0 Q 1177.0 5306.0 1177.0 5312.0 V 7785.0 Q 1177.0 7791.0 1171.0 7791.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 5306.0 H 1168.0 Q 1174.0 5306.0 1174.0 5312.0 V 7753.0 Q 1174.0 7759.0 1168.0 7759.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/duplicate_code/duplicate_code_delegate.dart ▶ lib/src/models/ignore_config.dart</title>
+</g>
+<g>
+  <path d="M 729.0 396.0 H 1171.0 Q 1177.0 396.0 1177.0 402.0 V 3065.0 Q 1177.0 3071.0 1171.0 3071.0 H 853.0" class="edgeVertical"/>
+  <title>bin/console/console_output.dart ▶ lib/src/analyzers/project_metrics.dart</title>
+</g>
+<g>
+  <path d="M 857.0 4428.0 H 1171.0 Q 1177.0 4428.0 1177.0 4434.0 V 6917.0 Q 1177.0 6923.0 1171.0 6923.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/localization/localization_delegate.dart ▶ lib/src/analyzers/shared/generated_file_utils.dart</title>
 </g>
 <g>
   <path d="M 993.0 1002.0 H 1174.0 Q 1180.0 1002.0 1180.0 1008.0 V 3725.0 Q 1180.0 3731.0 1174.0 3731.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/metrics/metrics_file_data.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4428.0 H 1174.0 Q 1180.0 4428.0 1180.0 4434.0 V 6917.0 Q 1180.0 6923.0 1174.0 6923.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/localization/localization_delegate.dart ▶ lib/src/analyzers/shared/generated_file_utils.dart</title>
+  <path d="M 857.0 5370.0 H 1174.0 Q 1180.0 5370.0 1180.0 5376.0 V 7875.0 Q 1180.0 7881.0 1174.0 7881.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/duplicate_code/duplicate_code_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
 </g>
 <g>
   <path d="M 857.0 3614.0 H 1177.0 Q 1183.0 3614.0 1183.0 3620.0 V 6135.0 Q 1183.0 6141.0 1177.0 6141.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_input.dart ▶ lib/src/analyzers/secrets/secret_issue.dart</title>
 </g>
 <g>
-  <path d="M 921.0 2120.0 H 1180.0 Q 1186.0 2120.0 1186.0 2126.0 V 4917.0 Q 1186.0 4923.0 1180.0 4923.0 H 853.0" class="edgeVertical"/>
+  <path d="M 857.0 3082.0 H 1180.0 Q 1186.0 3082.0 1186.0 3088.0 V 5635.0 Q 1186.0 5641.0 1180.0 5641.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/analyzers/hardcoded_strings/hardcoded_string_issue.dart</title>
+</g>
+<g>
+  <path d="M 921.0 2120.0 H 1183.0 Q 1189.0 2120.0 1189.0 2126.0 V 4917.0 Q 1189.0 4923.0 1183.0 4923.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/export_loc/export_svg_code_size.dart ▶ lib/src/analyzers/dead_code/dead_code_issue.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5370.0 H 1180.0 Q 1186.0 5370.0 1186.0 5376.0 V 7907.0 Q 1186.0 7913.0 1180.0 7913.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/duplicate_code/duplicate_code_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1183.0 Q 1189.0 1002.0 1189.0 1008.0 V 3847.0 Q 1189.0 3853.0 1183.0 3853.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/layers_delegate.dart</title>
-</g>
-<g>
-  <path d="M 857.0 5120.0 H 1183.0 Q 1189.0 5120.0 1189.0 5126.0 V 7785.0 Q 1189.0 7791.0 1183.0 7791.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 5120.0 H 1183.0 Q 1189.0 5120.0 1189.0 5126.0 V 7753.0 Q 1189.0 7759.0 1183.0 7759.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/documentation/documentation_visitor.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1186.0 Q 1192.0 1002.0 1192.0 1008.0 V 3879.0 Q 1192.0 3885.0 1186.0 3885.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/layers_analyzer.dart</title>
+  <path d="M 993.0 1002.0 H 1186.0 Q 1192.0 1002.0 1192.0 1008.0 V 3847.0 Q 1192.0 3853.0 1186.0 3853.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/layers_delegate.dart</title>
 </g>
 <g>
-  <path d="M 857.0 5370.0 H 1186.0 Q 1192.0 5370.0 1192.0 5376.0 V 8035.0 Q 1192.0 8041.0 1186.0 8041.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 5370.0 H 1186.0 Q 1192.0 5370.0 1192.0 5376.0 V 8003.0 Q 1192.0 8009.0 1186.0 8009.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/duplicate_code/duplicate_code_issue.dart ▶ lib/src/input_output/path_style_utils.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1189.0 Q 1195.0 1002.0 1195.0 1008.0 V 3911.0 Q 1195.0 3917.0 1189.0 3917.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/folder_layers.dart</title>
+  <path d="M 993.0 1002.0 H 1189.0 Q 1195.0 1002.0 1195.0 1008.0 V 3879.0 Q 1195.0 3885.0 1189.0 3885.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/layers_analyzer.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4242.0 H 1189.0 Q 1195.0 4242.0 1195.0 4248.0 V 6917.0 Q 1195.0 6923.0 1189.0 6923.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/code_size/code_size_delegate.dart ▶ lib/src/analyzers/shared/generated_file_utils.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1192.0 Q 1198.0 1002.0 1198.0 1008.0 V 3975.0 Q 1198.0 3981.0 1192.0 3981.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/folder_layers_dependency.dart</title>
-</g>
-<g>
-  <path d="M 857.0 5088.0 H 1192.0 Q 1198.0 5088.0 1198.0 5094.0 V 7785.0 Q 1198.0 7791.0 1192.0 7791.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 5088.0 H 1189.0 Q 1195.0 5088.0 1195.0 5094.0 V 7753.0 Q 1195.0 7759.0 1189.0 7759.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/documentation/documentation_delegate.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3614.0 H 1195.0 Q 1201.0 3614.0 1201.0 3620.0 V 6321.0 Q 1201.0 6327.0 1195.0 6327.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1192.0 Q 1198.0 1002.0 1198.0 1008.0 V 3911.0 Q 1198.0 3917.0 1192.0 3917.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/folder_layers.dart</title>
+</g>
+<g>
+  <path d="M 857.0 4242.0 H 1192.0 Q 1198.0 4242.0 1198.0 4248.0 V 6917.0 Q 1198.0 6923.0 1192.0 6923.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/code_size/code_size_delegate.dart ▶ lib/src/analyzers/shared/generated_file_utils.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1195.0 Q 1201.0 1002.0 1201.0 1008.0 V 3975.0 Q 1201.0 3981.0 1195.0 3981.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/folder_layers_dependency.dart</title>
+</g>
+<g>
+  <path d="M 857.0 5184.0 H 1195.0 Q 1201.0 5184.0 1201.0 5190.0 V 7875.0 Q 1201.0 7881.0 1195.0 7881.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/documentation/documentation_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
+</g>
+<g>
+  <path d="M 857.0 3614.0 H 1198.0 Q 1204.0 3614.0 1204.0 3620.0 V 6321.0 Q 1204.0 6327.0 1198.0 6327.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_input.dart ▶ lib/src/analyzers/sorted/sort_issue.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1198.0 Q 1204.0 1002.0 1204.0 1008.0 V 4007.0 Q 1204.0 4013.0 1198.0 4013.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1201.0 Q 1207.0 1002.0 1207.0 1008.0 V 4007.0 Q 1207.0 4013.0 1201.0 4013.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/layers_results.dart</title>
-</g>
-<g>
-  <path d="M 857.0 5184.0 H 1198.0 Q 1204.0 5184.0 1204.0 5190.0 V 7907.0 Q 1204.0 7913.0 1198.0 7913.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/documentation/documentation_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
 </g>
 <g>
   <path d="M 857.0 4428.0 H 1201.0 Q 1207.0 4428.0 1207.0 4434.0 V 7151.0 Q 1207.0 7157.0 1201.0 7157.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/localization/localization_delegate.dart ▶ lib/src/analyzer_runner/analyzer_delegate_abstract.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1204.0 Q 1210.0 1002.0 1210.0 1008.0 V 4039.0 Q 1210.0 4045.0 1204.0 4045.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/layers_issue.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1204.0 Q 1210.0 1002.0 1210.0 1008.0 V 4039.0 Q 1210.0 4045.0 1204.0 4045.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/layers_issue.dart</title>
-</g>
-<g>
   <path d="M 857.0 4428.0 H 1204.0 Q 1210.0 4428.0 1210.0 4434.0 V 7183.0 Q 1210.0 7189.0 1204.0 7189.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/localization/localization_delegate.dart ▶ lib/src/analyzer_runner/analysis_file_context.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3960.0 H 1207.0 Q 1213.0 3960.0 1213.0 3966.0 V 6757.0 Q 1213.0 6763.0 1207.0 6763.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/layers/layers_visitor.dart ▶ lib/src/analyzers/shared/dependency_uri_utils.dart</title>
+  <path d="M 993.0 1002.0 H 1207.0 Q 1213.0 1002.0 1213.0 1008.0 V 4039.0 Q 1213.0 4045.0 1207.0 4045.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/layers_issue.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1210.0 Q 1216.0 1002.0 1216.0 1008.0 V 4071.0 Q 1216.0 4077.0 1210.0 4077.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/folder_layers_folder.dart</title>
+  <path d="M 993.0 1002.0 H 1207.0 Q 1213.0 1002.0 1213.0 1008.0 V 4039.0 Q 1213.0 4045.0 1207.0 4045.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/layers_issue.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4870.0 H 1210.0 Q 1216.0 4870.0 1216.0 4876.0 V 7689.0 Q 1216.0 7695.0 1210.0 7695.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 4870.0 H 1207.0 Q 1213.0 4870.0 1213.0 4876.0 V 7657.0 Q 1213.0 7663.0 1207.0 7663.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/dead_code/dead_code_analyzer.dart ▶ lib/src/models/project_type.dart</title>
+</g>
+<g>
+  <path d="M 857.0 3960.0 H 1210.0 Q 1216.0 3960.0 1216.0 3966.0 V 6757.0 Q 1216.0 6763.0 1210.0 6763.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/layers/layers_visitor.dart ▶ lib/src/analyzers/shared/dependency_uri_utils.dart</title>
 </g>
 <g>
   <path d="M 857.0 3082.0 H 1213.0 Q 1219.0 3082.0 1219.0 3088.0 V 5949.0 Q 1219.0 5955.0 1213.0 5955.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/analyzers/magic_numbers/magic_number_issue.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1216.0 Q 1222.0 1002.0 1222.0 1008.0 V 4103.0 Q 1222.0 4109.0 1216.0 4109.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/folder_layers_import.dart</title>
+  <path d="M 993.0 1002.0 H 1216.0 Q 1222.0 1002.0 1222.0 1008.0 V 4071.0 Q 1222.0 4077.0 1216.0 4077.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/folder_layers_folder.dart</title>
 </g>
 <g>
   <path d="M 857.0 4242.0 H 1216.0 Q 1222.0 4242.0 1222.0 4248.0 V 7151.0 Q 1222.0 7157.0 1216.0 7157.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/code_size/code_size_delegate.dart ▶ lib/src/analyzer_runner/analyzer_delegate_abstract.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1219.0 Q 1225.0 1002.0 1225.0 1008.0 V 4225.0 Q 1225.0 4231.0 1219.0 4231.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/code_size/code_size_delegate.dart</title>
+  <path d="M 993.0 1002.0 H 1219.0 Q 1225.0 1002.0 1225.0 1008.0 V 4103.0 Q 1225.0 4109.0 1219.0 4109.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/layers/folder_layers_import.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4242.0 H 1219.0 Q 1225.0 4242.0 1225.0 4248.0 V 7183.0 Q 1225.0 7189.0 1219.0 7189.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/code_size/code_size_delegate.dart ▶ lib/src/analyzer_runner/analysis_file_context.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1222.0 Q 1228.0 1002.0 1228.0 1008.0 V 4257.0 Q 1228.0 4263.0 1222.0 4263.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/code_size/code_size_file_data.dart</title>
-</g>
-<g>
-  <path d="M 857.0 4838.0 H 1222.0 Q 1228.0 4838.0 1228.0 4844.0 V 7785.0 Q 1228.0 7791.0 1222.0 7791.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 4838.0 H 1219.0 Q 1225.0 4838.0 1225.0 4844.0 V 7753.0 Q 1225.0 7759.0 1219.0 7759.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/dead_code/dead_code_visitor.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4934.0 H 1225.0 Q 1231.0 4934.0 1231.0 4940.0 V 7907.0 Q 1231.0 7913.0 1225.0 7913.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1222.0 Q 1228.0 1002.0 1228.0 1008.0 V 4225.0 Q 1228.0 4231.0 1222.0 4231.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/code_size/code_size_delegate.dart</title>
+</g>
+<g>
+  <path d="M 857.0 4242.0 H 1222.0 Q 1228.0 4242.0 1228.0 4248.0 V 7183.0 Q 1228.0 7189.0 1222.0 7189.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/code_size/code_size_delegate.dart ▶ lib/src/analyzer_runner/analysis_file_context.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1225.0 Q 1231.0 1002.0 1231.0 1008.0 V 4257.0 Q 1231.0 4263.0 1225.0 4263.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/code_size/code_size_file_data.dart</title>
+</g>
+<g>
+  <path d="M 857.0 4934.0 H 1225.0 Q 1231.0 4934.0 1231.0 4940.0 V 7875.0 Q 1231.0 7881.0 1225.0 7881.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/dead_code/dead_code_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1228.0 Q 1234.0 1002.0 1234.0 1008.0 V 4289.0 Q 1234.0 4295.0 1228.0 4295.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/code_size/code_size_artifact.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1228.0 Q 1234.0 1002.0 1234.0 1008.0 V 4289.0 Q 1234.0 4295.0 1228.0 4295.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/code_size/code_size_artifact.dart</title>
-</g>
-<g>
-  <path d="M 857.0 4806.0 H 1228.0 Q 1234.0 4806.0 1234.0 4812.0 V 7785.0 Q 1234.0 7791.0 1228.0 7791.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 4806.0 H 1228.0 Q 1234.0 4806.0 1234.0 4812.0 V 7753.0 Q 1234.0 7759.0 1228.0 7759.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/dead_code/dead_code_delegate.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
@@ -2170,16 +2157,20 @@
   <title>lib/src/analyzers/metrics/metrics_input.dart ▶ lib/src/analyzers/widget_state/widget_state_issue.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3082.0 H 1234.0 Q 1240.0 3082.0 1240.0 3088.0 V 6135.0 Q 1240.0 6141.0 1234.0 6141.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/analyzers/secrets/secret_issue.dart</title>
+  <path d="M 993.0 1002.0 H 1234.0 Q 1240.0 1002.0 1240.0 1008.0 V 4289.0 Q 1240.0 4295.0 1234.0 4295.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/code_size/code_size_artifact.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1237.0 Q 1243.0 1002.0 1243.0 1008.0 V 4411.0 Q 1243.0 4417.0 1237.0 4417.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/localization/localization_delegate.dart</title>
+  <path d="M 993.0 1002.0 H 1234.0 Q 1240.0 1002.0 1240.0 1008.0 V 4289.0 Q 1240.0 4295.0 1234.0 4295.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/code_size/code_size_artifact.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4460.0 H 1237.0 Q 1243.0 4460.0 1243.0 4466.0 V 7529.0 Q 1243.0 7535.0 1237.0 7535.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 4460.0 H 1234.0 Q 1240.0 4460.0 1240.0 4466.0 V 7497.0 Q 1240.0 7503.0 1234.0 7503.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/localization/localization_report_scanner.dart ▶ lib/src/models/constants.dart</title>
+</g>
+<g>
+  <path d="M 857.0 3082.0 H 1237.0 Q 1243.0 3082.0 1243.0 3088.0 V 6135.0 Q 1243.0 6141.0 1237.0 6141.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/analyzers/secrets/secret_issue.dart</title>
 </g>
 <g>
   <path d="M 857.0 3710.0 H 1240.0 Q 1246.0 3710.0 1246.0 3716.0 V 6821.0 Q 1246.0 6827.0 1240.0 6827.0 H 853.0" class="edgeVertical"/>
@@ -2202,511 +2193,515 @@
   <title>lib/src/analyzers/layers/layers_delegate.dart ▶ lib/src/analyzer_runner/analysis_file_context.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1255.0 Q 1261.0 1002.0 1261.0 1008.0 V 4475.0 Q 1261.0 4481.0 1255.0 4481.0 H 853.0" class="edgeVertical"/>
+  <path d="M 857.0 4428.0 H 1255.0 Q 1261.0 4428.0 1261.0 4434.0 V 7971.0 Q 1261.0 7977.0 1255.0 7977.0 H 965.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/localization/localization_delegate.dart ▶ lib/src/input_output/file_utils.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1255.0 Q 1261.0 1002.0 1261.0 1008.0 V 4411.0 Q 1261.0 4417.0 1255.0 4417.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/localization/localization_delegate.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1258.0 Q 1264.0 1002.0 1264.0 1008.0 V 4475.0 Q 1264.0 4481.0 1258.0 4481.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/localization/localization_sync_checker.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1261.0 Q 1267.0 1002.0 1267.0 1008.0 V 4507.0 Q 1267.0 4513.0 1261.0 4513.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1264.0 Q 1270.0 1002.0 1270.0 1008.0 V 4507.0 Q 1270.0 4513.0 1264.0 4513.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/localization/localization_issue.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1261.0 Q 1267.0 1002.0 1267.0 1008.0 V 4507.0 Q 1267.0 4513.0 1261.0 4513.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1264.0 Q 1270.0 1002.0 1270.0 1008.0 V 4507.0 Q 1270.0 4513.0 1264.0 4513.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/localization/localization_issue.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3646.0 H 1264.0 Q 1270.0 3646.0 1270.0 3652.0 V 7151.0 Q 1270.0 7157.0 1264.0 7157.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3646.0 H 1267.0 Q 1273.0 3646.0 1273.0 3652.0 V 7151.0 Q 1273.0 7157.0 1267.0 7157.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_delegate.dart ▶ lib/src/analyzer_runner/analyzer_delegate_abstract.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3082.0 H 1267.0 Q 1273.0 3082.0 1273.0 3088.0 V 6603.0 Q 1273.0 6609.0 1267.0 6609.0 H 853.0" class="edgeVertical"/>
+  <path d="M 857.0 3082.0 H 1270.0 Q 1276.0 3082.0 1276.0 3088.0 V 6603.0 Q 1276.0 6609.0 1270.0 6609.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/analyzers/widget_state/widget_state_issue.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1270.0 Q 1276.0 1002.0 1276.0 1008.0 V 4539.0 Q 1276.0 4545.0 1270.0 4545.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1273.0 Q 1279.0 1002.0 1279.0 1008.0 V 4539.0 Q 1279.0 4545.0 1273.0 4545.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/localization/localization_issue_detail.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3646.0 H 1273.0 Q 1279.0 3646.0 1279.0 3652.0 V 7183.0 Q 1279.0 7189.0 1273.0 7189.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3646.0 H 1276.0 Q 1282.0 3646.0 1282.0 3652.0 V 7183.0 Q 1282.0 7189.0 1276.0 7189.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_delegate.dart ▶ lib/src/analyzer_runner/analysis_file_context.dart</title>
-</g>
-<g>
-  <path d="M 729.0 396.0 H 1276.0 Q 1282.0 396.0 1282.0 402.0 V 4039.0 Q 1282.0 4045.0 1276.0 4045.0 H 853.0" class="edgeVertical"/>
-  <title>bin/console/console_output.dart ▶ lib/src/analyzers/layers/layers_issue.dart</title>
-</g>
-<g>
-  <path d="M 857.0 4428.0 H 1276.0 Q 1282.0 4428.0 1282.0 4434.0 V 8003.0 Q 1282.0 8009.0 1276.0 8009.0 H 965.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/localization/localization_delegate.dart ▶ lib/src/input_output/file_utils.dart</title>
 </g>
 <g>
   <path d="M 993.0 1002.0 H 1279.0 Q 1285.0 1002.0 1285.0 1008.0 V 4635.0 Q 1285.0 4641.0 1279.0 4641.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/localization/localization_sync.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4056.0 H 1282.0 Q 1288.0 4056.0 1288.0 4062.0 V 7907.0 Q 1288.0 7913.0 1282.0 7913.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 4056.0 H 1282.0 Q 1288.0 4056.0 1288.0 4062.0 V 7875.0 Q 1288.0 7881.0 1282.0 7881.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/layers/layers_issue.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
 </g>
 <g>
-  <path d="M 729.0 274.0 H 1282.0 Q 1288.0 274.0 1288.0 280.0 V 4007.0 Q 1288.0 4013.0 1282.0 4013.0 H 853.0" class="edgeVertical"/>
+  <path d="M 729.0 396.0 H 1282.0 Q 1288.0 396.0 1288.0 402.0 V 4039.0 Q 1288.0 4045.0 1282.0 4045.0 H 853.0" class="edgeVertical"/>
+  <title>bin/console/console_output.dart ▶ lib/src/analyzers/layers/layers_issue.dart</title>
+</g>
+<g>
+  <path d="M 729.0 274.0 H 1285.0 Q 1291.0 274.0 1291.0 280.0 V 4007.0 Q 1291.0 4013.0 1285.0 4013.0 H 853.0" class="edgeVertical"/>
   <title>bin/fcheck_cli_runner.dart ▶ lib/src/analyzers/layers/layers_results.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1285.0 Q 1291.0 1002.0 1291.0 1008.0 V 4789.0 Q 1291.0 4795.0 1285.0 4795.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1288.0 Q 1294.0 1002.0 1294.0 1008.0 V 4789.0 Q 1294.0 4795.0 1288.0 4795.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/dead_code/dead_code_delegate.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3582.0 H 1288.0 Q 1294.0 3582.0 1294.0 3588.0 V 7369.0 Q 1294.0 7375.0 1288.0 7375.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3582.0 H 1291.0 Q 1297.0 3582.0 1297.0 3588.0 V 7369.0 Q 1297.0 7375.0 1291.0 7375.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_analyzer.dart ▶ lib/src/models/project_results.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1291.0 Q 1297.0 1002.0 1297.0 1008.0 V 4853.0 Q 1297.0 4859.0 1291.0 4859.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1294.0 Q 1300.0 1002.0 1300.0 1008.0 V 4853.0 Q 1300.0 4859.0 1294.0 4859.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/dead_code/dead_code_analyzer.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1294.0 Q 1300.0 1002.0 1300.0 1008.0 V 4885.0 Q 1300.0 4891.0 1294.0 4891.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1297.0 Q 1303.0 1002.0 1303.0 1008.0 V 4885.0 Q 1303.0 4891.0 1297.0 4891.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/dead_code/dead_code_file_data.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1297.0 Q 1303.0 396.0 1303.0 402.0 V 4289.0 Q 1303.0 4295.0 1297.0 4295.0 H 853.0" class="edgeVertical"/>
-  <title>bin/console/console_output.dart ▶ lib/src/analyzers/code_size/code_size_artifact.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1303.0 Q 1309.0 1002.0 1309.0 1008.0 V 4917.0 Q 1309.0 4923.0 1303.0 4923.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/dead_code/dead_code_issue.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1303.0 Q 1309.0 1002.0 1309.0 1008.0 V 4917.0 Q 1309.0 4923.0 1303.0 4923.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/dead_code/dead_code_issue.dart</title>
-</g>
-<g>
-  <path d="M 857.0 3864.0 H 1306.0 Q 1312.0 3864.0 1312.0 3870.0 V 7785.0 Q 1312.0 7791.0 1306.0 7791.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3864.0 H 1300.0 Q 1306.0 3864.0 1306.0 3870.0 V 7753.0 Q 1306.0 7759.0 1300.0 7759.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/layers/layers_delegate.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
-  <path d="M 729.0 428.0 H 1309.0 Q 1315.0 428.0 1315.0 434.0 V 4411.0 Q 1315.0 4417.0 1309.0 4417.0 H 853.0" class="edgeVertical"/>
-  <title>bin/console/console_output_localization_report.dart ▶ lib/src/analyzers/localization/localization_delegate.dart</title>
+  <path d="M 729.0 396.0 H 1303.0 Q 1309.0 396.0 1309.0 402.0 V 4289.0 Q 1309.0 4295.0 1303.0 4295.0 H 853.0" class="edgeVertical"/>
+  <title>bin/console/console_output.dart ▶ lib/src/analyzers/code_size/code_size_artifact.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3742.0 H 1312.0 Q 1318.0 3742.0 1318.0 3748.0 V 7753.0 Q 1318.0 7759.0 1312.0 7759.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1309.0 Q 1315.0 1002.0 1315.0 1008.0 V 4917.0 Q 1315.0 4923.0 1309.0 4923.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/dead_code/dead_code_issue.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1309.0 Q 1315.0 1002.0 1315.0 1008.0 V 4917.0 Q 1315.0 4923.0 1309.0 4923.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/dead_code/dead_code_issue.dart</title>
+</g>
+<g>
+  <path d="M 857.0 3742.0 H 1312.0 Q 1318.0 3742.0 1318.0 3748.0 V 7721.0 Q 1318.0 7727.0 1312.0 7727.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_file_data.dart ▶ lib/src/models/file_metrics.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1315.0 Q 1321.0 396.0 1321.0 402.0 V 4411.0 Q 1321.0 4417.0 1315.0 4417.0 H 853.0" class="edgeVertical"/>
-  <title>bin/console/console_output.dart ▶ lib/src/analyzers/localization/localization_delegate.dart</title>
+  <path d="M 729.0 428.0 H 1315.0 Q 1321.0 428.0 1321.0 434.0 V 4411.0 Q 1321.0 4417.0 1315.0 4417.0 H 853.0" class="edgeVertical"/>
+  <title>bin/console/console_output_localization_report.dart ▶ lib/src/analyzers/localization/localization_delegate.dart</title>
 </g>
 <g>
-  <path d="M 729.0 428.0 H 1318.0 Q 1324.0 428.0 1324.0 434.0 V 4443.0 Q 1324.0 4449.0 1318.0 4449.0 H 853.0" class="edgeVertical"/>
-  <title>bin/console/console_output_localization_report.dart ▶ lib/src/analyzers/localization/localization_report_scanner.dart</title>
-</g>
-<g>
-  <path d="M 857.0 3582.0 H 1321.0 Q 1327.0 3582.0 1327.0 3588.0 V 7625.0 Q 1327.0 7631.0 1321.0 7631.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3582.0 H 1318.0 Q 1324.0 3582.0 1324.0 3588.0 V 7593.0 Q 1324.0 7599.0 1318.0 7599.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_analyzer.dart ▶ lib/src/models/project_results_breakdown.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3614.0 H 1324.0 Q 1330.0 3614.0 1330.0 3620.0 V 7657.0 Q 1330.0 7663.0 1324.0 7663.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3614.0 H 1321.0 Q 1327.0 3614.0 1327.0 3620.0 V 7625.0 Q 1327.0 7631.0 1321.0 7631.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_input.dart ▶ lib/src/models/code_size_thresholds.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1327.0 Q 1333.0 396.0 1333.0 402.0 V 4443.0 Q 1333.0 4449.0 1327.0 4449.0 H 853.0" class="edgeVertical"/>
-  <title>bin/console/console_output.dart ▶ lib/src/analyzers/localization/localization_report_scanner.dart</title>
+  <path d="M 729.0 396.0 H 1324.0 Q 1330.0 396.0 1330.0 402.0 V 4411.0 Q 1330.0 4417.0 1324.0 4417.0 H 853.0" class="edgeVertical"/>
+  <title>bin/console/console_output.dart ▶ lib/src/analyzers/localization/localization_delegate.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1330.0 Q 1336.0 1002.0 1336.0 1008.0 V 5071.0 Q 1336.0 5077.0 1330.0 5077.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/documentation/documentation_delegate.dart</title>
+  <path d="M 729.0 428.0 H 1327.0 Q 1333.0 428.0 1333.0 434.0 V 4443.0 Q 1333.0 4449.0 1327.0 4449.0 H 853.0" class="edgeVertical"/>
+  <title>bin/console/console_output_localization_report.dart ▶ lib/src/analyzers/localization/localization_report_scanner.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3678.0 H 1333.0 Q 1339.0 3678.0 1339.0 3684.0 V 7753.0 Q 1339.0 7759.0 1333.0 7759.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3678.0 H 1330.0 Q 1336.0 3678.0 1336.0 3684.0 V 7721.0 Q 1336.0 7727.0 1330.0 7727.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_results.dart ▶ lib/src/models/file_metrics.dart</title>
 </g>
 <g>
-  <path d="M 729.0 428.0 H 1336.0 Q 1342.0 428.0 1342.0 434.0 V 4507.0 Q 1342.0 4513.0 1336.0 4513.0 H 853.0" class="edgeVertical"/>
-  <title>bin/console/console_output_localization_report.dart ▶ lib/src/analyzers/localization/localization_issue.dart</title>
+  <path d="M 729.0 396.0 H 1333.0 Q 1339.0 396.0 1339.0 402.0 V 4443.0 Q 1339.0 4449.0 1333.0 4449.0 H 853.0" class="edgeVertical"/>
+  <title>bin/console/console_output.dart ▶ lib/src/analyzers/localization/localization_report_scanner.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3646.0 H 1339.0 Q 1345.0 3646.0 1345.0 3652.0 V 7753.0 Q 1345.0 7759.0 1339.0 7759.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1336.0 Q 1342.0 1002.0 1342.0 1008.0 V 5071.0 Q 1342.0 5077.0 1336.0 5077.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/documentation/documentation_delegate.dart</title>
+</g>
+<g>
+  <path d="M 857.0 3646.0 H 1339.0 Q 1345.0 3646.0 1345.0 3652.0 V 7721.0 Q 1345.0 7727.0 1339.0 7727.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_delegate.dart ▶ lib/src/models/file_metrics.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1342.0 Q 1348.0 396.0 1348.0 402.0 V 4507.0 Q 1348.0 4513.0 1342.0 4513.0 H 853.0" class="edgeVertical"/>
-  <title>bin/console/console_output.dart ▶ lib/src/analyzers/localization/localization_issue.dart</title>
+  <path d="M 729.0 428.0 H 1342.0 Q 1348.0 428.0 1348.0 434.0 V 4507.0 Q 1348.0 4513.0 1342.0 4513.0 H 853.0" class="edgeVertical"/>
+  <title>bin/console/console_output_localization_report.dart ▶ lib/src/analyzers/localization/localization_issue.dart</title>
 </g>
 <g>
-  <path d="M 729.0 428.0 H 1345.0 Q 1351.0 428.0 1351.0 434.0 V 4539.0 Q 1351.0 4545.0 1345.0 4545.0 H 853.0" class="edgeVertical"/>
-  <title>bin/console/console_output_localization_report.dart ▶ lib/src/analyzers/localization/localization_issue_detail.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1348.0 Q 1354.0 1002.0 1354.0 1008.0 V 5135.0 Q 1354.0 5141.0 1348.0 5141.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/documentation/documentation_analyzer.dart</title>
-</g>
-<g>
-  <path d="M 857.0 3646.0 H 1351.0 Q 1357.0 3646.0 1357.0 3652.0 V 7785.0 Q 1357.0 7791.0 1351.0 7791.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3646.0 H 1345.0 Q 1351.0 3646.0 1351.0 3652.0 V 7753.0 Q 1351.0 7759.0 1345.0 7759.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_delegate.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3614.0 H 1354.0 Q 1360.0 3614.0 1360.0 3620.0 V 7753.0 Q 1360.0 7759.0 1354.0 7759.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3614.0 H 1348.0 Q 1354.0 3614.0 1354.0 3620.0 V 7721.0 Q 1354.0 7727.0 1348.0 7727.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_input.dart ▶ lib/src/models/file_metrics.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1360.0 Q 1366.0 1002.0 1366.0 1008.0 V 5167.0 Q 1366.0 5173.0 1360.0 5173.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/documentation/documentation_issue.dart</title>
+  <path d="M 729.0 396.0 H 1351.0 Q 1357.0 396.0 1357.0 402.0 V 4507.0 Q 1357.0 4513.0 1351.0 4513.0 H 853.0" class="edgeVertical"/>
+  <title>bin/console/console_output.dart ▶ lib/src/analyzers/localization/localization_issue.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1360.0 Q 1366.0 1002.0 1366.0 1008.0 V 5167.0 Q 1366.0 5173.0 1360.0 5173.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/documentation/documentation_issue.dart</title>
+  <path d="M 729.0 428.0 H 1354.0 Q 1360.0 428.0 1360.0 434.0 V 4539.0 Q 1360.0 4545.0 1354.0 4545.0 H 853.0" class="edgeVertical"/>
+  <title>bin/console/console_output_localization_report.dart ▶ lib/src/analyzers/localization/localization_issue_detail.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3582.0 H 1363.0 Q 1369.0 3582.0 1369.0 3588.0 V 7753.0 Q 1369.0 7759.0 1363.0 7759.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1357.0 Q 1363.0 1002.0 1363.0 1008.0 V 5135.0 Q 1363.0 5141.0 1357.0 5141.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/documentation/documentation_analyzer.dart</title>
+</g>
+<g>
+  <path d="M 857.0 3582.0 H 1360.0 Q 1366.0 3582.0 1366.0 3588.0 V 7721.0 Q 1366.0 7727.0 1360.0 7727.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_analyzer.dart ▶ lib/src/models/file_metrics.dart</title>
 </g>
 <g>
-  <path d="M 729.0 428.0 H 1366.0 Q 1372.0 428.0 1372.0 434.0 V 4667.0 Q 1372.0 4673.0 1366.0 4673.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1366.0 Q 1372.0 1002.0 1372.0 1008.0 V 5167.0 Q 1372.0 5173.0 1366.0 5173.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/documentation/documentation_issue.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1366.0 Q 1372.0 1002.0 1372.0 1008.0 V 5167.0 Q 1372.0 5173.0 1366.0 5173.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/documentation/documentation_issue.dart</title>
+</g>
+<g>
+  <path d="M 729.0 428.0 H 1369.0 Q 1375.0 428.0 1375.0 434.0 V 4667.0 Q 1375.0 4673.0 1369.0 4673.0 H 853.0" class="edgeVertical"/>
   <title>bin/console/console_output_localization_report.dart ▶ lib/src/analyzers/localization/localization_utils.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1369.0 Q 1375.0 1002.0 1375.0 1008.0 V 5289.0 Q 1375.0 5295.0 1369.0 5295.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1372.0 Q 1378.0 1002.0 1378.0 1008.0 V 5289.0 Q 1378.0 5295.0 1372.0 5295.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/duplicate_code/duplicate_code_delegate.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3082.0 H 1372.0 Q 1378.0 3082.0 1378.0 3088.0 V 7369.0 Q 1378.0 7375.0 1372.0 7375.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3082.0 H 1375.0 Q 1381.0 3082.0 1381.0 3088.0 V 7369.0 Q 1381.0 7375.0 1375.0 7375.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/models/project_results.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1375.0 Q 1381.0 1002.0 1381.0 1008.0 V 5321.0 Q 1381.0 5327.0 1375.0 5327.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1378.0 Q 1384.0 1002.0 1384.0 1008.0 V 5321.0 Q 1384.0 5327.0 1378.0 5327.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/duplicate_code/duplicate_code_analyzer.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1381.0 Q 1387.0 1002.0 1387.0 1008.0 V 5353.0 Q 1387.0 5359.0 1381.0 5359.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/duplicate_code/duplicate_code_issue.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1381.0 Q 1387.0 1002.0 1387.0 1008.0 V 5353.0 Q 1387.0 5359.0 1381.0 5359.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/duplicate_code/duplicate_code_issue.dart</title>
-</g>
-<g>
-  <path d="M 857.0 3582.0 H 1384.0 Q 1390.0 3582.0 1390.0 3588.0 V 7939.0 Q 1390.0 7945.0 1384.0 7945.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3582.0 H 1381.0 Q 1387.0 3582.0 1387.0 3588.0 V 7907.0 Q 1387.0 7913.0 1381.0 7913.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/metrics/metrics_analyzer.dart ▶ lib/src/input_output/number_lexeme_utils.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1387.0 Q 1393.0 1002.0 1393.0 1008.0 V 5417.0 Q 1393.0 5423.0 1387.0 5423.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1387.0 Q 1393.0 1002.0 1393.0 1008.0 V 5353.0 Q 1393.0 5359.0 1387.0 5359.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/duplicate_code/duplicate_code_issue.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1387.0 Q 1393.0 1002.0 1393.0 1008.0 V 5353.0 Q 1393.0 5359.0 1387.0 5359.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/duplicate_code/duplicate_code_issue.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1390.0 Q 1396.0 1002.0 1396.0 1008.0 V 5417.0 Q 1396.0 5423.0 1390.0 5423.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/duplicate_code/duplicate_code_file_data.dart</title>
 </g>
 <g>
-  <path d="M 921.0 2434.0 H 1390.0 Q 1396.0 2434.0 1396.0 2440.0 V 6853.0 Q 1396.0 6859.0 1390.0 6859.0 H 853.0" class="edgeVertical"/>
+  <path d="M 921.0 2434.0 H 1393.0 Q 1399.0 2434.0 1399.0 2440.0 V 6853.0 Q 1399.0 6859.0 1393.0 6859.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/export_packages/export_svg_package_dependencies.dart ▶ lib/src/analyzers/shared/package_config_utils.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3082.0 H 1393.0 Q 1399.0 3082.0 1399.0 3088.0 V 7593.0 Q 1399.0 7599.0 1393.0 7599.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3082.0 H 1396.0 Q 1402.0 3082.0 1402.0 3088.0 V 7561.0 Q 1402.0 7567.0 1396.0 7567.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/models/package_platform_warning.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3082.0 H 1396.0 Q 1402.0 3082.0 1402.0 3088.0 V 7625.0 Q 1402.0 7631.0 1396.0 7631.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3082.0 H 1399.0 Q 1405.0 3082.0 1405.0 3088.0 V 7593.0 Q 1405.0 7599.0 1399.0 7599.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/models/project_results_breakdown.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1399.0 Q 1405.0 1002.0 1405.0 1008.0 V 5571.0 Q 1405.0 5577.0 1399.0 5577.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/hardcoded_strings/hardcoded_string_delegate.dart</title>
-</g>
-<g>
-  <path d="M 857.0 3082.0 H 1402.0 Q 1408.0 3082.0 1408.0 3088.0 V 7657.0 Q 1408.0 7663.0 1402.0 7663.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3082.0 H 1402.0 Q 1408.0 3082.0 1408.0 3088.0 V 7625.0 Q 1408.0 7631.0 1402.0 7631.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/models/code_size_thresholds.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1405.0 Q 1411.0 1002.0 1411.0 1008.0 V 5603.0 Q 1411.0 5609.0 1405.0 5609.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/hardcoded_strings/hardcoded_string_visitor.dart</title>
+  <path d="M 993.0 1002.0 H 1405.0 Q 1411.0 1002.0 1411.0 1008.0 V 5571.0 Q 1411.0 5577.0 1405.0 5577.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/hardcoded_strings/hardcoded_string_delegate.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3082.0 H 1408.0 Q 1414.0 3082.0 1414.0 3088.0 V 7689.0 Q 1414.0 7695.0 1408.0 7695.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3082.0 H 1408.0 Q 1414.0 3082.0 1414.0 3088.0 V 7657.0 Q 1414.0 7663.0 1408.0 7663.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/models/project_type.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1414.0 Q 1420.0 1002.0 1420.0 1008.0 V 5635.0 Q 1420.0 5641.0 1414.0 5641.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1411.0 Q 1417.0 1002.0 1417.0 1008.0 V 5603.0 Q 1417.0 5609.0 1411.0 5609.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/hardcoded_strings/hardcoded_string_visitor.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1417.0 Q 1423.0 1002.0 1423.0 1008.0 V 5635.0 Q 1423.0 5641.0 1417.0 5641.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/hardcoded_strings/hardcoded_string_issue.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1414.0 Q 1420.0 1002.0 1420.0 1008.0 V 5635.0 Q 1420.0 5641.0 1414.0 5641.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1417.0 Q 1423.0 1002.0 1423.0 1008.0 V 5635.0 Q 1423.0 5641.0 1417.0 5641.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/hardcoded_strings/hardcoded_string_issue.dart</title>
 </g>
 <g>
-  <path d="M 857.0 3082.0 H 1417.0 Q 1423.0 3082.0 1423.0 3088.0 V 7753.0 Q 1423.0 7759.0 1417.0 7759.0 H 965.0" class="edgeVertical"/>
+  <path d="M 857.0 3082.0 H 1420.0 Q 1426.0 3082.0 1426.0 3088.0 V 7721.0 Q 1426.0 7727.0 1420.0 7727.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/analyzers/project_metrics.dart ▶ lib/src/models/file_metrics.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1420.0 Q 1426.0 1002.0 1426.0 1008.0 V 5699.0 Q 1426.0 5705.0 1420.0 5705.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1423.0 Q 1429.0 1002.0 1429.0 1008.0 V 5699.0 Q 1429.0 5705.0 1423.0 5705.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/hardcoded_strings/hardcoded_string_site.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1423.0 Q 1429.0 1002.0 1429.0 1008.0 V 5763.0 Q 1429.0 5769.0 1423.0 5769.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1426.0 Q 1432.0 1002.0 1432.0 1008.0 V 5763.0 Q 1432.0 5769.0 1426.0 5769.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/hardcoded_strings/hardcoded_string_role.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1426.0 Q 1432.0 1002.0 1432.0 1008.0 V 5885.0 Q 1432.0 5891.0 1426.0 5891.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1429.0 Q 1435.0 1002.0 1435.0 1008.0 V 5885.0 Q 1435.0 5891.0 1429.0 5891.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/magic_numbers/magic_number_delegate.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1432.0 Q 1438.0 1002.0 1438.0 1008.0 V 5949.0 Q 1438.0 5955.0 1432.0 5955.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1435.0 Q 1441.0 1002.0 1441.0 1008.0 V 5949.0 Q 1441.0 5955.0 1435.0 5955.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/magic_numbers/magic_number_issue.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1432.0 Q 1438.0 1002.0 1438.0 1008.0 V 5949.0 Q 1438.0 5955.0 1432.0 5955.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1435.0 Q 1441.0 1002.0 1441.0 1008.0 V 5949.0 Q 1441.0 5955.0 1435.0 5955.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/magic_numbers/magic_number_issue.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1435.0 Q 1441.0 1002.0 1441.0 1008.0 V 6071.0 Q 1441.0 6077.0 1435.0 6077.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1438.0 Q 1444.0 1002.0 1444.0 1008.0 V 6071.0 Q 1444.0 6077.0 1438.0 6077.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/secrets/secret_delegate.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1441.0 Q 1447.0 1002.0 1447.0 1008.0 V 6135.0 Q 1447.0 6141.0 1441.0 6141.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1444.0 Q 1450.0 1002.0 1450.0 1008.0 V 6135.0 Q 1450.0 6141.0 1444.0 6141.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/secrets/secret_issue.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1441.0 Q 1447.0 1002.0 1447.0 1008.0 V 6135.0 Q 1447.0 6141.0 1441.0 6141.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1444.0 Q 1450.0 1002.0 1450.0 1008.0 V 6135.0 Q 1450.0 6141.0 1444.0 6141.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/secrets/secret_issue.dart</title>
 </g>
 <g>
-  <path d="M 921.0 2402.0 H 1444.0 Q 1450.0 2402.0 1450.0 2408.0 V 7593.0 Q 1450.0 7599.0 1444.0 7599.0 H 965.0" class="edgeVertical"/>
+  <path d="M 921.0 2402.0 H 1447.0 Q 1453.0 2402.0 1453.0 2408.0 V 7561.0 Q 1453.0 7567.0 1447.0 7567.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/export_packages/export_package_platform_warning_collector.dart ▶ lib/src/models/package_platform_warning.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1447.0 Q 1453.0 1002.0 1453.0 1008.0 V 6257.0 Q 1453.0 6263.0 1447.0 6263.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1450.0 Q 1456.0 1002.0 1456.0 1008.0 V 6257.0 Q 1456.0 6263.0 1450.0 6263.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/sorted/source_sort_delegate.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1453.0 Q 1459.0 1002.0 1459.0 1008.0 V 6289.0 Q 1459.0 6295.0 1453.0 6295.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/sorted/pubspec_dependency_sorter.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1453.0 Q 1459.0 1002.0 1459.0 1008.0 V 6289.0 Q 1459.0 6295.0 1453.0 6295.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/sorted/pubspec_dependency_sorter.dart</title>
-</g>
-<g>
-  <path d="M 921.0 2434.0 H 1456.0 Q 1462.0 2434.0 1462.0 2440.0 V 7721.0 Q 1462.0 7727.0 1456.0 7727.0 H 965.0" class="edgeVertical"/>
+  <path d="M 921.0 2434.0 H 1453.0 Q 1459.0 2434.0 1459.0 2440.0 V 7689.0 Q 1459.0 7695.0 1453.0 7695.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/export_packages/export_svg_package_dependencies.dart ▶ lib/src/models/app_strings.dart</title>
 </g>
 <g>
-  <path d="M 921.0 2748.0 H 1459.0 Q 1465.0 2748.0 1465.0 2754.0 V 8035.0 Q 1465.0 8041.0 1459.0 8041.0 H 965.0" class="edgeVertical"/>
+  <path d="M 921.0 2748.0 H 1456.0 Q 1462.0 2748.0 1462.0 2754.0 V 8003.0 Q 1462.0 8009.0 1456.0 8009.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/shared/svg_common.dart ▶ lib/src/input_output/path_style_utils.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1465.0 Q 1471.0 1002.0 1471.0 1008.0 V 6321.0 Q 1471.0 6327.0 1465.0 6327.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1462.0 Q 1468.0 1002.0 1468.0 1008.0 V 6289.0 Q 1468.0 6295.0 1462.0 6295.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/sorted/pubspec_dependency_sorter.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1462.0 Q 1468.0 1002.0 1468.0 1008.0 V 6289.0 Q 1468.0 6295.0 1462.0 6295.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/sorted/pubspec_dependency_sorter.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1468.0 Q 1474.0 1002.0 1474.0 1008.0 V 6321.0 Q 1474.0 6327.0 1468.0 6327.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/sorted/sort_issue.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1465.0 Q 1471.0 1002.0 1471.0 1008.0 V 6321.0 Q 1471.0 6327.0 1465.0 6327.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1468.0 Q 1474.0 1002.0 1474.0 1008.0 V 6321.0 Q 1474.0 6327.0 1468.0 6327.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/sorted/sort_issue.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1468.0 Q 1474.0 1002.0 1474.0 1008.0 V 6507.0 Q 1474.0 6513.0 1468.0 6513.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1471.0 Q 1477.0 1002.0 1477.0 1008.0 V 6507.0 Q 1477.0 6513.0 1471.0 6513.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/widget_state/widget_state_delegate.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1471.0 Q 1477.0 1002.0 1477.0 1008.0 V 6539.0 Q 1477.0 6545.0 1471.0 6545.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1474.0 Q 1480.0 1002.0 1480.0 1008.0 V 6539.0 Q 1480.0 6545.0 1474.0 6545.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/widget_state/widget_state_analyzer.dart</title>
 </g>
 <g>
-  <path d="M 969.0 1176.0 H 1474.0 Q 1480.0 1176.0 1480.0 1182.0 V 6757.0 Q 1480.0 6763.0 1474.0 6763.0 H 853.0" class="edgeVertical"/>
+  <path d="M 969.0 1176.0 H 1477.0 Q 1483.0 1176.0 1483.0 1182.0 V 6757.0 Q 1483.0 6763.0 1477.0 6763.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/fcheck_test_analysis.dart ▶ lib/src/analyzers/shared/dependency_uri_utils.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1480.0 Q 1486.0 1002.0 1486.0 1008.0 V 6603.0 Q 1486.0 6609.0 1480.0 6609.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/widget_state/widget_state_issue.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1480.0 Q 1486.0 1002.0 1486.0 1008.0 V 6603.0 Q 1486.0 6609.0 1480.0 6609.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/widget_state/widget_state_issue.dart</title>
-</g>
-<g>
-  <path d="M 921.0 1838.0 H 1483.0 Q 1489.0 1838.0 1489.0 1844.0 V 7465.0 Q 1489.0 7471.0 1483.0 7471.0 H 965.0" class="edgeVertical"/>
+  <path d="M 921.0 1838.0 H 1480.0 Q 1486.0 1838.0 1486.0 1844.0 V 7433.0 Q 1486.0 7439.0 1480.0 7439.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/export_folders/export_svg_folders.dart ▶ lib/src/models/rect.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1486.0 Q 1492.0 1002.0 1492.0 1008.0 V 6635.0 Q 1492.0 6641.0 1486.0 6641.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1486.0 Q 1492.0 1002.0 1492.0 1008.0 V 6603.0 Q 1492.0 6609.0 1486.0 6609.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/widget_state/widget_state_issue.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1486.0 Q 1492.0 1002.0 1492.0 1008.0 V 6603.0 Q 1492.0 6609.0 1486.0 6609.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/widget_state/widget_state_issue.dart</title>
+</g>
+<g>
+  <path d="M 993.0 1002.0 H 1489.0 Q 1495.0 1002.0 1495.0 1008.0 V 6635.0 Q 1495.0 6641.0 1489.0 6641.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/widget_state/widget_state_file_data.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1489.0 Q 1495.0 1002.0 1495.0 1008.0 V 6757.0 Q 1495.0 6763.0 1489.0 6763.0 H 853.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1492.0 Q 1498.0 1002.0 1498.0 1008.0 V 6757.0 Q 1498.0 6763.0 1492.0 6763.0 H 853.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzers/shared/dependency_uri_utils.dart</title>
 </g>
 <g>
-  <path d="M 921.0 2120.0 H 1492.0 Q 1498.0 2120.0 1498.0 2126.0 V 7971.0 Q 1498.0 7977.0 1492.0 7977.0 H 965.0" class="edgeVertical"/>
+  <path d="M 921.0 2120.0 H 1495.0 Q 1501.0 2120.0 1501.0 2126.0 V 7939.0 Q 1501.0 7945.0 1495.0 7945.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/export_loc/export_svg_code_size.dart ▶ lib/src/input_output/number_format_utils.dart</title>
 </g>
 <g>
-  <path d="M 921.0 1838.0 H 1495.0 Q 1501.0 1838.0 1501.0 1844.0 V 7721.0 Q 1501.0 7727.0 1495.0 7727.0 H 965.0" class="edgeVertical"/>
+  <path d="M 921.0 1838.0 H 1498.0 Q 1504.0 1838.0 1504.0 1844.0 V 7689.0 Q 1504.0 7695.0 1498.0 7695.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/export_folders/export_svg_folders.dart ▶ lib/src/models/app_strings.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1498.0 Q 1504.0 1002.0 1504.0 1008.0 V 6917.0 Q 1504.0 6923.0 1498.0 6923.0 H 853.0" class="edgeVertical"/>
-  <title>lib/fcheck.dart ▶ lib/src/analyzers/shared/generated_file_utils.dart</title>
-</g>
-<g>
-  <path d="M 921.0 2120.0 H 1501.0 Q 1507.0 2120.0 1507.0 2126.0 V 8035.0 Q 1507.0 8041.0 1501.0 8041.0 H 965.0" class="edgeVertical"/>
+  <path d="M 921.0 2120.0 H 1501.0 Q 1507.0 2120.0 1507.0 2126.0 V 8003.0 Q 1507.0 8009.0 1501.0 8009.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/export_loc/export_svg_code_size.dart ▶ lib/src/input_output/path_style_utils.dart</title>
 </g>
 <g>
-  <path d="M 969.0 1176.0 H 1504.0 Q 1510.0 1176.0 1510.0 1182.0 V 7183.0 Q 1510.0 7189.0 1504.0 7189.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1504.0 Q 1510.0 1002.0 1510.0 1008.0 V 6917.0 Q 1510.0 6923.0 1504.0 6923.0 H 853.0" class="edgeVertical"/>
+  <title>lib/fcheck.dart ▶ lib/src/analyzers/shared/generated_file_utils.dart</title>
+</g>
+<g>
+  <path d="M 969.0 1176.0 H 1507.0 Q 1513.0 1176.0 1513.0 1182.0 V 7183.0 Q 1513.0 7189.0 1507.0 7189.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/fcheck_test_analysis.dart ▶ lib/src/analyzer_runner/analysis_file_context.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1507.0 Q 1513.0 1002.0 1513.0 1008.0 V 7087.0 Q 1513.0 7093.0 1507.0 7093.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1510.0 Q 1516.0 1002.0 1516.0 1008.0 V 7087.0 Q 1516.0 7093.0 1510.0 7093.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzer_runner/analyzer_runner.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1510.0 Q 1516.0 1002.0 1516.0 1008.0 V 7119.0 Q 1516.0 7125.0 1510.0 7125.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1513.0 Q 1519.0 1002.0 1519.0 1008.0 V 7119.0 Q 1519.0 7125.0 1513.0 7125.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzer_runner/analyzer_runner_result.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1513.0 Q 1519.0 1002.0 1519.0 1008.0 V 7151.0 Q 1519.0 7157.0 1513.0 7157.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1516.0 Q 1522.0 1002.0 1522.0 1008.0 V 7151.0 Q 1522.0 7157.0 1516.0 7157.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/analyzer_runner/analyzer_delegate_abstract.dart</title>
 </g>
 <g>
-  <path d="M 921.0 1838.0 H 1516.0 Q 1522.0 1838.0 1522.0 1844.0 V 8035.0 Q 1522.0 8041.0 1516.0 8041.0 H 965.0" class="edgeVertical"/>
+  <path d="M 921.0 1838.0 H 1519.0 Q 1525.0 1838.0 1525.0 1844.0 V 8003.0 Q 1525.0 8009.0 1519.0 8009.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/export_folders/export_svg_folders.dart ▶ lib/src/input_output/path_style_utils.dart</title>
 </g>
 <g>
-  <path d="M 921.0 1684.0 H 1519.0 Q 1525.0 1684.0 1525.0 1690.0 V 8035.0 Q 1525.0 8041.0 1519.0 8041.0 H 965.0" class="edgeVertical"/>
+  <path d="M 921.0 1684.0 H 1522.0 Q 1528.0 1684.0 1528.0 1690.0 V 8003.0 Q 1528.0 8009.0 1522.0 8009.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/exports/svg/export_files/export_svg_files.dart ▶ lib/src/input_output/path_style_utils.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1525.0 Q 1531.0 1002.0 1531.0 1008.0 V 7401.0 Q 1531.0 7407.0 1525.0 7407.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1528.0 Q 1534.0 1002.0 1534.0 1008.0 V 7401.0 Q 1534.0 7407.0 1528.0 7407.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/models/fcheck_config.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1525.0 Q 1531.0 1002.0 1531.0 1008.0 V 7401.0 Q 1531.0 7407.0 1525.0 7407.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1528.0 Q 1534.0 1002.0 1534.0 1008.0 V 7401.0 Q 1534.0 7407.0 1528.0 7407.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/models/fcheck_config.dart</title>
 </g>
 <g>
-  <path d="M 969.0 1208.0 H 1528.0 Q 1534.0 1208.0 1534.0 1214.0 V 7689.0 Q 1534.0 7695.0 1528.0 7695.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 1208.0 H 1531.0 Q 1537.0 1208.0 1537.0 1214.0 V 7657.0 Q 1537.0 7663.0 1531.0 7663.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/fcheck_pubspec_info.dart ▶ lib/src/models/project_type.dart</title>
 </g>
 <g>
-  <path d="M 945.0 1510.0 H 1531.0 Q 1537.0 1510.0 1537.0 1516.0 V 8035.0 Q 1537.0 8041.0 1531.0 8041.0 H 965.0" class="edgeVertical"/>
+  <path d="M 945.0 1510.0 H 1534.0 Q 1540.0 1510.0 1540.0 1516.0 V 8003.0 Q 1540.0 8009.0 1534.0 8009.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/exports/externals/graph_format_utils.dart ▶ lib/src/input_output/path_style_utils.dart</title>
 </g>
 <g>
-  <path d="M 969.0 1176.0 H 1534.0 Q 1540.0 1176.0 1540.0 1182.0 V 7753.0 Q 1540.0 7759.0 1534.0 7759.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 1176.0 H 1537.0 Q 1543.0 1176.0 1543.0 1182.0 V 7721.0 Q 1543.0 7727.0 1537.0 7727.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/fcheck_test_analysis.dart ▶ lib/src/models/file_metrics.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1537.0 Q 1543.0 1002.0 1543.0 1008.0 V 7593.0 Q 1543.0 7599.0 1537.0 7599.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1540.0 Q 1546.0 1002.0 1546.0 1008.0 V 7561.0 Q 1546.0 7567.0 1540.0 7567.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/models/package_platform_warning.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1540.0 Q 1546.0 1002.0 1546.0 1008.0 V 7625.0 Q 1546.0 7631.0 1540.0 7631.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1543.0 Q 1549.0 1002.0 1549.0 1008.0 V 7593.0 Q 1549.0 7599.0 1543.0 7599.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/models/project_results_breakdown.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1546.0 Q 1552.0 1002.0 1552.0 1008.0 V 7657.0 Q 1552.0 7663.0 1546.0 7663.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1549.0 Q 1555.0 1002.0 1555.0 1008.0 V 7625.0 Q 1555.0 7631.0 1549.0 7631.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/models/code_size_thresholds.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1546.0 Q 1552.0 1002.0 1552.0 1008.0 V 7657.0 Q 1552.0 7663.0 1546.0 7663.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1549.0 Q 1555.0 1002.0 1555.0 1008.0 V 7625.0 Q 1555.0 7631.0 1549.0 7631.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/models/code_size_thresholds.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1552.0 Q 1558.0 1002.0 1558.0 1008.0 V 7689.0 Q 1558.0 7695.0 1552.0 7695.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1555.0 Q 1561.0 1002.0 1561.0 1008.0 V 7657.0 Q 1561.0 7663.0 1555.0 7663.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/models/project_type.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1552.0 Q 1558.0 1002.0 1558.0 1008.0 V 7689.0 Q 1558.0 7695.0 1552.0 7695.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1555.0 Q 1561.0 1002.0 1561.0 1008.0 V 7657.0 Q 1561.0 7663.0 1555.0 7663.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/models/project_type.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1558.0 Q 1564.0 1002.0 1564.0 1008.0 V 7753.0 Q 1564.0 7759.0 1558.0 7759.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1561.0 Q 1567.0 1002.0 1567.0 1008.0 V 7721.0 Q 1567.0 7727.0 1561.0 7727.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/models/file_metrics.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1558.0 Q 1564.0 1002.0 1564.0 1008.0 V 7753.0 Q 1564.0 7759.0 1558.0 7759.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1561.0 Q 1567.0 1002.0 1567.0 1008.0 V 7721.0 Q 1567.0 7727.0 1561.0 7727.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/models/file_metrics.dart</title>
 </g>
 <g>
-  <path d="M 969.0 1208.0 H 1561.0 Q 1567.0 1208.0 1567.0 1214.0 V 8003.0 Q 1567.0 8009.0 1561.0 8009.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 1208.0 H 1564.0 Q 1570.0 1208.0 1570.0 1214.0 V 7971.0 Q 1570.0 7977.0 1564.0 7977.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/fcheck_pubspec_info.dart ▶ lib/src/input_output/file_utils.dart</title>
 </g>
 <g>
-  <path d="M 969.0 1176.0 H 1564.0 Q 1570.0 1176.0 1570.0 1182.0 V 8035.0 Q 1570.0 8041.0 1564.0 8041.0 H 965.0" class="edgeVertical"/>
+  <path d="M 969.0 1176.0 H 1567.0 Q 1573.0 1176.0 1573.0 1182.0 V 8003.0 Q 1573.0 8009.0 1567.0 8009.0 H 965.0" class="edgeVertical"/>
   <title>lib/src/fcheck_test_analysis.dart ▶ lib/src/input_output/path_style_utils.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1567.0 Q 1573.0 396.0 1573.0 402.0 V 7305.0 Q 1573.0 7311.0 1567.0 7311.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 396.0 H 1570.0 Q 1576.0 396.0 1576.0 402.0 V 7305.0 Q 1576.0 7311.0 1570.0 7311.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_output.dart ▶ lib/src/models/ignore_inventory.dart</title>
 </g>
 <g>
-  <path d="M 993.0 1002.0 H 1570.0 Q 1576.0 1002.0 1576.0 1008.0 V 8003.0 Q 1576.0 8009.0 1570.0 8009.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1573.0 Q 1579.0 1002.0 1579.0 1008.0 V 7971.0 Q 1579.0 7977.0 1573.0 7977.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/input_output/file_utils.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1573.0 Q 1579.0 396.0 1579.0 402.0 V 7401.0 Q 1579.0 7407.0 1573.0 7407.0 H 965.0" class="edgeVertical"/>
-  <title>bin/console/console_output.dart ▶ lib/src/models/fcheck_config.dart</title>
-</g>
-<g>
-  <path d="M 729.0 274.0 H 1576.0 Q 1582.0 274.0 1582.0 280.0 V 7305.0 Q 1582.0 7311.0 1576.0 7311.0 H 965.0" class="edgeVertical"/>
-  <title>bin/fcheck_cli_runner.dart ▶ lib/src/models/ignore_inventory.dart</title>
-</g>
-<g>
-  <path d="M 993.0 1002.0 H 1579.0 Q 1585.0 1002.0 1585.0 1008.0 V 8035.0 Q 1585.0 8041.0 1579.0 8041.0 H 965.0" class="edgeVertical"/>
+  <path d="M 993.0 1002.0 H 1576.0 Q 1582.0 1002.0 1582.0 1008.0 V 8003.0 Q 1582.0 8009.0 1576.0 8009.0 H 965.0" class="edgeVertical"/>
   <title>lib/fcheck.dart ▶ lib/src/input_output/path_style_utils.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1582.0 Q 1588.0 396.0 1588.0 402.0 V 7529.0 Q 1588.0 7535.0 1582.0 7535.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 396.0 H 1579.0 Q 1585.0 396.0 1585.0 402.0 V 7401.0 Q 1585.0 7407.0 1579.0 7407.0 H 965.0" class="edgeVertical"/>
+  <title>bin/console/console_output.dart ▶ lib/src/models/fcheck_config.dart</title>
+</g>
+<g>
+  <path d="M 729.0 274.0 H 1582.0 Q 1588.0 274.0 1588.0 280.0 V 7305.0 Q 1588.0 7311.0 1582.0 7311.0 H 965.0" class="edgeVertical"/>
+  <title>bin/fcheck_cli_runner.dart ▶ lib/src/models/ignore_inventory.dart</title>
+</g>
+<g>
+  <path d="M 729.0 396.0 H 1585.0 Q 1591.0 396.0 1591.0 402.0 V 7497.0 Q 1591.0 7503.0 1585.0 7503.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_output.dart ▶ lib/src/models/constants.dart</title>
 </g>
 <g>
-  <path d="M 729.0 274.0 H 1585.0 Q 1591.0 274.0 1591.0 280.0 V 7497.0 Q 1591.0 7503.0 1585.0 7503.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 274.0 H 1588.0 Q 1594.0 274.0 1594.0 280.0 V 7465.0 Q 1594.0 7471.0 1588.0 7471.0 H 965.0" class="edgeVertical"/>
   <title>bin/fcheck_cli_runner.dart ▶ lib/src/models/version.dart</title>
 </g>
 <g>
-  <path d="M 729.0 492.0 H 1588.0 Q 1594.0 492.0 1594.0 498.0 V 7721.0 Q 1594.0 7727.0 1588.0 7727.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 492.0 H 1591.0 Q 1597.0 492.0 1597.0 498.0 V 7689.0 Q 1597.0 7695.0 1591.0 7695.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_common.dart ▶ lib/src/models/app_strings.dart</title>
 </g>
 <g>
-  <path d="M 729.0 274.0 H 1591.0 Q 1597.0 274.0 1597.0 280.0 V 7529.0 Q 1597.0 7535.0 1591.0 7535.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 274.0 H 1594.0 Q 1600.0 274.0 1600.0 280.0 V 7497.0 Q 1600.0 7503.0 1594.0 7503.0 H 965.0" class="edgeVertical"/>
   <title>bin/fcheck_cli_runner.dart ▶ lib/src/models/constants.dart</title>
 </g>
 <g>
-  <path d="M 729.0 460.0 H 1594.0 Q 1600.0 460.0 1600.0 466.0 V 7721.0 Q 1600.0 7727.0 1594.0 7727.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 460.0 H 1597.0 Q 1603.0 460.0 1603.0 466.0 V 7689.0 Q 1603.0 7695.0 1597.0 7695.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_input.dart ▶ lib/src/models/app_strings.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1597.0 Q 1603.0 396.0 1603.0 402.0 V 7689.0 Q 1603.0 7695.0 1597.0 7695.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 396.0 H 1600.0 Q 1606.0 396.0 1606.0 402.0 V 7657.0 Q 1606.0 7663.0 1600.0 7663.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_output.dart ▶ lib/src/models/project_type.dart</title>
 </g>
 <g>
-  <path d="M 729.0 428.0 H 1600.0 Q 1606.0 428.0 1606.0 434.0 V 7721.0 Q 1606.0 7727.0 1600.0 7727.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 428.0 H 1603.0 Q 1609.0 428.0 1609.0 434.0 V 7689.0 Q 1609.0 7695.0 1603.0 7695.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_output_localization_report.dart ▶ lib/src/models/app_strings.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1603.0 Q 1609.0 396.0 1609.0 402.0 V 7721.0 Q 1609.0 7727.0 1603.0 7727.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 396.0 H 1606.0 Q 1612.0 396.0 1612.0 402.0 V 7689.0 Q 1612.0 7695.0 1606.0 7695.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_output.dart ▶ lib/src/models/app_strings.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1606.0 Q 1612.0 396.0 1612.0 402.0 V 7785.0 Q 1612.0 7791.0 1606.0 7791.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 396.0 H 1609.0 Q 1615.0 396.0 1615.0 402.0 V 7753.0 Q 1615.0 7759.0 1609.0 7759.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_output.dart ▶ lib/src/models/ignore_config.dart</title>
 </g>
 <g>
-  <path d="M 729.0 274.0 H 1609.0 Q 1615.0 274.0 1615.0 280.0 V 7721.0 Q 1615.0 7727.0 1609.0 7727.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 274.0 H 1612.0 Q 1618.0 274.0 1618.0 280.0 V 7689.0 Q 1618.0 7695.0 1612.0 7695.0 H 965.0" class="edgeVertical"/>
   <title>bin/fcheck_cli_runner.dart ▶ lib/src/models/app_strings.dart</title>
 </g>
 <g>
-  <path d="M 729.0 428.0 H 1612.0 Q 1618.0 428.0 1618.0 434.0 V 7907.0 Q 1618.0 7913.0 1612.0 7913.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 428.0 H 1615.0 Q 1621.0 428.0 1621.0 434.0 V 7875.0 Q 1621.0 7881.0 1615.0 7881.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_output_localization_report.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1615.0 Q 1621.0 396.0 1621.0 402.0 V 7907.0 Q 1621.0 7913.0 1615.0 7913.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 396.0 H 1618.0 Q 1624.0 396.0 1624.0 402.0 V 7875.0 Q 1624.0 7881.0 1618.0 7881.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_output.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1618.0 Q 1624.0 396.0 1624.0 402.0 V 7939.0 Q 1624.0 7945.0 1618.0 7945.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 396.0 H 1621.0 Q 1627.0 396.0 1627.0 402.0 V 7907.0 Q 1627.0 7913.0 1621.0 7913.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_output.dart ▶ lib/src/input_output/number_lexeme_utils.dart</title>
 </g>
 <g>
-  <path d="M 729.0 428.0 H 1621.0 Q 1627.0 428.0 1627.0 434.0 V 7971.0 Q 1627.0 7977.0 1621.0 7977.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 428.0 H 1624.0 Q 1630.0 428.0 1630.0 434.0 V 7939.0 Q 1630.0 7945.0 1624.0 7945.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_output_localization_report.dart ▶ lib/src/input_output/number_format_utils.dart</title>
 </g>
 <g>
-  <path d="M 729.0 396.0 H 1624.0 Q 1630.0 396.0 1630.0 402.0 V 7971.0 Q 1630.0 7977.0 1624.0 7977.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 396.0 H 1627.0 Q 1633.0 396.0 1633.0 402.0 V 7939.0 Q 1633.0 7945.0 1627.0 7945.0 H 965.0" class="edgeVertical"/>
   <title>bin/console/console_output.dart ▶ lib/src/input_output/number_format_utils.dart</title>
 </g>
 <g>
-  <path d="M 729.0 274.0 H 1627.0 Q 1633.0 274.0 1633.0 280.0 V 7907.0 Q 1633.0 7913.0 1627.0 7913.0 H 965.0" class="edgeVertical"/>
+  <path d="M 729.0 274.0 H 1630.0 Q 1636.0 274.0 1636.0 280.0 V 7875.0 Q 1636.0 7881.0 1630.0 7881.0 H 965.0" class="edgeVertical"/>
   <title>bin/fcheck_cli_runner.dart ▶ lib/src/input_output/issue_location_utils.dart</title>
 </g>
 <g class="badge outgoingBadge">
@@ -3492,13 +3487,12 @@
   <path d="M 847.0,6263.0 L 859.0,6256.0 Q 862.0,6256.0 862.0,6259.0 L 862.0,6267.0 Q 862.0,6270.0 859.0,6270.0 Z" fill="#3b82f6"/>
   <text x="857.32" y="6264.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. lib/fcheck.dart</title></g><g class="badge outgoingBadge">
   <path d="M 863.0,6274.0 L 851.0,6267.0 Q 848.0,6267.0 848.0,6270.0 L 848.0,6278.0 Q 848.0,6281.0 851.0,6281.0 Z" fill="#10b981"/>
-  <text x="852.68" y="6275.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">7</text><title>1. lib/src/analyzer_runner/analysis_file_context.dart
+  <text x="852.68" y="6275.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">6</text><title>1. lib/src/analyzer_runner/analysis_file_context.dart
 2. lib/src/analyzer_runner/analyzer_delegate_abstract.dart
 3. lib/src/analyzers/shared/generated_file_utils.dart
 4. lib/src/analyzers/sorted/sort_issue.dart
 5. lib/src/analyzers/sorted/sort_members.dart
-6. lib/src/analyzers/sorted/sort_utils.dart
-7. lib/src/models/class_visitor.dart</title></g><text x="677.0" y="6268.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">source_sort_delegate.dart</text>
+6. lib/src/analyzers/sorted/sort_utils.dart</title></g><text x="677.0" y="6268.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">source_sort_delegate.dart</text>
 <g class="badge incomingBadge">
   <path d="M 847.0,6295.0 L 859.0,6288.0 Q 862.0,6288.0 862.0,6291.0 L 862.0,6299.0 Q 862.0,6302.0 859.0,6302.0 Z" fill="#3b82f6"/>
   <text x="857.32" y="6296.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">2</text><title>1. lib/fcheck.dart</title></g><g class="badge outgoingBadge">
@@ -3716,8 +3710,8 @@
 3. lib/src/exports/svg/export_packages/export_svg_package_dependencies.dart
 4. lib/src/exports/svg/shared/svg_common.dart</title></g><text x="741.0" y="2806.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">badge_model.dart</text>
 <g class="badge incomingBadge">
-  <path d="M 957.0,7913.0 L 973.0,7905.4 Q 976.0,7905.4 976.0,7908.4 L 976.0,7917.6 Q 976.0,7920.6 973.0,7920.6 Z" fill="#3b82f6"/>
-  <text x="970.28" y="7914.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold" textLength="10.120000000000001" lengthAdjust="spacingAndGlyphs">12</text><title>1. bin/console/console_output.dart
+  <path d="M 957.0,7881.0 L 973.0,7873.4 Q 976.0,7873.4 976.0,7876.4 L 976.0,7885.6 Q 976.0,7888.6 973.0,7888.6 Z" fill="#3b82f6"/>
+  <text x="970.28" y="7882.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold" textLength="10.120000000000001" lengthAdjust="spacingAndGlyphs">12</text><title>1. bin/console/console_output.dart
 2. bin/console/console_output_localization_report.dart
 3. bin/fcheck_cli_runner.dart
 4. lib/src/analyzers/dead_code/dead_code_issue.dart
@@ -3729,27 +3723,27 @@
 10. lib/src/analyzers/secrets/secret_issue.dart
 11. lib/src/analyzers/sorted/sort_issue.dart
 12. lib/src/analyzers/widget_state/widget_state_issue.dart</title></g><g class="badge outgoingBadge">
-  <path d="M 975.0,7924.0 L 963.0,7917.0 Q 960.0,7917.0 960.0,7920.0 L 960.0,7928.0 Q 960.0,7931.0 963.0,7931.0 Z" fill="#10b981"/>
-  <text x="964.68" y="7925.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. lib/src/input_output/path_style_utils.dart</title></g><text x="701.0" y="7918.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">issue_location_utils.dart</text>
+  <path d="M 975.0,7892.0 L 963.0,7885.0 Q 960.0,7885.0 960.0,7888.0 L 960.0,7896.0 Q 960.0,7899.0 963.0,7899.0 Z" fill="#10b981"/>
+  <text x="964.68" y="7893.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. lib/src/input_output/path_style_utils.dart</title></g><text x="701.0" y="7886.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">issue_location_utils.dart</text>
+<g class="badge incomingBadge">
+  <path d="M 959.0,7913.0 L 971.0,7906.0 Q 974.0,7906.0 974.0,7909.0 L 974.0,7917.0 Q 974.0,7920.0 971.0,7920.0 Z" fill="#3b82f6"/>
+  <text x="969.32" y="7914.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">2</text><title>1. bin/console/console_output.dart
+2. lib/src/analyzers/metrics/metrics_analyzer.dart</title></g><text x="701.0" y="7918.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">number_lexeme_utils.dart</text>
 <g class="badge incomingBadge">
   <path d="M 959.0,7945.0 L 971.0,7938.0 Q 974.0,7938.0 974.0,7941.0 L 974.0,7949.0 Q 974.0,7952.0 971.0,7952.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7946.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">2</text><title>1. bin/console/console_output.dart
-2. lib/src/analyzers/metrics/metrics_analyzer.dart</title></g><text x="701.0" y="7950.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">number_lexeme_utils.dart</text>
+  <text x="969.32" y="7946.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. bin/console/console_output.dart
+2. bin/console/console_output_localization_report.dart
+3. lib/src/exports/svg/export_loc/export_svg_code_size.dart</title></g><text x="701.0" y="7950.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">number_format_utils.dart</text>
 <g class="badge incomingBadge">
   <path d="M 959.0,7977.0 L 971.0,7970.0 Q 974.0,7970.0 974.0,7973.0 L 974.0,7981.0 Q 974.0,7984.0 971.0,7984.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7978.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. bin/console/console_output.dart
-2. bin/console/console_output_localization_report.dart
-3. lib/src/exports/svg/export_loc/export_svg_code_size.dart</title></g><text x="701.0" y="7982.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">number_format_utils.dart</text>
-<g class="badge incomingBadge">
-  <path d="M 959.0,8009.0 L 971.0,8002.0 Q 974.0,8002.0 974.0,8005.0 L 974.0,8013.0 Q 974.0,8016.0 971.0,8016.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="8010.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">5</text><title>1. lib/fcheck.dart
+  <text x="969.32" y="7978.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">5</text><title>1. lib/fcheck.dart
 2. lib/src/analyzer_runner/analyzer_runner.dart
 3. lib/src/analyzers/localization/localization_delegate.dart
 4. lib/src/fcheck_pubspec_info.dart
-5. lib/src/models/ignore_inventory.dart</title></g><text x="701.0" y="8014.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">file_utils.dart</text>
+5. lib/src/models/ignore_inventory.dart</title></g><text x="701.0" y="7982.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">file_utils.dart</text>
 <g class="badge incomingBadge">
-  <path d="M 957.0,8041.0 L 973.0,8033.4 Q 976.0,8033.4 976.0,8036.4 L 976.0,8045.6 Q 976.0,8048.6 973.0,8048.6 Z" fill="#3b82f6"/>
-  <text x="970.28" y="8042.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold" textLength="10.120000000000001" lengthAdjust="spacingAndGlyphs">10</text><title>1. lib/fcheck.dart
+  <path d="M 957.0,8009.0 L 973.0,8001.4 Q 976.0,8001.4 976.0,8004.4 L 976.0,8013.6 Q 976.0,8016.6 973.0,8016.6 Z" fill="#3b82f6"/>
+  <text x="970.28" y="8010.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold" textLength="10.120000000000001" lengthAdjust="spacingAndGlyphs">10</text><title>1. lib/fcheck.dart
 2. lib/src/analyzers/duplicate_code/duplicate_code_issue.dart
 3. lib/src/analyzers/shared/dependency_uri_utils.dart
 4. lib/src/exports/externals/graph_format_utils.dart
@@ -3758,7 +3752,7 @@
 7. lib/src/exports/svg/export_loc/export_svg_code_size.dart
 8. lib/src/exports/svg/shared/svg_common.dart
 9. lib/src/fcheck_test_analysis.dart
-10. lib/src/input_output/issue_location_utils.dart</title></g><text x="701.0" y="8046.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">path_style_utils.dart</text>
+10. lib/src/input_output/issue_location_utils.dart</title></g><text x="701.0" y="8014.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">path_style_utils.dart</text>
 <g class="badge incomingBadge">
   <path d="M 959.0,7311.0 L 971.0,7304.0 Q 974.0,7304.0 974.0,7307.0 L 974.0,7315.0 Q 974.0,7318.0 971.0,7318.0 Z" fill="#3b82f6"/>
   <text x="969.32" y="7312.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">2</text><title>1. bin/console/console_output.dart
@@ -3788,68 +3782,65 @@
   <text x="964.68" y="7419.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. lib/src/models/code_size_thresholds.dart</title></g><text x="701.0" y="7412.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">fcheck_config.dart</text>
 <g class="badge incomingBadge">
   <path d="M 959.0,7439.0 L 971.0,7432.0 Q 974.0,7432.0 974.0,7435.0 L 974.0,7443.0 Q 974.0,7446.0 971.0,7446.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7440.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. lib/src/analyzers/sorted/source_sort_delegate.dart</title></g><text x="701.0" y="7444.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">class_visitor.dart</text>
+  <text x="969.32" y="7440.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. lib/src/exports/svg/export_folders/export_svg_folders.dart</title></g><text x="701.0" y="7444.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">rect.dart</text>
 <g class="badge incomingBadge">
   <path d="M 959.0,7471.0 L 971.0,7464.0 Q 974.0,7464.0 974.0,7467.0 L 974.0,7475.0 Q 974.0,7478.0 971.0,7478.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7472.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. lib/src/exports/svg/export_folders/export_svg_folders.dart</title></g><text x="701.0" y="7476.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">rect.dart</text>
+  <text x="969.32" y="7472.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. bin/fcheck_cli_runner.dart</title></g><text x="701.0" y="7476.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">version.dart</text>
 <g class="badge incomingBadge">
   <path d="M 959.0,7503.0 L 971.0,7496.0 Q 974.0,7496.0 974.0,7499.0 L 974.0,7507.0 Q 974.0,7510.0 971.0,7510.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7504.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. bin/fcheck_cli_runner.dart</title></g><text x="701.0" y="7508.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">version.dart</text>
+  <text x="969.32" y="7504.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. bin/console/console_output.dart
+2. bin/fcheck_cli_runner.dart
+3. lib/src/analyzers/localization/localization_report_scanner.dart</title></g><text x="701.0" y="7508.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">constants.dart</text>
 <g class="badge incomingBadge">
   <path d="M 959.0,7535.0 L 971.0,7528.0 Q 974.0,7528.0 974.0,7531.0 L 974.0,7539.0 Q 974.0,7542.0 971.0,7542.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7536.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. bin/console/console_output.dart
-2. bin/fcheck_cli_runner.dart
-3. lib/src/analyzers/localization/localization_report_scanner.dart</title></g><text x="701.0" y="7540.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">constants.dart</text>
+  <text x="969.32" y="7536.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. lib/src/models/ignore_inventory.dart
+2. lib/src/models/ignore_inventory_model.dart</title></g><text x="701.0" y="7540.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">ignore_directive_location.dart</text>
 <g class="badge incomingBadge">
   <path d="M 959.0,7567.0 L 971.0,7560.0 Q 974.0,7560.0 974.0,7563.0 L 974.0,7571.0 Q 974.0,7574.0 971.0,7574.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7568.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. lib/src/models/ignore_inventory.dart
-2. lib/src/models/ignore_inventory_model.dart</title></g><text x="701.0" y="7572.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">ignore_directive_location.dart</text>
+  <text x="969.32" y="7568.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. lib/fcheck.dart
+2. lib/src/analyzers/project_metrics.dart
+3. lib/src/exports/svg/export_packages/export_package_platform_warning_collector.dart</title></g><text x="701.0" y="7572.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">package_platform_warning.dart</text>
 <g class="badge incomingBadge">
   <path d="M 959.0,7599.0 L 971.0,7592.0 Q 974.0,7592.0 974.0,7595.0 L 974.0,7603.0 Q 974.0,7606.0 971.0,7606.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7600.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. lib/fcheck.dart
-2. lib/src/analyzers/project_metrics.dart
-3. lib/src/exports/svg/export_packages/export_package_platform_warning_collector.dart</title></g><text x="701.0" y="7604.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">package_platform_warning.dart</text>
-<g class="badge incomingBadge">
-  <path d="M 959.0,7631.0 L 971.0,7624.0 Q 974.0,7624.0 974.0,7627.0 L 974.0,7635.0 Q 974.0,7638.0 971.0,7638.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7632.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">4</text><title>1. lib/fcheck.dart
+  <text x="969.32" y="7600.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">4</text><title>1. lib/fcheck.dart
 2. lib/src/analyzers/metrics/metrics_analyzer.dart
 3. lib/src/analyzers/project_metrics.dart
-4. lib/src/models/project_results.dart</title></g><text x="701.0" y="7636.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">project_results_breakdown.dart</text>
+4. lib/src/models/project_results.dart</title></g><text x="701.0" y="7604.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">project_results_breakdown.dart</text>
 <g class="badge incomingBadge">
-  <path d="M 959.0,7663.0 L 971.0,7656.0 Q 974.0,7656.0 974.0,7659.0 L 974.0,7667.0 Q 974.0,7670.0 971.0,7670.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7664.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">5</text><title>1. lib/fcheck.dart
+  <path d="M 959.0,7631.0 L 971.0,7624.0 Q 974.0,7624.0 974.0,7627.0 L 974.0,7635.0 Q 974.0,7638.0 971.0,7638.0 Z" fill="#3b82f6"/>
+  <text x="969.32" y="7632.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">5</text><title>1. lib/fcheck.dart
 2. lib/src/analyzers/metrics/metrics_input.dart
 3. lib/src/analyzers/project_metrics.dart
-4. lib/src/models/fcheck_config.dart</title></g><text x="701.0" y="7668.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">code_size_thresholds.dart</text>
+4. lib/src/models/fcheck_config.dart</title></g><text x="701.0" y="7636.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">code_size_thresholds.dart</text>
 <g class="badge incomingBadge">
-  <path d="M 959.0,7695.0 L 971.0,7688.0 Q 974.0,7688.0 974.0,7691.0 L 974.0,7699.0 Q 974.0,7702.0 971.0,7702.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7696.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">6</text><title>1. bin/console/console_output.dart
+  <path d="M 959.0,7663.0 L 971.0,7656.0 Q 974.0,7656.0 974.0,7659.0 L 974.0,7667.0 Q 974.0,7670.0 971.0,7670.0 Z" fill="#3b82f6"/>
+  <text x="969.32" y="7664.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">6</text><title>1. bin/console/console_output.dart
 2. lib/fcheck.dart
 3. lib/src/analyzers/dead_code/dead_code_analyzer.dart
 4. lib/src/analyzers/project_metrics.dart
-5. lib/src/fcheck_pubspec_info.dart</title></g><text x="701.0" y="7700.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">project_type.dart</text>
+5. lib/src/fcheck_pubspec_info.dart</title></g><text x="701.0" y="7668.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">project_type.dart</text>
 <g class="badge incomingBadge">
-  <path d="M 959.0,7727.0 L 971.0,7720.0 Q 974.0,7720.0 974.0,7723.0 L 974.0,7731.0 Q 974.0,7734.0 971.0,7734.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7728.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">7</text><title>1. bin/console/console_common.dart
+  <path d="M 959.0,7695.0 L 971.0,7688.0 Q 974.0,7688.0 974.0,7691.0 L 974.0,7699.0 Q 974.0,7702.0 971.0,7702.0 Z" fill="#3b82f6"/>
+  <text x="969.32" y="7696.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">7</text><title>1. bin/console/console_common.dart
 2. bin/console/console_input.dart
 3. bin/console/console_output.dart
 4. bin/console/console_output_localization_report.dart
 5. bin/fcheck_cli_runner.dart
 6. lib/src/exports/svg/export_folders/export_svg_folders.dart
-7. lib/src/exports/svg/export_packages/export_svg_package_dependencies.dart</title></g><text x="701.0" y="7732.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">app_strings.dart</text>
+7. lib/src/exports/svg/export_packages/export_svg_package_dependencies.dart</title></g><text x="701.0" y="7700.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">app_strings.dart</text>
 <g class="badge incomingBadge">
-  <path d="M 959.0,7759.0 L 971.0,7752.0 Q 974.0,7752.0 974.0,7755.0 L 974.0,7763.0 Q 974.0,7766.0 971.0,7766.0 Z" fill="#3b82f6"/>
-  <text x="969.32" y="7760.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">9</text><title>1. lib/fcheck.dart
+  <path d="M 959.0,7727.0 L 971.0,7720.0 Q 974.0,7720.0 974.0,7723.0 L 974.0,7731.0 Q 974.0,7734.0 971.0,7734.0 Z" fill="#3b82f6"/>
+  <text x="969.32" y="7728.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">9</text><title>1. lib/fcheck.dart
 2. lib/src/analyzers/metrics/metrics_analyzer.dart
 3. lib/src/analyzers/metrics/metrics_delegate.dart
 4. lib/src/analyzers/metrics/metrics_file_data.dart
 5. lib/src/analyzers/metrics/metrics_input.dart
 6. lib/src/analyzers/metrics/metrics_results.dart
 7. lib/src/analyzers/project_metrics.dart
-8. lib/src/fcheck_test_analysis.dart</title></g><text x="701.0" y="7764.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">file_metrics.dart</text>
+8. lib/src/fcheck_test_analysis.dart</title></g><text x="701.0" y="7732.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">file_metrics.dart</text>
 <g class="badge incomingBadge">
-  <path d="M 957.0,7791.0 L 973.0,7783.4 Q 976.0,7783.4 976.0,7786.4 L 976.0,7795.6 Q 976.0,7798.6 973.0,7798.6 Z" fill="#3b82f6"/>
-  <text x="970.28" y="7792.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold" textLength="10.120000000000001" lengthAdjust="spacingAndGlyphs">15</text><title>1. bin/console/console_output.dart
+  <path d="M 957.0,7759.0 L 973.0,7751.4 Q 976.0,7751.4 976.0,7754.4 L 976.0,7763.6 Q 976.0,7766.6 973.0,7766.6 Z" fill="#3b82f6"/>
+  <text x="970.28" y="7760.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold" textLength="10.120000000000001" lengthAdjust="spacingAndGlyphs">15</text><title>1. bin/console/console_output.dart
 2. lib/src/analyzer_runner/analysis_file_context.dart
 3. lib/src/analyzers/dead_code/dead_code_delegate.dart
 4. lib/src/analyzers/dead_code/dead_code_visitor.dart
@@ -3863,7 +3854,7 @@
 12. lib/src/analyzers/magic_numbers/magic_number_visitor.dart
 13. lib/src/analyzers/metrics/metrics_delegate.dart
 14. lib/src/analyzers/secrets/secret_scanner.dart
-15. lib/src/analyzers/widget_state/widget_state_delegate.dart</title></g><text x="701.0" y="7796.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">ignore_config.dart</text>
+15. lib/src/analyzers/widget_state/widget_state_delegate.dart</title></g><text x="701.0" y="7764.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">ignore_config.dart</text>
 <g class="badge incomingBadge">
   <path d="M 959.0,7093.0 L 971.0,7086.0 Q 974.0,7086.0 974.0,7089.0 L 974.0,7097.0 Q 974.0,7100.0 971.0,7100.0 Z" fill="#3b82f6"/>
   <text x="969.32" y="7094.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. lib/fcheck.dart</title></g><g class="badge outgoingBadge">
@@ -3950,7 +3941,7 @@
 <text x="749.0" y="2087.0" class="layerTitle">          export_loc</text>
 <text x="749.0" y="2369.0" class="layerTitle">          export_packages</text>
 <text x="749.0" y="2715.0" class="layerTitle">          shared</text>
-<text x="709.0" y="7891.0" class="layerTitle">      input_output</text>
+<text x="709.0" y="7859.0" class="layerTitle">      input_output</text>
 <text x="709.0" y="7289.0" class="layerTitle">      models</text>
 <text x="709.0" y="7071.0" class="layerTitle">      analyzer_runner</text>
 </g>

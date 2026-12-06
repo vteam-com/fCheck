@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:fcheck/src/analyzer_runner/analyzer_runner.dart';
 import 'package:fcheck/src/fcheck_test_analysis.dart';
 import 'package:fcheck/src/input_output/file_utils.dart';
 import 'package:path/path.dart' as p;
@@ -694,7 +695,10 @@ void main() {
         final (_, _, _, _, _, _, _, _, testDartFilesCount, _, testDartFiles) =
             FileUtils.scanDirectory(tempDir);
         final testFiles = analyzeTestFiles(
-          testDartFiles: testDartFiles,
+          testContexts: AnalyzerRunner(
+            projectDir: tempDir,
+            dartFiles: testDartFiles,
+          ).analyzeAll().contextsByPath.values,
           rootPath: tempDir.path,
           packageName: 'app',
           analyzedPaths: const <String>{},
