@@ -49,10 +49,28 @@ class DeadCodeDelegate implements AnalyzerDelegate {
       filePath: context.file.path,
       hasMain: visitor.hasMain,
       dependencies: visitor.dependencies,
+      exports: visitor.exports,
+      parts: visitor.parts,
       classes: suppressDeclarationsAndIssues ? const [] : visitor.classes,
       functions: suppressDeclarationsAndIssues ? const [] : visitor.functions,
       methods: suppressDeclarationsAndIssues ? const [] : visitor.methods,
-      usedIdentifiers: visitor.usedIdentifiers,
+      // Ignored and generated declarations are never reported, so their
+      // self-references count as usages.
+      usedIdentifiers: suppressDeclarationsAndIssues
+          ? <String>{
+              ...visitor.usedIdentifiers,
+              ...visitor.selfReferencedIdentifiers,
+              for (final names in visitor.classSelfReferences.values) ...names,
+            }
+          : visitor.usedIdentifiers,
+      selfReferencedIdentifiers: suppressDeclarationsAndIssues
+          ? const <String>{}
+          : visitor.selfReferencedIdentifiers,
+      classSelfReferences: suppressDeclarationsAndIssues
+          ? const <String, Set<String>>{}
+          : visitor.classSelfReferences,
+      supertypeNames: visitor.supertypeNames,
+      typeAliases: visitor.typeAliases,
       unusedVariableIssues: suppressDeclarationsAndIssues
           ? const []
           : visitor.unusedVariableIssues,

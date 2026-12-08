@@ -7,6 +7,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Dead code: a function or method whose name is only used inside itself (recursion, or a same-named wrapper such as `int foo() => utils.foo();`) is now reported as dead, and so is the target it delegates to when nothing else uses it. This only applies where a framework cannot call the method without naming it: top-level functions other than `main`, static methods, extension methods, and instance methods of classes, enums and extension types without `extends`/`with`/`implements` (not mixins or mixin classes), except `toString`, `hashCode`, `==`, `noSuchMethod`, `call`, `toJson`, `iterator`, `moveNext`, `current`, `compareTo` and `runtimeType`, and declarations, or methods of a type, where the declaration or its type has an annotation other than a known SDK/`package:meta` one (it may mark code called from outside Dart, such as `@JSExport()`, or alias the entry-point pragma, such as `@vmEntryPoint`). A class that another type in reachable code extends (also through a class alias such as `class A = Base with M;`, or a `typedef` that a type extends), mixes in, implements, or constrains a mixin with `on` keeps its methods' self-references, since a subclass may expose them to a framework; types are matched by name. In a package without `main()`, self-references inside public `lib/` files and the files they `export` (whole) or include as a `part` still count when public-named (private `_` ones never do). Mutual recursion and code only called from dead code are not detected.
+- Dead code: declarations annotated `@pragma('vm:entry-point')` (plain, prefixed, or with a constant argument), and the methods of a class annotated with it, are treated as externally used, like `@Preview` ones (their file is still reported as dead when nothing imports it).
+
+### Fixed
+
+- Dead code: getters read only through object pattern fields (`Pt(x: final a)`, `Pt(:final x)`) and names in symbol literals (`#name`) now count as used.
+- Dead code: in a package without `main()`, `part` files of public `lib/` libraries (also under `lib/src/`) are public API like their library, while private (`_`) declarations in public `lib/` files and their parts are now reported when unused, since they can only be used inside their library (public-named members of a private class are not, since a public subclass may expose them, and neither is anything in a public file no entry point reaches or in a part with a second extension, as generated code is named, such as `user.freezed.dart`).
+- Dead code: a class with a primary constructor (`class Point(final int x)`) is reported under its type name, so its usages are matched.
+- Dead code: a local function named `main` no longer makes the project count as having an entry point.
+
 ## [1.6.8] – 2026-12-06
 
 ### Added

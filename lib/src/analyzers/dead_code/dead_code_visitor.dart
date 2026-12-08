@@ -8,6 +8,23 @@ import 'package:fcheck/src/analyzers/shared/annotation_ast_utils.dart';
 import 'package:fcheck/src/analyzers/shared/dependency_uri_utils.dart';
 import 'package:fcheck/src/models/ignore_config.dart';
 
+/// Members the SDK may call implicitly (`Object` members, `obj()`,
+/// `jsonEncode`, `for-in`, `List.sort`): a reference to their own name inside
+/// them always counts as a usage.
+const Set<String> _implicitlyInvokedMemberNames = <String>{
+  'toString',
+  'hashCode',
+  '==',
+  'noSuchMethod',
+  'call',
+  'toJson',
+  'iterator',
+  'moveNext',
+  'current',
+  'compareTo',
+  'runtimeType',
+};
+
 /// Collects dead code inputs and unused variable issues for a single file.
 class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
   /// Creates a visitor for collecting dead code data in a single file.
@@ -37,6 +54,12 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
   /// Resolved Dart file dependencies for this file.
   final List<String> dependencies = <String>[];
 
+  /// Resolved Dart files re-exported by this file through `export`.
+  final List<String> exports = <String>[];
+
+  /// Resolved Dart files included by this file through `part`.
+  final List<String> parts = <String>[];
+
   /// Top-level class declarations found in the file.
   final List<DeadCodeSymbol> classes = <DeadCodeSymbol>[];
 
@@ -52,10 +75,34 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
   /// Identifiers used in the file (excluding declarations).
   final Set<String> usedIdentifiers = <String>{};
 
+  /// Identifiers used only inside a function/method of the same name that a
+  /// framework cannot call implicitly (recursion, or a same-named wrapper
+  /// such as `foo() => utils.foo()`). They do not make that name used.
+  final Set<String> selfReferencedIdentifiers = <String>{};
+
+  /// Self-references inside instance methods of classes without supertypes,
+  /// by class name. They count as usages when another type extends, mixes in
+  /// or implements that class: a subclass may expose its methods to a
+  /// framework.
+  final Map<String, Set<String>> classSelfReferences = <String, Set<String>>{};
+
+  /// Type names this file uses in `extends`, `with`, `implements` and `on`
+  /// clauses, and as the superclass of a class alias.
+  final Set<String> supertypeNames = <String>{};
+
+  /// Type aliases (`typedef Alias = Target;`) declared in this file, as alias
+  /// name to target type names.
+  final Map<String, Set<String>> typeAliases = <String, Set<String>>{};
+
   /// Whether the file defines a `main()` entry point.
   bool hasMain = false;
 
   final List<_VariableScope> _scopes = <_VariableScope>[];
+
+  /// Enclosing functions/methods whose self-references do not count as
+  /// usages.
+  final List<_SelfReferenceScope> _selfReferenceScopes =
+      <_SelfReferenceScope>[];
 
   @override
   void visitImportDirective(ImportDirective node) {
@@ -65,26 +112,37 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
 
   @override
   void visitExportDirective(ExportDirective node) {
-    _addDirectiveDependencies(node.uri.stringValue, node.configurations);
+    final int firstExport = exports.length;
+    _addDirectiveDependencies(
+      node.uri.stringValue,
+      node.configurations,
+      into: exports,
+    );
+    dependencies.addAll(exports.skip(firstExport));
     super.visitExportDirective(node);
   }
 
   @override
   void visitPartDirective(PartDirective node) {
-    _addDirectiveDependencies(node.uri.stringValue, const []);
+    final int firstPart = parts.length;
+    _addDirectiveDependencies(node.uri.stringValue, const [], into: parts);
+    dependencies.addAll(parts.skip(firstPart));
     super.visitPartDirective(node);
   }
 
   @override
   void visitFunctionDeclaration(FunctionDeclaration node) {
     final functionName = node.name.lexeme;
-    if (functionName == 'main') {
+    final bool isTopLevel = node.parent is CompilationUnit;
+    if (isTopLevel && functionName == 'main') {
       hasMain = true;
     }
 
-    if (node.parent is CompilationUnit &&
+    final bool isReportable =
+        isTopLevel &&
         !_isNodeIgnored(node) &&
-        !_hasPreviewAnnotation(node.metadata)) {
+        !_isExternallyInvoked(node.metadata);
+    if (isReportable) {
       functions.add(
         DeadCodeSymbol(
           name: functionName,
@@ -96,19 +154,30 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
     final treatParametersAsUsed =
         node.functionExpression.body is EmptyFunctionBody;
     _pushScope(functionName, treatParametersAsUsed: treatParametersAsUsed);
-    super.visitFunctionDeclaration(node);
+    _visitWithSelfReferenceScope(
+      isReportable &&
+              functionName != 'main' &&
+              !hasUnknownAnnotation(node.metadata)
+          ? _SelfReferenceScope(functionName)
+          : null,
+      () => super.visitFunctionDeclaration(node),
+    );
     _popScope();
   }
 
   @override
   void visitMethodDeclaration(MethodDeclaration node) {
-    if (!_isNodeIgnored(node) &&
+    final String methodName = node.name.lexeme;
+    final bool isReportable =
+        !_isNodeIgnored(node) &&
         !_hasOverrideAnnotation(node.metadata) &&
-        !_hasPreviewAnnotation(node.metadata) &&
-        !_isAbstractMethod(node)) {
+        !_isExternallyInvoked(node.metadata) &&
+        !_isInEntryPointType(node) &&
+        !_isAbstractMethod(node);
+    if (isReportable) {
       methods.add(
         DeadCodeSymbol(
-          name: node.name.lexeme,
+          name: methodName,
           lineNumber: lineNumberForOffset(node.offset),
           owner: _resolveMethodOwner(node),
         ),
@@ -117,8 +186,28 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
 
     final treatParametersAsUsed =
         _hasOverrideAnnotation(node.metadata) || node.body is EmptyFunctionBody;
-    _pushScope(node.name.lexeme, treatParametersAsUsed: treatParametersAsUsed);
-    super.visitMethodDeclaration(node);
+    _pushScope(methodName, treatParametersAsUsed: treatParametersAsUsed);
+    // A method a framework may call without naming it (an override without
+    // `@override`, an implicitly invoked member, an unknown annotation on it
+    // or its type) keeps its self-references.
+    final AstNode? owner = _enclosingType(node);
+    final bool ignoresSelfReferences =
+        isReportable &&
+        !_implicitlyInvokedMemberNames.contains(methodName) &&
+        !hasUnknownAnnotation(node.metadata) &&
+        !(owner is AnnotatedNode && hasUnknownAnnotation(owner.metadata)) &&
+        (node.isStatic || !_mayOverride(node));
+    _visitWithSelfReferenceScope(
+      ignoresSelfReferences
+          ? _SelfReferenceScope(
+              methodName,
+              ownerClass: !node.isStatic && owner is ClassDeclaration
+                  ? owner.namePart.typeName.lexeme
+                  : null,
+            )
+          : null,
+      () => super.visitMethodDeclaration(node),
+    );
     _popScope();
   }
 
@@ -171,11 +260,10 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
 
   @override
   void visitClassDeclaration(ClassDeclaration node) {
-    if (!_isNodeIgnored(node)) {
-      final className = _stripTypeParameters(node.namePart.toString());
+    if (!_isNodeIgnored(node) && !_isExternallyInvoked(node.metadata)) {
       classes.add(
         DeadCodeSymbol(
-          name: className,
+          name: node.namePart.typeName.lexeme,
           lineNumber: lineNumberForOffset(node.offset),
         ),
       );
@@ -242,14 +330,8 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
 
   @override
   void visitSimpleIdentifier(SimpleIdentifier node) {
-    if (_isTypeIdentifier(node)) {
-      usedIdentifiers.add(node.name);
-      super.visitSimpleIdentifier(node);
-      return;
-    }
-
     if (!node.inDeclarationContext()) {
-      usedIdentifiers.add(node.name);
+      _recordIdentifierUsage(node.name);
       if (_isVariableUsage(node)) {
         _markUsed(node.name);
       }
@@ -259,8 +341,27 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
 
   @override
   void visitNamedType(NamedType node) {
-    usedIdentifiers.add(node.name.lexeme);
+    _recordIdentifierUsage(node.name.lexeme);
     super.visitNamedType(node);
+  }
+
+  @override
+  void visitPatternField(PatternField node) {
+    // `Pt(x: final a)` and `Pt(:final x)` read the getter `x`; a record
+    // pattern field reads no getter.
+    final String? fieldName = node.effectiveName;
+    if (fieldName != null && node.parent is ObjectPattern) {
+      _recordIdentifierUsage(fieldName);
+    }
+    super.visitPatternField(node);
+  }
+
+  @override
+  void visitSymbolLiteral(SymbolLiteral node) {
+    for (final component in node.components) {
+      _recordIdentifierUsage(component.lexeme);
+    }
+    super.visitSymbolLiteral(node);
   }
 
   @override
@@ -285,15 +386,93 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
   void visitAssignmentExpression(AssignmentExpression node) {
     _recordCompoundAssignmentUsage(node.operator.lexeme);
     if (node.leftHandSide is IndexExpression) {
-      usedIdentifiers.add('[]=');
+      _recordIdentifierUsage('[]=');
     }
     super.visitAssignmentExpression(node);
   }
 
   @override
   void visitIndexExpression(IndexExpression node) {
-    usedIdentifiers.add('[]');
+    _recordIdentifierUsage('[]');
     super.visitIndexExpression(node);
+  }
+
+  /// Runs [visit] with [scope], when not null, as a function/method whose
+  /// self-references do not count as usages.
+  void _visitWithSelfReferenceScope(
+    _SelfReferenceScope? scope,
+    void Function() visit,
+  ) {
+    if (scope == null) {
+      visit();
+      return;
+    }
+    _selfReferenceScopes.add(scope);
+    visit();
+    _selfReferenceScopes.removeLast();
+  }
+
+  /// Records a usage of [name], or a self-reference when made inside a
+  /// function/method of that name whose self-references do not count.
+  void _recordIdentifierUsage(String name) {
+    for (final scope in _selfReferenceScopes) {
+      if (scope.name != name) {
+        continue;
+      }
+      final String? ownerClass = scope.ownerClass;
+      if (ownerClass == null) {
+        selfReferencedIdentifiers.add(name);
+      } else {
+        classSelfReferences.putIfAbsent(ownerClass, () => <String>{}).add(name);
+      }
+      return;
+    }
+    usedIdentifiers.add(name);
+  }
+
+  @override
+  void visitExtendsClause(ExtendsClause node) {
+    supertypeNames.add(node.superclass.name.lexeme);
+    super.visitExtendsClause(node);
+  }
+
+  @override
+  void visitWithClause(WithClause node) {
+    supertypeNames.addAll(node.mixinTypes.map((type) => type.name.lexeme));
+    super.visitWithClause(node);
+  }
+
+  @override
+  void visitImplementsClause(ImplementsClause node) {
+    supertypeNames.addAll(node.interfaces.map((type) => type.name.lexeme));
+    super.visitImplementsClause(node);
+  }
+
+  @override
+  void visitClassTypeAlias(ClassTypeAlias node) {
+    // `class Alias = Base with M;` extends `Base` without an `extends` clause.
+    supertypeNames.add(node.superclass.name.lexeme);
+    super.visitClassTypeAlias(node);
+  }
+
+  @override
+  void visitGenericTypeAlias(GenericTypeAlias node) {
+    // `typedef Alias = Base;` lets `class Sub extends Alias` extend `Base`.
+    final TypeAnnotation aliasedType = node.type;
+    if (aliasedType is NamedType) {
+      typeAliases
+          .putIfAbsent(node.name.lexeme, () => <String>{})
+          .add(aliasedType.name.lexeme);
+    }
+    super.visitGenericTypeAlias(node);
+  }
+
+  @override
+  void visitMixinOnClause(MixinOnClause node) {
+    supertypeNames.addAll(
+      node.superclassConstraints.map((type) => type.name.lexeme),
+    );
+    super.visitMixinOnClause(node);
   }
 
   /// Pushes a variable scope for function/class-local dead-code tracking.
@@ -415,15 +594,6 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
   }
 
   /// Internal helper used by fcheck analysis and reporting.
-  bool _isTypeIdentifier(SimpleIdentifier node) {
-    final parent = node.parent;
-    if (parent is NamedType) {
-      return parent.name.lexeme == node.name;
-    }
-    return false;
-  }
-
-  /// Internal helper used by fcheck analysis and reporting.
   bool _shouldIgnoreVariableName(String name) {
     if (name.isEmpty) {
       return true;
@@ -446,9 +616,51 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
     return hasAnnotationNamed(metadata, 'override');
   }
 
-  /// Internal helper used by fcheck analysis and reporting.
-  bool _hasPreviewAnnotation(List<Annotation> metadata) {
-    return hasAnnotationNamed(metadata, previewAnnotationName);
+  /// Returns whether [metadata] marks a declaration something outside the
+  /// code invokes: `@Preview` (the IDE) or `@pragma('vm:entry-point')`
+  /// (native code, background isolates).
+  bool _isExternallyInvoked(List<Annotation> metadata) {
+    return hasAnnotationNamed(metadata, previewAnnotationName) ||
+        hasEntryPointPragma(metadata);
+  }
+
+  /// Returns whether method [node] belongs to a type annotated
+  /// `@pragma('vm:entry-point')`, whose members native code calls.
+  bool _isInEntryPointType(MethodDeclaration node) {
+    final AstNode? owner = _enclosingType(node);
+    return owner is AnnotatedNode && hasEntryPointPragma(owner.metadata);
+  }
+
+  /// Returns whether method [node] may override an inherited method a
+  /// framework calls: it is declared in a mixin, a mixin class, or a type
+  /// with a supertype clause (`extends`, `with`, `implements`).
+  bool _mayOverride(MethodDeclaration node) {
+    final AstNode? owner = _enclosingType(node);
+    return switch (owner) {
+      ClassDeclaration() =>
+        owner.mixinKeyword != null ||
+            owner.extendsClause != null ||
+            owner.withClause != null ||
+            owner.implementsClause != null,
+      MixinDeclaration() => true,
+      EnumDeclaration() =>
+        owner.withClause != null || owner.implementsClause != null,
+      ExtensionTypeDeclaration() => owner.implementsClause != null,
+      _ => false,
+    };
+  }
+
+  /// Returns the class, mixin, enum, extension or extension type declaring
+  /// [node].
+  AstNode? _enclosingType(MethodDeclaration node) {
+    return node.thisOrAncestorMatching(
+      (AstNode ancestor) =>
+          ancestor is ClassDeclaration ||
+          ancestor is MixinDeclaration ||
+          ancestor is EnumDeclaration ||
+          ancestor is ExtensionDeclaration ||
+          ancestor is ExtensionTypeDeclaration,
+    );
   }
 
   /// Internal helper used by fcheck analysis and reporting.
@@ -469,6 +681,9 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
       if (current is MixinDeclaration) {
         return current.name.lexeme;
       }
+      if (current is ExtensionTypeDeclaration) {
+        return current.namePart.typeName.lexeme;
+      }
       if (current is ExtensionDeclaration) {
         return current.name?.lexeme ?? 'extension';
       }
@@ -477,23 +692,14 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
     return null;
   }
 
-  /// Internal helper used by fcheck analysis and reporting.
-  String _stripTypeParameters(String name) {
-    final typeStart = name.indexOf('<');
-    if (typeStart == -1) {
-      return name;
-    }
-    return name.substring(0, typeStart).trimRight();
-  }
-
   /// Records usage of an operator method name from expression syntax.
   void _recordOperatorUsage(String operatorLexeme) {
     switch (operatorLexeme) {
       case '++':
-        usedIdentifiers.add('+');
+        _recordIdentifierUsage('+');
         return;
       case '--':
-        usedIdentifiers.add('-');
+        _recordIdentifierUsage('-');
         return;
       case '+':
       case '-':
@@ -515,72 +721,35 @@ class DeadCodeVisitor extends GeneralizingAstVisitor<void> {
       case '~':
       case '[]':
       case '[]=':
-        usedIdentifiers.add(operatorLexeme);
+        _recordIdentifierUsage(operatorLexeme);
         return;
       default:
         return;
     }
   }
 
-  /// Maps compound assignment syntax to operator method names.
+  /// Maps compound assignment syntax to operator method names: `+=` records
+  /// `+`, while `=` and `??=` map to no operator method.
   void _recordCompoundAssignmentUsage(String assignmentOperator) {
-    switch (assignmentOperator) {
-      case '=':
-      case '??=':
-        return;
-      case '+=':
-        usedIdentifiers.add('+');
-        return;
-      case '-=':
-        usedIdentifiers.add('-');
-        return;
-      case '*=':
-        usedIdentifiers.add('*');
-        return;
-      case '/=':
-        usedIdentifiers.add('/');
-        return;
-      case '~/=':
-        usedIdentifiers.add('~/');
-        return;
-      case '%=':
-        usedIdentifiers.add('%');
-        return;
-      case '&=':
-        usedIdentifiers.add('&');
-        return;
-      case '|=':
-        usedIdentifiers.add('|');
-        return;
-      case '^=':
-        usedIdentifiers.add('^');
-        return;
-      case '<<=':
-        usedIdentifiers.add('<<');
-        return;
-      case '>>=':
-        usedIdentifiers.add('>>');
-        return;
-      case '>>>=':
-        usedIdentifiers.add('>>>');
-        return;
-      default:
-        return;
-    }
+    _recordOperatorUsage(
+      assignmentOperator.substring(0, assignmentOperator.length - 1),
+    );
   }
 
-  /// Adds dependencies declared through import/export/part directives.
+  /// Adds dependencies declared through import/export/part directives to
+  /// [into], which defaults to [dependencies].
   void _addDirectiveDependencies(
     String? uri,
-    List<Configuration> configurations,
-  ) {
+    List<Configuration> configurations, {
+    List<String>? into,
+  }) {
     addDirectiveDartDependencies(
       uri: uri,
       configurations: configurations,
       packageName: packageName,
       filePath: filePath,
       rootPath: rootPath,
-      dependencies: dependencies,
+      dependencies: into ?? dependencies,
     );
   }
 }
@@ -609,4 +778,15 @@ class _VariableInfo {
   final int lineNumber;
   final String? ownerName;
   final bool isParameter;
+}
+
+/// A function/method whose self-references do not count as usages.
+class _SelfReferenceScope {
+  _SelfReferenceScope(this.name, {this.ownerClass});
+
+  /// Function/method name.
+  final String name;
+
+  /// For an instance method of a class, the class name.
+  final String? ownerClass;
 }

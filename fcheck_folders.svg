@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="2411.0" height="8284.0" viewBox="0 0 2411.0 8284.0" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+<svg width="2414.0" height="8284.0" viewBox="0 0 2414.0 8284.0" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
 <defs>
   <filter id="whiteShadow" x="-20%" y="-20%" width="140%" height="140%">
     <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
@@ -1425,8 +1425,8 @@
   <title>lib/src/analyzers/app_icons/app_icon_checker.dart ▶ lib/src/analyzers/app_icons/app_icon_issue.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4838.0 H 1042.0 Q 1048.0 4838.0 1048.0 4844.0 V 4917.0 Q 1048.0 4923.0 1042.0 4923.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/dead_code/dead_code_visitor.dart ▶ lib/src/analyzers/dead_code/dead_code_issue.dart</title>
+  <path d="M 857.0 4870.0 H 1042.0 Q 1048.0 4870.0 1048.0 4876.0 V 4949.0 Q 1048.0 4955.0 1042.0 4955.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/dead_code/dead_code_analyzer.dart ▶ lib/src/analyzers/dead_code/dead_code_symbol.dart</title>
 </g>
 <g>
   <path d="M 857.0 5620.0 H 1042.0 Q 1048.0 5620.0 1048.0 5626.0 V 5699.0 Q 1048.0 5705.0 1042.0 5705.0 H 853.0" class="edgeVertical"/>
@@ -1477,10 +1477,6 @@
   <title>lib/src/exports/svg/export_packages/export_svg_package_dependencies.dart ▶ lib/src/exports/svg/export_packages/export_svg_package_dependencies_rendering.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4838.0 H 1045.0 Q 1051.0 4838.0 1051.0 4844.0 V 4949.0 Q 1051.0 4955.0 1045.0 4955.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/dead_code/dead_code_visitor.dart ▶ lib/src/analyzers/dead_code/dead_code_symbol.dart</title>
-</g>
-<g>
   <path d="M 857.0 5306.0 H 1045.0 Q 1051.0 5306.0 1051.0 5312.0 V 5417.0 Q 1051.0 5423.0 1045.0 5423.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/analyzers/duplicate_code/duplicate_code_delegate.dart ▶ lib/src/analyzers/duplicate_code/duplicate_code_file_data.dart</title>
 </g>
@@ -1493,8 +1489,8 @@
   <title>lib/src/analyzers/app_icons/app_icon_slot.dart ▶ lib/src/analyzers/app_icons/app_icon_file_info.dart</title>
 </g>
 <g>
-  <path d="M 857.0 4838.0 H 1048.0 Q 1054.0 4838.0 1054.0 4844.0 V 6757.0 Q 1054.0 6763.0 1048.0 6763.0 H 853.0" class="edgeVertical"/>
-  <title>lib/src/analyzers/dead_code/dead_code_visitor.dart ▶ lib/src/analyzers/shared/dependency_uri_utils.dart</title>
+  <path d="M 857.0 4838.0 H 1045.0 Q 1051.0 4838.0 1051.0 4844.0 V 4917.0 Q 1051.0 4923.0 1045.0 4923.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/dead_code/dead_code_visitor.dart ▶ lib/src/analyzers/dead_code/dead_code_issue.dart</title>
 </g>
 <g>
   <path d="M 993.0 1002.0 H 1048.0 Q 1054.0 1002.0 1054.0 1008.0 V 2385.0 Q 1054.0 2391.0 1048.0 2391.0 H 917.0" class="edgeVertical"/>
@@ -1527,6 +1523,10 @@
 <g>
   <path d="M 857.0 3204.0 H 1048.0 Q 1054.0 3204.0 1054.0 3210.0 V 3315.0 Q 1054.0 3321.0 1048.0 3321.0 H 853.0" class="edgeVertical"/>
   <title>lib/src/analyzers/app_icons/app_icon_checker.dart ▶ lib/src/analyzers/app_icons/app_icon_flutter_defaults.dart</title>
+</g>
+<g>
+  <path d="M 857.0 4838.0 H 1048.0 Q 1054.0 4838.0 1054.0 4844.0 V 4949.0 Q 1054.0 4955.0 1048.0 4955.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/dead_code/dead_code_visitor.dart ▶ lib/src/analyzers/dead_code/dead_code_symbol.dart</title>
 </g>
 <g>
   <path d="M 993.0 1002.0 H 1051.0 Q 1057.0 1002.0 1057.0 1008.0 V 2417.0 Q 1057.0 2423.0 1051.0 2423.0 H 917.0" class="edgeVertical"/>
@@ -1755,6 +1755,10 @@
 <g>
   <path d="M 729.0 274.0 H 1081.0 Q 1087.0 274.0 1087.0 280.0 V 1461.0 Q 1087.0 1467.0 1081.0 1467.0 H 941.0" class="edgeVertical"/>
   <title>bin/fcheck_cli_runner.dart ▶ lib/src/exports/externals/export_plantuml.dart</title>
+</g>
+<g>
+  <path d="M 857.0 4838.0 H 1084.0 Q 1090.0 4838.0 1090.0 4844.0 V 6757.0 Q 1090.0 6763.0 1084.0 6763.0 H 853.0" class="edgeVertical"/>
+  <title>lib/src/analyzers/dead_code/dead_code_visitor.dart ▶ lib/src/analyzers/shared/dependency_uri_utils.dart</title>
 </g>
 <g>
   <path d="M 857.0 3082.0 H 1084.0 Q 1090.0 3082.0 1090.0 3088.0 V 4507.0 Q 1090.0 4513.0 1084.0 4513.0 H 853.0" class="edgeVertical"/>
@@ -3183,9 +3187,10 @@
   <path d="M 847.0,4859.0 L 859.0,4852.0 Q 862.0,4852.0 862.0,4855.0 L 862.0,4863.0 Q 862.0,4866.0 859.0,4866.0 Z" fill="#3b82f6"/>
   <text x="857.32" y="4860.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. lib/fcheck.dart</title></g><g class="badge outgoingBadge">
   <path d="M 863.0,4870.0 L 851.0,4863.0 Q 848.0,4863.0 848.0,4866.0 L 848.0,4874.0 Q 848.0,4877.0 851.0,4877.0 Z" fill="#10b981"/>
-  <text x="852.68" y="4871.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. lib/src/analyzers/dead_code/dead_code_file_data.dart
+  <text x="852.68" y="4871.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">4</text><title>1. lib/src/analyzers/dead_code/dead_code_file_data.dart
 2. lib/src/analyzers/dead_code/dead_code_issue.dart
-3. lib/src/models/project_type.dart</title></g><text x="677.0" y="4864.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">dead_code_analyzer.dart</text>
+3. lib/src/analyzers/dead_code/dead_code_symbol.dart
+4. lib/src/models/project_type.dart</title></g><text x="677.0" y="4864.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">dead_code_analyzer.dart</text>
 <g class="badge incomingBadge">
   <path d="M 847.0,4891.0 L 859.0,4884.0 Q 862.0,4884.0 862.0,4887.0 L 862.0,4895.0 Q 862.0,4898.0 859.0,4898.0 Z" fill="#3b82f6"/>
   <text x="857.32" y="4892.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. lib/fcheck.dart
@@ -3207,8 +3212,9 @@
   <text x="852.68" y="4935.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. lib/src/input_output/issue_location_utils.dart</title></g><text x="677.0" y="4928.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">dead_code_issue.dart</text>
 <g class="badge incomingBadge">
   <path d="M 847.0,4955.0 L 859.0,4948.0 Q 862.0,4948.0 862.0,4951.0 L 862.0,4959.0 Q 862.0,4962.0 859.0,4962.0 Z" fill="#3b82f6"/>
-  <text x="857.32" y="4956.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">2</text><title>1. lib/src/analyzers/dead_code/dead_code_file_data.dart
-2. lib/src/analyzers/dead_code/dead_code_visitor.dart</title></g><text x="677.0" y="4960.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">dead_code_symbol.dart</text>
+  <text x="857.32" y="4956.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. lib/src/analyzers/dead_code/dead_code_analyzer.dart
+2. lib/src/analyzers/dead_code/dead_code_file_data.dart
+3. lib/src/analyzers/dead_code/dead_code_visitor.dart</title></g><text x="677.0" y="4960.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">dead_code_symbol.dart</text>
 <g class="badge incomingBadge">
   <path d="M 847.0,5077.0 L 859.0,5070.0 Q 862.0,5070.0 862.0,5073.0 L 862.0,5081.0 Q 862.0,5084.0 859.0,5084.0 Z" fill="#3b82f6"/>
   <text x="857.32" y="5078.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. lib/fcheck.dart</title></g><g class="badge outgoingBadge">
